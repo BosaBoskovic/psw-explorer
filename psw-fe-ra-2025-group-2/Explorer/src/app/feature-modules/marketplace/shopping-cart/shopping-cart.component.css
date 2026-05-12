@@ -1,0 +1,501 @@
+/* ===============================
+   SHOPPING CART – CONTAINER
+   =============================== */
+
+.shopping-cart-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  font-family: var(--font-body);
+  min-height: calc(100vh - 80px);
+  background: linear-gradient(180deg, #1F3A2C 0%, #1B3327 100%);
+}
+
+/* HEADER */
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--color-bg-alt);
+  padding: 1.2rem 1.5rem;
+  border-radius: 18px;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.cart-header h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-olive);
+}
+
+/* LOADING  */
+
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem;
+  background: #D4C39A;
+  border-radius: 20px;
+  border: 2px solid #A89968;
+}
+
+.spinner {
+  width: 42px;
+  height: 42px;
+  border: 4px solid #C5B888;
+  border-top-color: #1F3A2C;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loading-spinner p {
+  margin-top: 1rem;
+  color: #1F3A2C;
+  font-weight: 500;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/*  ALERTS  */
+
+.alert {
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.alert-error {
+  background-color: #C85A54;
+  color: #FFFFFF;
+  border: 2px solid #A84842;
+}
+
+.alert-success {
+  background-color: transparent;
+  color: #E5DDB8;
+  border: none;
+}
+
+/*  EMPTY CART */
+
+.empty-cart {
+  margin-top: 2rem;
+  text-align: center;
+  padding: 3rem 2rem;
+  background-color: #D4C39A;
+  border-radius: 20px;
+  border: 2px solid #A89968;
+}
+
+.empty-cart-icon {
+  font-size: 64px !important;
+  color: #1F3A2C;
+}
+
+.empty-cart p {
+  margin: 1.5rem 0;
+  font-size: 1.1rem;
+  color: #1F3A2C;
+  font-weight: 500;
+}
+
+/* ===============================
+   CART LAYOUT (LEFT + RIGHT)
+   =============================== */
+
+.cart-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .cart-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===============================
+   LEFT SIDE – TOURS GRID + CARDS
+   =============================== */
+
+/* wrapper for all cards */
+.tours-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* pregledno u cartu */
+  gap: 1rem;
+  min-width: 0;
+}
+
+/* opcionalno: 2 kolone na velikom ekranu */
+@media (min-width: 1150px) {
+  .tours-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* tour card */
+.tour-card {
+  background: #E5DDB8;
+  border: 2px solid #A89968;
+  border-radius: 12px;
+  padding: 1.05rem 1.25rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.tour-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* top row: title + badge */
+.tour-title-section {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.tour-name {
+  margin: 0;
+  color: #1F3A2C;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.tour-cover{
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 0.75rem 0 0.25rem;
+  border: 2px solid rgba(168,153,104,0.65);
+}
+
+
+/* description lines */
+.tour-description {
+  margin: 0;
+  color: #1F3A2C;
+  opacity: 0.9;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+/* “Price:” line a bit stronger */
+.tour-description:nth-of-type(2) {
+  font-weight: 700;
+  opacity: 1;
+  color: #8B7355;
+}
+
+/* badge base */
+.difficulty-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--color-olive);
+  border: 2px solid rgba(31,58,44,0.25);
+  color: #1F3A2C;
+  white-space: nowrap;
+}
+
+
+
+/* META ROW (distance + durations) */
+.tour-meta-row{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0.25rem;
+}
+
+.meta-pill{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(245, 230, 211, 0.85);
+  border: 1px solid rgba(168, 153, 104, 0.7);
+  color: #1F3A2C;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.meta-pill mat-icon{
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  opacity: 0.95;
+}
+
+
+/* actions row */
+.tour-actions {
+  margin-top: 0.35rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* remove button  */
+.btn-reviews {
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  border: none;
+  background: #C85A54;
+  color: #e28585;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.btn-reviews:hover:not(:disabled) {
+  background: #A84842;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(200, 90, 84, 0.3);
+}
+
+.btn-reviews:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===============================
+   SUMMARY (RIGHT)
+   =============================== */
+
+.cart-summary {
+  background: #D4C39A;
+  border: 2px solid #A89968;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  height: fit-content;
+}
+
+/* sticky on desktop (optional but nice) */
+@media (min-width: 901px) {
+  .cart-summary {
+    position: sticky;
+    top: 100px;
+  }
+}
+
+.summary-header {
+  background: linear-gradient(135deg, #1F3A2C 0%, #2D5740 100%);
+  padding: 1rem 1.5rem;
+  border-bottom: 3px solid #8B7355;
+}
+
+.summary-header h3 {
+  margin: 0;
+  color: #E5DDB8;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.summary-content {
+  padding: 1.25rem 1.5rem;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  color: #1F3A2C;
+  font-size: 0.95rem;
+}
+
+.summary-row.total {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 2px solid #C5B888;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.total-price {
+  color: #8B7355;
+  background: #F5E6D3;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  border: 2px solid #D4C39A;
+}
+
+/* ===============================
+   COUPON SECTION
+   =============================== */
+
+.coupon-section {
+  margin: 1rem 0 1.5rem;
+}
+
+.coupon-title {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-text-dark);
+  opacity: 0.9;
+}
+
+.coupon-box {
+  display: flex;
+  align-items: center;
+  background-color: rgba(244, 238, 220, 0.4);
+  border-radius: 999px;
+  padding: 0.3rem;
+  border: 1px solid rgba(242, 235, 217, 0.6);
+  transition: box-shadow 0.2s ease;
+}
+
+.coupon-box:focus-within {
+  box-shadow: 0 0 0 2px rgba(196, 99, 50, 0.25);
+}
+
+.coupon-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.95rem;
+  outline: none;
+  color: var(--color-text-dark);
+}
+
+.coupon-input::placeholder {
+  opacity: 0.6;
+}
+
+.btn-coupon-apply {
+  background-color: var(--color-accent);
+  color: var(--color-text-light);
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  border-radius: 999px;
+}
+
+.btn-coupon-apply:hover:not(:disabled) {
+  background-color: #a94f28;
+}
+
+.btn-coupon-remove {
+  background-color: transparent;
+  color: var(--color-accent);
+  font-size: 1.1rem;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+}
+
+.btn-coupon-remove:hover:not(:disabled) {
+  background-color: rgba(196, 99, 50, 0.15);
+}
+
+.coupon-active {
+  margin-top: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.coupon-badge {
+  background-color: var(--color-accent);
+  color: var(--color-text-light);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.coupon-text {
+  opacity: 0.85;
+}
+
+/* ===============================
+   ACTIONS / BUTTONS (SUMMARY)
+   =============================== */
+
+.cart-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  border-top: 2px solid #C5B888;
+}
+
+.btn {
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: #1F3A2C;
+  color: #E5DDB8;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #2D5740;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(31, 58, 44, 0.3);
+}
+
+.btn-secondary {
+  background-color: #8B7355;
+  color: #FFFFFF;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #6B5D47;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(139, 115, 85, 0.3);
+}
+
+.btn-danger {
+  background-color: transparent;
+  color: var(--color-accent);
+  border: 1px solid rgba(196, 99, 50, 0.6);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: rgba(196, 99, 50, 0.15);
+}
+
+

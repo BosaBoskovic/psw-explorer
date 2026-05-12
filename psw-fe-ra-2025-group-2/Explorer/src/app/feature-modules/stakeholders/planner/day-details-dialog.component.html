@@ -1,0 +1,99 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h2>{{ data.date | date:'EEEE, MMMM d, yyyy' }}</h2>
+    <button class="close-btn" (click)="onClose()">✕</button>
+  </div>
+
+  <!-- Sticky Note - positioned over header -->
+  <div class="sticky-note-wrapper" *ngIf="data.dayEntry">
+    <div class="sticky-note">
+      <div class="sticky-note-pin">📌</div>
+      
+      <div class="sticky-note-header">
+        <h3>Day Notes</h3>
+        <button class="edit-btn-small" (click)="onEditDayNotes()" *ngIf="!isEditingDayNotes">
+          ✏️
+        </button>
+      </div>
+      
+      <!-- View Mode -->
+      <div *ngIf="!isEditingDayNotes">
+        <div class="sticky-note-content" *ngIf="data.dayEntry.notes">
+          {{ data.dayEntry.notes }}
+        </div>
+        <div class="sticky-note-empty" *ngIf="!data.dayEntry.notes">
+          <p>No notes for this day.</p>
+          <button class="btn-secondary-small" (click)="onEditDayNotes()">Add Notes</button>
+        </div>
+      </div>
+      
+      <!-- Edit Mode -->
+      <div *ngIf="isEditingDayNotes" class="sticky-note-edit">
+        <textarea 
+          [(ngModel)]="editedDayNotes" 
+          rows="3"
+          class="form-control"
+          placeholder="Enter day notes..."></textarea>
+        <div class="edit-actions">
+          <button class="btn-secondary-small" (click)="onCancelDayNotes()">Cancel</button>
+          <button class="btn-primary-small" (click)="onSaveDayNotes()">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dialog-content">
+    <!-- Scheduled Tours Section -->
+    <div class="scheduled-tours-section">
+      <div class="section-header">
+        <h3>Scheduled Tours</h3>
+        <span class="tour-count" *ngIf="data.dayEntry">
+          {{ data.dayEntry.entries.length }} tour(s)
+        </span>
+      </div>
+
+      <!-- If no tours scheduled -->
+      <div class="no-tours" *ngIf="!data.dayEntry || data.dayEntry.entries.length === 0">
+        <p>No tours scheduled for this day.</p>
+      </div>
+
+      <!-- Tour Cards -->
+      <div class="tour-list" *ngIf="data.dayEntry && data.dayEntry.entries.length > 0">
+        <div *ngFor="let schedule of data.dayEntry.entries" class="tour-card">
+          
+          <!-- Tour Header -->
+          <div class="tour-card-header">
+            <div class="tour-name">{{ schedule.tourName }}</div>
+            <div class="tour-actions">
+              <button class="action-btn edit" (click)="onEdit(schedule)" title="Edit" style="font-size:1.1rem; padding:2px 6px;">✏️</button>
+              <button class="action-btn delete" (click)="onDelete(schedule)" title="Delete" style="font-size:1.1rem; padding:2px 6px;">🗑️</button>
+              <button class="action-btn details" (click)="onViewTourDetails(schedule, $event)" title="Tour Info" style="display:flex;align-items:center;justify-content:center;">
+                <mat-icon style="color:#1565c0; font-size:22px; font-weight:bold; display:flex; align-items:center; justify-content:center;">info_outline</mat-icon>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tour Time -->
+          <div class="tour-time">
+            <span class="time-range">
+              {{ schedule.start | date:'HH:mm' }} - {{ schedule.end | date:'HH:mm' }}
+            </span>
+            <span class="duration">
+              ({{ formatDuration(schedule.start, schedule.end) }})
+            </span>
+          </div>
+
+          <!-- Tour Notes -->
+          <div class="tour-notes" *ngIf="schedule.notes">
+            <strong>Notes:</strong> {{ schedule.notes }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Actions -->
+  <div class="dialog-footer">
+    <button class="btn-primary" (click)="onClose()">Close</button>
+  </div>
+</div>

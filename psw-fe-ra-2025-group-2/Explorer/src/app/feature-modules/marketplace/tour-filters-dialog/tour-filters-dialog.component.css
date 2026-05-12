@@ -1,0 +1,129 @@
+/* FILTER DIALOG – WRAPPER */
+
+.tour-filters-dialog .mdc-dialog__surface {
+  background: var(--color-sand);
+  color: var(--color-text-dark);
+  border-radius: 18px;
+  padding: 1.8rem 2rem;
+  font-family: var(--font-body);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* TITLE */
+
+.tour-filters-dialog .mat-mdc-dialog-title {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--color-text-dark);
+  text-align: center;
+  margin-bottom: 1.2rem;
+}
+
+/* FORM FIELDS */
+
+.tour-filters-dialog .mdc-text-field {
+  background: rgba(247, 243, 232, 0.85);
+  border-radius: 999px;
+}
+
+.tour-filters-dialog .mat-mdc-form-field {
+  width: 100%;
+}
+
+/* DIFFICULTY */
+
+.difficulty-group {
+  margin: 1rem 0 1.2rem;
+}
+
+.difficulty-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-dark);
+  margin-bottom: 0.4rem;
+}
+
+/* CHECKBOX ROW */
+
+.difficulty-options {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* FILTER GROUPS (for new advanced filters) */
+
+.filter-group {
+  margin: 1rem 0 1.2rem;
+}
+
+.filter-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-dark);
+  margin-bottom: 0.4rem;
+}
+
+.filter-options {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.tour-filters-dialog .mat-mdc-checkbox {
+  --mdc-checkbox-selected-checkmark-color: var(--color-text-light);
+  --mdc-checkbox-selected-focus-icon-color: var(--color-accent);
+  --mdc-checkbox-selected-hover-icon-color: var(--color-accent);
+  --mdc-checkbox-selected-icon-color: var(--color-accent);
+  --mdc-checkbox-unselected-icon-color: rgba(24, 32, 21, 0.4);
+
+  font-size: 0.65rem;
+  color: var(--color-text-dark);
+}
+
+/* PRICE RANGE */
+
+.price-range {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+/* ACTIONS */
+
+.tour-filters-dialog .mat-mdc-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.4rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(24, 32, 21, 0.15);
+}
+
+/* RESET / CANCEL */
+
+.tour-filters-dialog button[mat-button] {
+   background: var(--color-accent);
+  color: var(--color-text-light);
+  border-radius: 999px;
+  opacity: 0.85;
+}
+
+/* APPLY */
+
+.tour-filters-dialog button[mat-raised-button] {
+  background: var(--color-bg-alt);
+  color: var(--color-text-light);
+  border-radius: 999px;
+  padding: 0.45rem 1.4rem;
+  font-weight: 500;
+}
+
+.tour-filters-dialog button[mat-raised-button]:hover {
+  filter: brightness(1.05);
+}

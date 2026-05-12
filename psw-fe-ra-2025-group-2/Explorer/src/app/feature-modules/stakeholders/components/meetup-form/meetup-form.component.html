@@ -1,0 +1,52 @@
+<div class="meetup-form-card">
+  <h3>{{ form.value.id ? 'Edit meetup' : 'Create meetup' }}</h3>
+
+  <form [formGroup]="form" (ngSubmit)="onSave()">
+    <div class="row">
+      <label for="name">Name</label>
+      <input id="name" formControlName="name" />
+      <div class="error" *ngIf="form.get('name')?.invalid && form.get('name')?.touched">
+        The name is required.
+      </div>
+    </div>
+
+    <div class="row">
+      <label for="description">Description (Markdown)</label>
+      <textarea id="description" formControlName="description" rows="5"></textarea>
+      <div class="error" *ngIf="form.get('description')?.invalid && form.get('description')?.touched">
+       The description is required.
+      </div>
+    </div>
+
+    <div class="row">
+      <label for="date">Date and time of meeting</label>
+      <input id="date" type="datetime-local" formControlName="date" />
+      <div class="error" *ngIf="form.get('date')?.invalid && form.get('date')?.touched">
+        The date is required.
+      </div>
+    </div>
+
+    <div class="row">
+      <label>Meetup location</label>
+    
+      <xp-map
+        [objects]="mapPoints"
+        [enableRouting]="false"
+        [readonly]="false"
+        (pointSelected)="onMapClick($event)"
+        [centerLat]="centerLat"
+        [centerLng]="centerLng"
+        [zoom]="zoom"
+      ></xp-map>
+    
+      <div class="error" *ngIf="locationRequired">
+        Please select a location on the map.
+      </div>
+    </div>
+    
+    <div class="buttons">
+      <button type="submit" [disabled]="submitting">{{ form.value.id ? 'Save changes' : 'Create' }}</button>
+      <button type="button" (click)="onCancel()" [disabled]="submitting">Cancel</button>
+    </div>
+  </form>
+</div>

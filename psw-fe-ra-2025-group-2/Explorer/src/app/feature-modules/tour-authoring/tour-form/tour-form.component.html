@@ -1,0 +1,334 @@
+<div class="form-container">
+  <h3>{{ editMode ? 'Update Tour' : 'Create New Tour' }}</h3>
+  <div class="form-back-btn-row">
+    <button
+      mat-stroked-button
+      class="btn-back btn-brown-outline btn-form-size"
+      type="button"
+      (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon> Back
+    </button>
+  </div>
+  <div *ngIf="isArchived" class="archived-warning">
+    <mat-icon>archive</mat-icon>
+    <span>This tour is archived and cannot be modified.</span>
+  </div>
+
+  <form [formGroup]="tourForm" (ngSubmit)="save()">
+    <div class="form-section basic-info-section">
+      <h4><mat-icon>info</mat-icon> Basic Information</h4>
+      <div class="basic-info-grid">
+        <mat-form-field appearance="fill">
+          <mat-label><mat-icon class="input-icon">flag</mat-icon> Tour Name</mat-label>
+          <input matInput formControlName="name" placeholder="e.g. Belgrade Fortress Walk" />
+          <mat-error *ngIf="tourForm.controls['name'].hasError('required')">
+            Tour name is required.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label><mat-icon class="input-icon">subject</mat-icon> Description</mat-label>
+          <textarea
+            matInput
+            formControlName="description"
+            cdkTextareaAutosize
+            cdkAutosizeMaxRows="6"
+            placeholder="Describe the tour, what to expect, highlights, etc."></textarea>
+          <mat-error *ngIf="tourForm.controls['description'].hasError('required')">
+            Description is required.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label><mat-icon class="input-icon">terrain</mat-icon> Difficulty</mat-label>
+          <mat-select formControlName="difficulty">
+            <mat-option [value]="1">Very Easy</mat-option>
+            <mat-option [value]="2">Easy</mat-option>
+            <mat-option [value]="3">Medium</mat-option>
+            <mat-option [value]="4">Hard</mat-option>
+            <mat-option [value]="5">Very Hard</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label><mat-icon class="input-icon">label</mat-icon> Tags (comma separated)</mat-label>
+          <input matInput formControlName="tags" placeholder="e.g. history, family, outdoors" />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label><mat-icon class="input-icon">attach_money</mat-icon> Price</mat-label>
+          <input matInput type="number" formControlName="price" placeholder="e.g. 1500" />
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h4><mat-icon>filter_list</mat-icon> Tour Characteristics</h4>
+      <div class="basic-info-grid">
+        <mat-form-field appearance="fill">
+          <mat-label><mat-icon class="input-icon">terrain</mat-icon> Environment Type</mat-label>
+          <mat-select formControlName="environmentType">
+            <mat-option [value]="null">Not specified</mat-option>
+            <mat-option *ngFor="let env of environmentTypes" [value]="env.value">
+              {{ env.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label><mat-icon class="input-icon">hiking</mat-icon> Adventure Level</mat-label>
+          <mat-select formControlName="adventureLevel">
+            <mat-option [value]="null">Not specified</mat-option>
+            <mat-option *ngFor="let level of adventureLevels" [value]="level.value">
+              {{ level.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label"><mat-icon>groups</mat-icon> Suitable For:</span>
+        <div class="filter-options">
+          <mat-checkbox
+            *ngFor="let option of suitableForOptions"
+            [checked]="selectedSuitableFor.includes(option.value)"
+            (change)="toggleSuitableFor(option.value)"
+            [disabled]="isArchived">
+            {{ option.label }}
+          </mat-checkbox>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label"><mat-icon>restaurant</mat-icon> Food Types:</span>
+        <div class="filter-options">
+          <mat-checkbox
+            *ngFor="let food of foodTypes"
+            [checked]="selectedFoodTypes.includes(food.value)"
+            (change)="toggleFoodType(food.value)"
+            [disabled]="isArchived">
+            {{ food.label }}
+          </mat-checkbox>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label"><mat-icon>local_activity</mat-icon> Activity Types:</span>
+        <div class="filter-options">
+          <mat-checkbox
+            *ngFor="let activity of activityTypes"
+            [checked]="selectedActivityTypes.includes(activity.value)"
+            (change)="toggleActivityType(activity.value)"
+            [disabled]="isArchived">
+            {{ activity.label }}
+          </mat-checkbox>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h4><mat-icon>timer</mat-icon> Estimated Durations (minutes)</h4>
+      <div class="durations-row">
+  <div class="duration-field">
+    <mat-form-field appearance="fill">
+      <mat-label>Walking (min)</mat-label>
+      <input matInput type="number" formControlName="walkingMinutes" />
+    </mat-form-field>
+
+    <button mat-icon-button type="button"
+            (click)="clearDuration('walkingMinutes')"
+            [disabled]="isArchived">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="duration-field">
+    <mat-form-field appearance="fill">
+      <mat-label>Bicycle (min)</mat-label>
+      <input matInput type="number" formControlName="bicycleMinutes" />
+    </mat-form-field>
+
+    <button mat-icon-button type="button"
+            (click)="clearDuration('bicycleMinutes')"
+            [disabled]="isArchived">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+    <div class="duration-field">
+      <mat-form-field appearance="fill">
+        <mat-label>Car (min)</mat-label>
+        <input matInput type="number" formControlName="carMinutes" />
+      </mat-form-field>
+
+      <button mat-icon-button type="button"
+              (click)="clearDuration('carMinutes')"
+              [disabled]="isArchived">
+        <mat-icon>close</mat-icon>
+        </button>
+      </div>
+    </div>
+      <div class="form-hint"><mat-icon>info</mat-icon> Fill only the durations that make sense for your tour.</div>
+    </div>
+
+    <div class="form-section">
+      <h4><mat-icon>backpack</mat-icon> Required Equipment</h4>
+      <div *ngIf="equipmentLoading">
+        Loading equipment...
+      </div>
+      <div *ngIf="!equipmentLoading && equipment.length === 0">
+        <p>No equipment available.</p>
+      </div>
+      <div *ngIf="!equipmentLoading && equipment.length > 0" class="equipment-list equipment-required-checkbox">
+        <div class="equipment-item" *ngFor="let item of equipment">
+          <mat-checkbox
+            color="warn"
+            [checked]="selectedEquipmentIds.includes(item.id)"
+            (change)="onEquipmentToggled(item.id, $event.checked)"
+            [disabled]="isArchived">
+            <strong>{{ item.name }}</strong>
+          </mat-checkbox>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button
+        mat-raised-button
+        class="btn-save btn-form-size btn-orange"
+        type="submit"
+        [disabled]="isArchived">
+        <mat-icon>check_circle</mat-icon> {{ editMode ? 'Update Tour' : 'Create Tour' }}
+      </button>
+      <button
+        mat-stroked-button
+        color="accent"
+        class="btn-cancel btn-brown-outline btn-form-size"
+        type="button"
+        (click)="cancel()">
+        <mat-icon>close</mat-icon> Cancel
+      </button>
+    </div>
+  </form>
+</div>
+
+<div class="key-points-section" *ngIf="editMode && tourId">
+  <h3>Key Points</h3>
+
+  <div class="content-grid">
+    <div class="key-points-list">
+      <div class="key-points-header">
+        <button
+          mat-raised-button
+          color="primary"
+          class="btn-add-keypoint"
+          (click)="addNewKeyPoint()"
+          [disabled]="isArchived">
+          <mat-icon>add_location</mat-icon> Add Key Point
+        </button>
+      </div>
+
+      <div *ngIf="keyPoints.length === 0" class="empty-state">
+        <p>No key points defined.</p>
+        <p><small>Click "Add Key Point" button above or click on the map.</small></p>
+      </div>
+
+      <div
+        cdkDropList
+        (cdkDropListDropped)="onKeyPointsReordered($event)"
+        [cdkDropListDisabled]="isArchived"
+        class="keypoints-drag-list">
+        <div
+          *ngFor="let kp of keyPoints; let i = index"
+          class="key-point-item"
+          cdkDrag
+          [cdkDragDisabled]="isArchived">
+          <div class="drag-handle" cdkDragHandle>
+            <mat-icon>drag_indicator</mat-icon>
+          </div>
+          <div class="key-point-content">
+            <div class="key-point-header">
+              <span class="key-point-number">{{ i + 1 }}.</span>
+              <strong>{{ kp?.name || 'Unnamed' }}</strong>
+            </div>
+            <p class="key-point-description">
+              {{ kp?.description || 'No description' }}
+            </p>
+            <small
+              class="key-point-coords"
+              *ngIf="kp?.latitude != null && kp?.longitude != null">
+              {{ kp.latitude.toFixed(6) }}, {{ kp.longitude.toFixed(6) }}
+            </small>
+          </div>
+          <div class="key-point-actions">
+            <button
+              mat-icon-button
+              class="icon-btn"
+              (click)="editKeyPoint(kp)"
+              [disabled]="isArchived"
+              matTooltip="Edit">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button
+              mat-icon-button
+              class="icon-btn danger"
+              (click)="deleteKeyPoint(kp)"
+              [disabled]="isArchived"
+              matTooltip="Delete">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-container">
+      <div class="route-info" *ngIf="keyPoints.length >= 2 && routeLength > 0">
+        <mat-icon>straighten</mat-icon>
+        <span>
+          Total Distance:
+          <strong>{{ (routeLength / 1000).toFixed(2) }} km</strong>
+        </span>
+      </div>
+      <xp-map
+        [waypoints]="mapPoints"
+        [objects]="tempMarker ? [tempMarker] : []"
+        [readonly]="isArchived"
+        [enableRouting]="keyPoints.length >= 2"
+        [autoFitBounds]="keyPoints.length > 0"
+        (pointSelected)="onMapClick($event)"
+        (routeCalculated)="onRouteCalculated($event)">
+      </xp-map>
+      <p class="map-hint" *ngIf="!isArchived">
+        <mat-icon>info</mat-icon>
+        Click on the map to add a new key point or change position while editing
+      </p>
+    </div>
+  </div>
+
+    <div class="modal-overlay" *ngIf="showKeyPointForm" (click)="onKeyPointFormCancelled()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <xp-key-point-form
+        [keyPoint]="selectedKeyPoint"
+        [latitude]="clickedLatitude"
+        [longitude]="clickedLongitude"
+        [tourId]="tourId"
+        (saved)="onKeyPointSaved($event)"
+        (cancelled)="onKeyPointFormCancelled()"
+
+        (filesSelected)="onKeyPointFilesSelected($event)"
+        (uploadImages)="uploadImagesForSelectedKeyPoint()"
+        (setCover)="setTourCoverFromKeyPointImage($event)"
+        (removeImageClicked)="removeKeyPointImage($event)"
+
+        [uploadDisabled]="isArchived || keyPointImagesUploading || selectedKeyPointFiles.length === 0"
+        [coverDisabled]="settingTourCover"
+        [removeDisabled]="isArchived"
+        [isCoverFn]="isTourCover.bind(this)"
+      >
+      </xp-key-point-form>
+
+
+      </div>
+    </div>
+  </div>

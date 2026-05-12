@@ -1,0 +1,116 @@
+.tourist-map-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-main);
+}
+
+/* Header */
+.map-header {
+  background: linear-gradient(135deg, var(--color-bg-alt) 0%, var(--color-bg-main) 100%);
+  color: var(--color-text-light);
+  padding: 20px 30px;
+  box-shadow: var(--shadow-soft);
+}
+
+.map-header h1 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 28px;
+}
+
+.map-header .subtitle {
+  margin: 5px 0 0 0;
+  opacity: 0.9;
+  font-size: 14px;
+  color: var(--color-text-light);
+}
+
+/* Loading State */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 400px;
+  gap: 20px;
+}
+
+.loading-container p {
+  color: var(--color-text-light);
+  opacity: 0.8;
+  font-size: 16px;
+}
+
+/* Error State */
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 400px;
+  gap: 20px;
+}
+
+.error-container mat-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: var(--color-accent);
+}
+
+.error-container p {
+  color: var(--color-text-light);
+  opacity: 0.8;
+  font-size: 16px;
+}
+
+/* Map Display */
+.map-display {
+  position: relative;
+  flex: 1;
+  background: var(--color-card);
+  overflow: hidden;
+}
+
+.map-display xp-map {
+  height: 100%;
+  display: block;
+}
+
+/* Empty State */
+.empty-state {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: var(--color-text-dark);
+  z-index: 1000;
+  background: var(--color-card);
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-soft);
+}
+
+.empty-state mat-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 10px;
+  color: var(--color-accent);
+}
+
+.empty-state h3 {
+  margin: 10px 0;
+  color: var(--color-text-dark);
+}
+
+.empty-state p {
+  margin: 5px 0;
+  font-size: 14px;
+  color: var(--color-text-dark);
+  opacity: 0.85;
+}

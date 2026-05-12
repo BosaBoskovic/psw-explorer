@@ -1,0 +1,43 @@
+<div class="map-container">
+  <div class="map-frame">
+    <!-- Dynamic ID for each map instance -->
+    <div [id]="mapId" #mapContainer></div>
+    
+    <!-- Route Info Panel -->
+    <div class="route-info-panel" *ngIf="showRouteInfo && routeInfo">
+      <div class="route-info-content">
+        <div class="route-metric">
+          <mat-icon>straighten</mat-icon>
+          <span class="metric-label">Distance:</span>
+          <span class="metric-value">{{ getDistanceText() }}</span>
+        </div>
+        <div class="route-metric">
+          <mat-icon>schedule</mat-icon>
+          <span class="metric-label">Duration:</span>
+          <span class="metric-value">{{ getDurationText() }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Control Buttons -->
+    <div class="map-controls" *ngIf="!readonly">
+      <button 
+        mat-mini-fab 
+        color="warn" 
+        matTooltip="Clear Route"
+        *ngIf="enableRouting && routeControl"
+        (click)="clearRoute()">
+        <mat-icon>route</mat-icon>
+      </button>
+      
+      <button 
+        mat-mini-fab 
+        color="accent" 
+        matTooltip="Reset All Markers"
+        *ngIf="showResetButton"
+        (click)="resetMarkers()">
+        <mat-icon>clear_all</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>

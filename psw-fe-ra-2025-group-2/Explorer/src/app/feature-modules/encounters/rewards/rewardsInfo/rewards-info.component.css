@@ -1,0 +1,591 @@
+:host {
+  display: block;
+  padding: 20px 12px;
+}
+
+.rewards-info-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding: 0 4px;
+}
+
+.header h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--color-bg-main);
+  font-weight: 900;
+  font-size: 28px;
+}
+
+.header mat-icon {
+  font-size: 36px;
+  width: 36px;
+  height: 36px;
+}
+
+.loading-container,
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 32px;
+  text-align: center;
+  background: var(--color-sand);
+  border-radius: 18px;
+  margin-top: 24px;
+}
+
+.loading-container mat-icon,
+.error-container mat-icon {
+  font-size: 72px;
+  width: 72px;
+  height: 72px;
+  color: rgba(31, 58, 44, 0.5);
+  margin-bottom: 16px;
+}
+
+.error-container mat-icon {
+  color: #BC4639;
+}
+
+/* Progress Card */
+.progress-card {
+  background: var(--color-sand) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--shadow-soft) !important;
+  margin-bottom: 32px;
+  border: 2px solid rgba(31, 58, 44, 0.15) !important;
+}
+
+.progress-card mat-card-header {
+  background: rgba(31, 58, 44, 0.08);
+  padding: 16px 20px;
+  border-radius: 16px 16px 0 0;
+}
+
+.progress-card mat-card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-bg-main);
+  font-weight: 900;
+  font-size: 20px;
+  margin: 0;
+}
+
+.progress-card mat-card-title mat-icon {
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+}
+
+.progress-card mat-card-content {
+  padding: 24px 20px !important;
+}
+
+.current-level-display {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 24px;
+}
+
+.level-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-accent), #d4721e);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(230, 126, 34, 0.35);
+  flex-shrink: 0;
+}
+
+.level-number {
+  font-size: 48px;
+  font-weight: 900;
+  color: white;
+  line-height: 1;
+}
+
+.level-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.95);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.xp-info {
+  flex: 1;
+}
+
+.xp-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(24, 32, 21, 0.7);
+  margin-bottom: 6px;
+}
+
+.xp-value {
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--color-bg-main);
+  line-height: 1;
+}
+
+.next-reward-progress {
+  background: rgba(31, 58, 44, 0.06);
+  border-radius: 14px;
+  padding: 18px;
+  border: 1px solid rgba(31, 58, 44, 0.12);
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.progress-label {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--color-bg-main);
+}
+
+.progress-percentage {
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--color-accent);
+}
+
+.progress-bar-container {
+  height: 12px;
+  background: rgba(31, 58, 44, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent), #d4721e);
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+.progress-hint {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(24, 32, 21, 0.6);
+  letter-spacing: 0.05em;
+}
+
+.max-level-message {
+  text-align: center;
+  padding: 24px;
+  background: rgba(76, 175, 80, 0.08);
+  border-radius: 14px;
+  border: 2px solid rgba(76, 175, 80, 0.25);
+}
+
+.max-level-message mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: #4caf50;
+  margin-bottom: 12px;
+}
+
+.max-level-message p {
+  margin: 8px 0;
+  color: var(--color-bg-main);
+  font-weight: 700;
+}
+
+.bonus-info {
+  font-size: 14px;
+  color: rgba(24, 32, 21, 0.75);
+  font-weight: 600 !important;
+}
+
+/* Info Section */
+.info-section {
+  margin-bottom: 40px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px 0;
+  color: var(--color-bg-main);
+  font-weight: 900;
+  font-size: 22px;
+}
+
+.section-title mat-icon {
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.info-card {
+  background: var(--color-sand);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  border: 2px solid rgba(31, 58, 44, 0.12);
+  transition: all 0.3s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  border-color: var(--color-accent);
+}
+
+.info-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 16px;
+  background: linear-gradient(135deg, var(--color-accent), #d4721e);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-icon mat-icon {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+  color: white;
+}
+
+.info-card h4 {
+  margin: 0 0 8px 0;
+  color: var(--color-bg-main);
+  font-weight: 900;
+  font-size: 16px;
+}
+
+.info-card p {
+  margin: 0;
+  color: rgba(24, 32, 21, 0.75);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Levels Timeline */
+.levels-section {
+  margin-bottom: 40px;
+}
+
+.levels-timeline {
+  position: relative;
+  padding-left: 60px;
+}
+
+.level-item {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.level-connector {
+  position: absolute;
+  left: -41px;
+  top: 50px;
+  width: 3px;
+  height: calc(100% + 32px);
+  background: rgba(31, 58, 44, 0.2);
+}
+
+.level-completed .level-connector {
+  background: #4caf50;
+}
+
+.level-marker {
+  position: absolute;
+  left: -60px;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.level-number-small {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--color-bg-main);
+}
+
+.level-icon {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+  color: rgba(31, 58, 44, 0.4);
+}
+
+.level-completed .level-icon {
+  color: #4caf50;
+}
+
+.level-current .level-icon {
+  color: var(--color-accent);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+.level-card {
+  background: var(--color-sand) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--shadow-soft) !important;
+  border: 2px solid rgba(31, 58, 44, 0.15) !important;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.level-card:hover {
+  transform: translateX(8px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15) !important;
+}
+
+.level-completed .level-card {
+  border-color: rgba(76, 175, 80, 0.4) !important;
+}
+
+.level-current .level-card {
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 4px 16px rgba(230, 126, 34, 0.25) !important;
+}
+
+.level-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: rgba(31, 58, 44, 0.06);
+  border-bottom: 1px solid rgba(31, 58, 44, 0.12);
+}
+
+.level-badge-large {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  font-size: 16px;
+  color: var(--color-bg-main);
+}
+
+.level-badge-large mat-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+  color: var(--color-accent);
+}
+
+.discount-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, var(--color-accent), #d4721e);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(230, 126, 34, 0.3);
+}
+
+.discount-amount {
+  font-size: 24px;
+  font-weight: 900;
+  color: white;
+  line-height: 1;
+}
+
+.discount-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.level-card-body {
+  padding: 20px;
+}
+
+.reward-description {
+  margin: 0 0 16px 0;
+  color: var(--color-bg-main);
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.reward-features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: rgba(24, 32, 21, 0.85);
+}
+
+.feature-item mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.level-status-info {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(31, 58, 44, 0.12);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+
+.status-badge mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.level-completed .status-badge {
+  background: rgba(76, 175, 80, 0.15);
+  color: #2e7d32;
+  border: 1px solid rgba(76, 175, 80, 0.35);
+}
+
+.level-current .status-badge {
+  background: rgba(230, 126, 34, 0.15);
+  color: #d4721e;
+  border: 1px solid rgba(230, 126, 34, 0.35);
+}
+
+.level-locked .status-badge {
+  background: rgba(158, 158, 158, 0.15);
+  color: #616161;
+  border: 1px solid rgba(158, 158, 158, 0.35);
+}
+
+/* Bonus Level Styles */
+.bonus-level {
+  opacity: 0.95;
+}
+
+.bonus-marker .level-icon {
+  color: #9c27b0;
+}
+
+.bonus-card {
+  border-color: rgba(156, 39, 176, 0.3) !important;
+}
+
+.bonus-badge {
+  color: #9c27b0 !important;
+}
+
+.bonus-badge mat-icon {
+  color: #9c27b0 !important;
+}
+
+.bonus-discount {
+  background: linear-gradient(135deg, #9c27b0, #7b1fa2) !important;
+}
+
+.bonus-explanation {
+  margin-top: 12px;
+  padding: 12px;
+  background: rgba(156, 39, 176, 0.08);
+  border-radius: 10px;
+  border: 1px solid rgba(156, 39, 176, 0.2);
+  font-size: 13px;
+  color: rgba(24, 32, 21, 0.85);
+  line-height: 1.5;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .rewards-info-container {
+    padding: 16px 8px;
+  }
+
+  .header h2 {
+    font-size: 22px;
+  }
+
+  .current-level-display {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .levels-timeline {
+    padding-left: 0;
+  }
+
+  .level-marker,
+  .level-connector {
+    display: none;
+  }
+
+  .level-card-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+}

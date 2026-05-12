@@ -1,0 +1,195 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+
+.cdk-overlay-pane:has(xp-secret-unlocked) .mat-mdc-dialog-container,
+.cdk-overlay-pane:has(xp-secret-unlocked) .mdc-dialog__container,
+.cdk-overlay-pane:has(xp-secret-unlocked) .mdc-dialog__surface {
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+body .mat-mdc-dialog-container:has(xp-secret-unlocked) {
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body .mdc-dialog__surface:has(xp-secret-unlocked) {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.secret-unlocked-backdrop,
+.cdk-overlay-backdrop.secret-unlocked-backdrop {
+  backdrop-filter: blur(4px);
+  background-color: rgba(0, 0, 0, 0.5) !important;
+}
+/* Explorer Global Styles */
+
+:root {
+  --color-bg-main: #1F3A2C;
+  --color-bg-alt: #2F4B3A;
+  --color-card: #e0d7ba;
+  --color-sand: #F2EBD9;
+  --color-accent: #C46332;
+  --color-olive: #DCCFA8;
+  --color-olive-deep:#c5b583;
+  --color-text-dark: #182015;
+  --color-text-light: #F7F3E8;
+
+  --font-heading: "Cormorant Garamond", "Lora", serif;
+  --font-body: "Inter", "Open Sans", sans-serif;
+
+  --spacing-section: 4rem;
+
+    /* RADIUS */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-text-light);
+  background-color: var(--color-bg-main);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  margin: 0 0 1rem;
+}
+
+.section {
+  padding: var(--spacing-section) 6vw;
+}
+
+.hero {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: var(--color-bg-main);
+  color: var(--color-text-light);
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: var(--color-text-light);
+  border: none;
+  padding: 0.9rem 2rem;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background-color: var(--color-sand);
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  padding: 0.9rem 2rem;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+.card {
+  background-color: var(--color-card);
+  color: var(--color-text-dark);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  padding: 1.5rem;
+}
+
+.grid-routes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.icon-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: var(--color-sand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.75rem;
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Bundle View Dialog Styles */
+.bundle-view-dialog .mat-mdc-dialog-container,
+.bundle-view-dialog .mdc-dialog__container,
+.bundle-view-dialog .mdc-dialog__surface {
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  background-color: #F2EBD9 !important;
+}
+
+.bundle-view-dialog .mat-mdc-dialog-container .mdc-dialog__surface {
+  border-radius: 20px !important;
+  background-color: #F2EBD9 !important;
+}
+
+
+/* Tooltip Badge for Filter Button */
+.btn-filters {
+  position: relative;
+}
+
+.filter-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #C46332;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(196, 99, 50, 0.4);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 2px 8px rgba(196, 99, 50, 0.4);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(196, 99, 50, 0.6);
+  }
+}

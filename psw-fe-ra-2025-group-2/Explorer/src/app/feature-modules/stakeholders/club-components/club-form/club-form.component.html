@@ -1,0 +1,86 @@
+<div class="club-form-container">
+  <h2>{{ isEditMode ? 'Edit club' : 'Add new club' }}</h2>
+
+  <form [formGroup]="clubForm" (ngSubmit)="onSubmit()">
+
+    <!-- Ime kluba -->
+    <div class="form-field">
+      <label for="club-name">Club name</label>
+      <input id="club-name" type="text" formControlName="name" />
+    </div>
+    <div *ngIf="isEditMode && originalClub">
+      
+    </div>
+
+    <!-- Opis kluba -->
+    <div class="form-field">
+      <label for="club-description">Description</label>
+      <textarea id="club-description" rows="4" formControlName="description"></textarea>
+    </div>
+    <div *ngIf="isEditMode && originalClub">
+     
+    </div>
+
+<!-- Upload images -->
+<div class="upload-wrap">
+  <div
+    class="dropzone"
+    [class.dragging]="isDragging"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+    (drop)="onDrop($event)"
+    (click)="triggerFilePicker(fileInput)"
+    role="button"
+    tabindex="0"
+  >
+    <div class="dropzone-content">
+      <div class="dz-title">Drag & drop image here</div>
+      <div class="dz-subtitle">or</div>
+
+      <button type="button" class="choose-btn" (click)="triggerFilePicker(fileInput); $event.stopPropagation()">
+        Choose file
+      </button>
+
+      <div class="dz-hint">JPG / PNG / WEBP • max 10MB</div>
+      <div class="dz-hint" *ngIf="uploading">Uploading...</div>
+    </div>
+
+    <input
+      #fileInput
+      class="hidden-file-input"
+      type="file"
+      accept="image/*"
+      (change)="onImageSelected($event)"
+    />
+  </div>
+
+  <div class="error-message" *ngIf="duplicateImageError">
+    {{ duplicateImageError }}
+  </div>
+
+  <!-- Preview list -->
+  <div *ngIf="imageUrls.length > 0" class="images-preview">
+    <div class="img-tile" *ngFor="let ctrl of imageUrls.controls; let i = index">
+      <img [src]="resolveImg(ctrl.value)" alt="Club image" />
+      <button type="button" (click)="removeImage(i)">Remove</button>
+    </div>
+  </div>
+</div>
+
+
+
+    <!-- Dugmad -->
+  <div class="form-actions">
+  <button class="primary-btn" type="submit" 
+          [disabled]="clubForm.invalid || imageUrls.length === 0">
+    {{ isEditMode ? 'Save changes' : 'Create club' }}
+  </button>
+
+  <button class="secondary-btn" type="button" (click)="onCancel()">
+    Cancel
+  </button>
+</div>
+
+
+  </form>
+</div>

@@ -1,0 +1,62 @@
+<div class="author-awards-page">
+  <div class="author-awards-header">
+    <h1>Author Awards</h1>
+    <button (click)="onAddClicked()" mat-raised-button class="add-btn" aria-label="Schedule awards" matTooltip="Schedule awards" style="margin-left: auto;">
+      <mat-icon>add</mat-icon>
+      <span>Schedule awards</span>
+    </button>
+  </div>
+  
+  <section class="section" id="author-awards">
+    <div id="awards-details" [class.table-only]="!shouldRenderForm">
+      <div class="table-section">
+        <table *ngIf="awards.length > 0">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Description</th>
+              <th>Year</th>
+              <th>Voting Start</th>
+              <th>Voting End</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let a of awards">
+              <td>{{a.name}}</td>
+              <td>{{a.description}}</td>
+              <td>{{a.year}}.</td>
+              <td>{{a.votingStartDate}}</td>
+              <td>{{a.votingEndDate}}</td>
+              <td>
+                <span [ngClass]="a.state === 'Active' ? 'status-active' : 'status-inactive'">
+                  {{a.state}}
+                </span>
+              </td>
+              <td>
+                <div class="action-buttons">
+                  <button mat-icon-button class="icon-btn" matTooltip="Edit" (click)="onEditClicked(a)">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button mat-icon-button class="icon-btn danger" matTooltip="Delete" (click)="onDeleteClicked(a.id || 0)">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <div class="empty-state" *ngIf="awards.length === 0">
+          <mat-icon>emoji_events</mat-icon>
+          <p>No awards found. Click "Schedule awards" to create one.</p>
+        </div>
+      </div>
+      
+      <div class="form-section" *ngIf="shouldRenderForm">
+        <xp-author-awards-form [awards]="selectedAwards" [shouldEdit]="isEditMode" (awardsUpdated)="getAwards()" (formClosed)="onFormClosed()"></xp-author-awards-form>
+      </div>
+    </div>
+  </section>
+</div>

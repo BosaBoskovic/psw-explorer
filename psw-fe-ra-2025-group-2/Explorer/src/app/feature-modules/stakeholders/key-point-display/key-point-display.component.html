@@ -1,0 +1,255 @@
+<div class="container">
+  
+  <div class="header" *ngIf="!isTourCompleted">
+    <h1>Tour Execution</h1>
+    <p class="progress-text">
+      {{ completedKeyPoints.length }} / {{ getTotalKeyPoints() }} completed ({{ getProgress() }}%)
+    </p>
+  </div>
+
+  <div class="message" *ngIf="successMessage">
+    <mat-icon>check_circle</mat-icon> {{ successMessage }}
+  </div>
+  
+  <div class="error" *ngIf="errorMessage">
+    <mat-icon>error</mat-icon> {{ errorMessage }}
+  </div>
+
+  <div class="progress-roadmap" *ngIf="!isTourCompleted && execution && execution.keyPointData">
+    <h3 style="margin: 0 0 15px 0; color: #333;">Progress</h3>
+    <div class="roadmap-container">
+      <div class="roadmap-item" 
+           *ngFor="let kp of execution.keyPointData; let i = index"
+           [class.completed]="completedKeyPoints.includes(kp.id)"
+           [class.current]="i === currentKeyPointIndex"
+           [class.locked]="i > currentKeyPointIndex">
+        
+        <div class="roadmap-icon">
+          <mat-icon *ngIf="completedKeyPoints.includes(kp.id)">check_circle</mat-icon>
+          <mat-icon *ngIf="i === currentKeyPointIndex">radio_button_checked</mat-icon>
+          <mat-icon *ngIf="i > currentKeyPointIndex">lock</mat-icon>
+        </div>
+        
+        <div class="roadmap-label">
+          <span class="ordinal">{{ kp.ordinalNo }}</span>
+          <span class="name">{{ kp.name }}</span>
+        </div>
+        
+        <div class="roadmap-connector" *ngIf="i < execution.keyPointData.length - 1"></div>
+      </div>
+    </div>
+  </div>
+
+  <ng-container *ngIf="isTourCompleted">
+    <div class="completion-hero">
+      <div class="trophy-animation">
+        <mat-icon>emoji_events</mat-icon>
+      </div>
+      <h2>Congrats!</h2>
+      <p class="subtitle">You have successfully completed the entire tour!</p>
+      
+      <div class="stats-box">
+        <div class="stat">
+          <span class="value">{{ completedKeyPoints.length }}</span>
+          <span class="label">Keypoints</span>
+        </div>
+        <div class="stat">
+          <span class="value">100%</span>
+          <span class="label">Completed</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-cta-card" *ngIf="canRateTour()">
+      <div class="cta-content">
+        <h3>How did you like it?</h3>
+        <p>Since you have covered enough of the road, you have the right to share your impressions.</p>
+      </div>
+      <button mat-raised-button class="btn-rate-large" (click)="goToReview()">
+         <mat-icon>star</mat-icon> Write a review
+      </button>
+    </div>
+
+    <div class="map-card">
+      <h3>Overview of the route traveled</h3>
+      <div class="map-container">
+        <xp-map [waypoints]="routeWaypoints" [enableRouting]="true" [readonly]="true" [autoFitBounds]="true"></xp-map>
+      </div>
+    </div>
+
+    <div class="action-footer">
+      <button mat-stroked-button color="primary" routerLink="/tourist/tours-view">
+        <mat-icon>arrow_back</mat-icon> Back to tour list
+      </button>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="!isTourCompleted">
+    
+    <div class="keypoint-card" *ngIf="getCurrentKeyPoint() as kp">
+      <div class="keypoint-header">
+        <h2>
+          <mat-icon>flag</mat-icon>
+          Key Point {{ kp.ordinalNo }}: {{ kp.name }}
+        </h2>
+        <span class="distance" [class.close]="isWithinRange()">
+          {{ getDistanceToKeyPoint() }} away
+        </span>
+      </div>
+      
+      <p class="description">{{ kp.description }}</p>
+
+      <div class="encounter-card" *ngIf="activeEncounter && !completedKeyPoints.includes(kp.id)">
+        <div class="encounter-header">
+            <mat-icon>sports_esports</mat-icon>
+            <h4>Active Challenge: {{ activeEncounter.name }}</h4>
+        </div>
+        
+        <p style="margin-bottom: 15px; color: #555;">{{ activeEncounter.description }}</p>
+        
+        <div class="encounter-xp">+{{ activeEncounter.XP }} XP</div>
+
+        <div *ngIf="activeEncounter.type === 'Social'" class="encounter-status-box">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+               <mat-icon style="color: #1976d2 !important;">group</mat-icon>
+               <span class="status-label">Social Challenge Status</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 14px;">
+                <span style="font-weight: 600;">Active Tourists Nearby:</span>
+                <strong [style.color]="(encounterStatus.activeTourists >= (activeEncounter?.requiredPeople || 1)) ? '#2e7d32' : '#e65100'">
+                    {{ encounterStatus.activeTourists || 0 }} / {{ activeEncounter?.requiredPeople || 1 }}
+                </strong>
+            </div>
+            
+            <mat-progress-bar mode="determinate" 
+                [value]="(encounterStatus.activeTourists / (activeEncounter?.requiredPeople || 1)) * 100"
+                style="height: 8px; border-radius: 4px;">
+            </mat-progress-bar>
+            
+            <p>
+                <span *ngIf="!encounterStatus.inRange" style="color: #d32f2f !important;">⚠️ Move closer to the point!</span>
+                <span *ngIf="encounterStatus.inRange" style="color: #2e7d32 !important;">You are in range. Waiting for others...</span>
+            </p>
+        </div>
+
+        <div *ngIf="activeEncounter.type === 'Location'" style="margin-top: 15px;">
+            <div style="position: relative; margin-bottom: 15px; border-radius: 8px; overflow: hidden; border: 1px solid #ccc;">
+                <img [src]="getEncounterImage(activeEncounter)" 
+                     alt="Hidden Location Hint" 
+                     style="width: 100%; display: block; max-height: 300px; object-fit: cover;">
+            </div>
+            
+            <div class="encounter-status-box">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                    <span class="status-label">Timer:</span>
+                    <strong style="font-size: 16px; color: #000;">{{ encounterStatus.secondsInsideZone || 0 }} / 30s</strong>
+                </div>
+                
+                <mat-progress-bar 
+                    [mode]="'determinate'" 
+                    [color]="encounterStatus.inRange ? 'primary' : 'warn'"
+                    [value]="(encounterStatus.secondsInsideZone / 30) * 100"
+                    style="height: 10px; border-radius: 5px;">
+                </mat-progress-bar>
+
+                <div style="margin-top: 8px; font-weight: 600; font-size: 13px;">
+                    <span *ngIf="!encounterStatus.inRange" style="color: #d32f2f !important; display: flex; align-items: center; gap: 5px;">
+                        <mat-icon style="font-size: 16px; width: 16px; height: 16px; color: #d32f2f !important;">error_outline</mat-icon>
+                        Too far! Move closer to the target.
+                    </span>
+                    <span *ngIf="encounterStatus.inRange" style="color: #2e7d32 !important; display: flex; align-items: center; gap: 5px;">
+                        <mat-icon style="font-size: 16px; width: 16px; height: 16px; color: #2e7d32 !important;">gps_fixed</mat-icon>
+                        Target found! Hold position...
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="activeEncounter.type === 'Miscellaneous'" class="encounter-actions">
+            <button mat-raised-button class="explorer-btn" (click)="completeMiscEncounter()">
+                <mat-icon>check</mat-icon> Complete Challenge
+            </button>
+        </div>
+
+        <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed #ccc; display: flex; justify-content: flex-end; gap: 10px;" 
+             *ngIf="!kp.isEncounterRequired">
+            
+            <button mat-stroked-button color="warn" (click)="skipEncounter(kp)">
+                <mat-icon>block</mat-icon> Skip & Unlock
+            </button>
+        </div>
+      </div>
+
+      <div class="proximity-info" [class.in-range]="isWithinRange()" *ngIf="!kp.secretText && isWithinRange() && !activeEncounter">
+        <mat-icon color="accent">gps_fixed</mat-icon>
+        <span *ngIf="kp.isEncounterRequired" style="color: #ff9800; font-weight: bold;">
+          In range! Loading challenge...
+        </span>
+        <span *ngIf="!kp.isEncounterRequired" class="success-text">
+          You're in range! Scanning...
+        </span>
+      </div>
+      
+      <div class="coordinates">
+        <mat-icon>location_on</mat-icon>
+        {{ kp.latitude.toFixed(6) }}, {{ kp.longitude.toFixed(6) }}
+      </div>
+
+      <div class="secret" *ngIf="kp.secretText" style="background: #e8f5e9; padding: 15px; border-radius: 8px; margin-top: 15px;">
+        <div class="secret-header" style="display: flex; align-items: center; gap: 10px; color: #2e7d32; margin-bottom: 8px;">
+          <mat-icon>lock_open</mat-icon>
+          <strong>Secret Unlocked!</strong>
+        </div>
+        <p style="white-space: pre-line; margin: 0;">{{ kp.secretText }}</p>
+      </div>
+      
+      <div class="secret-locked" *ngIf="!kp.secretText" style="color: #757575; font-style: italic; margin-top: 10px;">
+        <mat-icon style="font-size: 18px; vertical-align: middle;">lock</mat-icon>
+        <span *ngIf="!isWithinRange()"> Reach this location to unlock the secret</span>
+        <span *ngIf="isWithinRange() && kp.isEncounterRequired"> Complete the challenge to unlock the secret</span>
+        <span *ngIf="isWithinRange() && !kp.isEncounterRequired"> Scanning for secret...</span>
+      </div>
+    </div>
+
+    <div class="map-card" *ngIf="routeWaypoints.length > 0">
+      <div class="map-header">
+        <h3>Map</h3>
+        <div class="route-info" *ngIf="routeInfo">
+          <span><mat-icon>straighten</mat-icon> {{ getRouteDistance() }}</span>
+          <span><mat-icon>schedule</mat-icon> {{ getRouteDuration() }}</span>
+        </div>
+      </div>
+      <div class="map-container">
+        <xp-map [waypoints]="routeWaypoints" [enableRouting]="true" [readonly]="true" [autoFitBounds]="true" (routeCalculated)="onRouteCalculated($event)"></xp-map>
+      </div>
+    </div>
+
+    <div class="info-card position-info-card">
+      <mat-icon>info</mat-icon>
+      <div class="position-details">
+        <p *ngIf="touristPosition">
+          <strong>Your position:</strong> {{ touristPosition.latitude.toFixed(6) }}, {{ touristPosition.longitude.toFixed(6) }}
+        </p>
+        <p *ngIf="!touristPosition">
+          <strong>Your position:</strong> Not set
+        </p>
+        <p class="note">Position checked every 10 seconds</p>
+      </div>
+      <button mat-raised-button class="explorer-btn set-position-btn" (click)="openPositionSimulator()">
+        <mat-icon>my_location</mat-icon> Set Position
+      </button>
+    </div>
+
+    <xp-tour-chat [executionId]="executionId"></xp-tour-chat>
+
+    <div class="action-buttons">
+      <button mat-raised-button class="explorer-btn" (click)="completeTour()" [disabled]="!isCompleted()">
+        <mat-icon>check_circle</mat-icon> Complete Tour
+      </button>
+      <button mat-raised-button class="explorer-btn danger" (click)="abandonTour()">
+        <mat-icon>exit_to_app</mat-icon> Abandon Tour
+      </button>
+    </div>
+  </ng-container>
+</div>

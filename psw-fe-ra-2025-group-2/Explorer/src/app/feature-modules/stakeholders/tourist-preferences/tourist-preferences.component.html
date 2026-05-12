@@ -1,0 +1,175 @@
+<div class="preferences-container">
+  
+  <!-- Header -->
+  <div class="preferences-header">
+    <h1>My Tour Preferences</h1>
+    <button *ngIf="!isLoading && !preference && !isEditing" 
+            class="btn-add-preference" 
+            (click)="startCreate()">
+      + Add Preference
+    </button>
+  </div>
+
+  <!-- Prikaz ucitavanja -->
+  <div *ngIf="isLoading" class="loading">
+    <p>Loading...</p>
+  </div>
+
+  <!-- Poruke o akcijama -->
+  <div *ngIf="errorMessage" class="message error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="successMessage" class="message success-message">
+    {{ successMessage }}
+  </div>
+
+  <!-- Prikaz kada nema podesavanja -->
+  <p *ngIf="!isLoading && !preference && !isEditing" class="empty-message">
+    You don't have any tour preferences yet. Set your preferences to receive personalized tour recommendations.
+  </p>
+
+  <!-- Prikaz postojecih preferenci -->
+  <div *ngIf="!isLoading && preference && !isEditing" class="preference-view">
+    <div class="preference-card">
+      
+      <!-- Zaglavlje kartice -->
+      <div class="preference-header">
+
+        <!-- Leva strana: tekst + bedz -->
+        <div class="difficulty-row">
+          <strong class="difficulty-label">Tour difficulty:</strong>
+          <div class="difficulty-badge" [ngClass]="'difficulty-' + preference.preferredDifficulty">
+            {{ getDifficultyLabel(preference.preferredDifficulty) }}
+          </div>
+        </div>
+
+        <!-- Desna strana: dugmad -->
+        <div class="actions">
+          <button class="btn-edit" (click)="startEdit()" title="Edit">Edit</button>
+          <button class="btn-delete" (click)="deletePreference()" title="Delete">Delete</button>
+        </div>
+
+      </div>
+
+      <!-- Sekcija za prevozna sredstva -->
+      <div class="section">
+        <h3>Transportation</h3>
+        <div class="transport-grid">
+          <div class="transport-item">
+            <span class="transport-icon">🚶</span>
+            <span class="transport-label">Walking</span>
+            <span class="rating-number">{{ preference.walkingScore }}</span>
+          </div>
+          <div class="transport-item">
+            <span class="transport-icon">🚴</span>
+            <span class="transport-label">Bicycle</span>
+            <span class="rating-number">{{ preference.bicycleScore }}</span>
+          </div>
+          <div class="transport-item">
+            <span class="transport-icon">🚗</span>
+            <span class="transport-label">Car</span>
+            <span class="rating-number">{{ preference.carScore }}</span>
+          </div>
+          <div class="transport-item">
+            <span class="transport-icon">🚤</span>
+            <span class="transport-label">Boat</span>
+            <span class="rating-number">{{ preference.boatScore }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sekcija za tagove -->
+      <div class="section section-interests">
+        <div class="interests-row">
+          <strong class="interests-label">Interests:</strong>
+          <div class="tags">
+            <span *ngFor="let tag of preference.tags" class="tag">{{ tag }}</span>
+            <span *ngIf="preference.tags.length === 0" class="no-tags">No tags defined</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Forma za kreiranje ili izmenu -->
+  <div *ngIf="isEditing" class="preference-form">
+    <div class="form-card">
+      <h3>{{ preference ? 'Edit Preferences' : 'Create Preferences' }}</h3>
+
+      <!-- Izbor tezine ture -->
+      <div class="form-group">
+        <label>Preferred tour difficulty (overall intensity):</label>
+        <select [(ngModel)]="editData.preferredDifficulty" class="form-control">
+          <option [value]="0">Easy – relaxed and short</option>
+          <option [value]="1">Medium – moderate effort</option>
+          <option [value]="2">Hard – long or demanding</option>
+        </select>
+      </div>
+
+      <!-- Unos ocena za prevozna sredstva -->
+      <div class="form-group">
+        <label>Transportation (rating 0–3):</label>
+        
+        <div class="score-input">
+          <span class="transport-icon">🚶</span>
+          <label>Walking:</label>
+          <input type="number" [(ngModel)]="editData.walkingScore" 
+                 min="0" max="3" class="form-control-small">
+        </div>
+
+        <div class="score-input">
+          <span class="transport-icon">🚴</span>
+          <label>Bicycle:</label>
+          <input type="number" [(ngModel)]="editData.bicycleScore" 
+                 min="0" max="3" class="form-control-small">
+        </div>
+
+        <div class="score-input">
+          <span class="transport-icon">🚗</span>
+          <label>Car:</label>
+          <input type="number" [(ngModel)]="editData.carScore" 
+                 min="0" max="3" class="form-control-small">
+        </div>
+
+        <div class="score-input">
+          <span class="transport-icon">🚤</span>
+          <label>Boat:</label>
+          <input type="number" [(ngModel)]="editData.boatScore" 
+                 min="0" max="3" class="form-control-small">
+        </div>
+      </div>
+
+      <!-- Unos i prikaz tagova -->
+      <div class="form-group">
+        <label>Tags (interests):</label>
+        <div class="tag-input-container">
+          <input #tagInput type="text" placeholder="Enter a tag and press Enter" 
+                 class="form-control" (keyup.enter)="addTag(tagInput)">
+          <button type="button" class="btn-add-tag" (click)="addTag(tagInput)">
+            + Add
+          </button>
+        </div>
+        <div class="tags tags-edit">
+          <span *ngFor="let tag of editData.tags" class="tag tag-removable">
+            {{ tag }}
+            <button type="button" class="remove-tag" (click)="removeTag(tag)">×</button>
+          </span>
+        </div>
+      </div>
+
+      <!-- Dugmad u formi -->
+      <div class="form-actions">
+        <button class="btn-primary" (click)="savePreference()">
+           Save
+        </button>
+        <button class="btn-secondary" (click)="cancelEdit()">
+           Cancel
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</div>

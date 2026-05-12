@@ -1,0 +1,85 @@
+<div class="my-requests-container">
+  <div class="header">
+    <h2>
+      <mat-icon>list_alt</mat-icon>
+      My requests for public keypoints
+    </h2>
+    <button mat-icon-button (click)="loadMyRequests()" matTooltip="Refresh">
+      <mat-icon>refresh</mat-icon>
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner></mat-spinner>
+    <p>Loading requests...</p>
+  </div>
+
+  <div *ngIf="errorMessage && !isLoading" class="error-container">
+    <mat-icon>error</mat-icon>
+    <p>{{ errorMessage }}</p>
+    <button mat-raised-button color="primary" (click)="loadMyRequests()">
+      Try again  
+    </button>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && requests.length === 0" class="no-requests">
+    <mat-icon>inbox</mat-icon>
+    <p>You have no submitted requests for public keypoints.</p>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && requests.length > 0" class="table-container">
+    <table mat-table [dataSource]="requests" class="requests-table">
+
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Name</th>
+        <td mat-cell *matCellDef="let request">
+          <strong>{{ request.publicKeyPoint?.name || '-' }}</strong>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="description">
+        <th mat-header-cell *matHeaderCellDef>Description</th>
+        <td mat-cell *matCellDef="let request">
+          {{ request.publicKeyPoint?.description || '-' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let request">
+          <span class="status-badge" [ngClass]="getStatusClass(request.status)">
+            <mat-icon>{{ getStatusIcon(request.status) }}</mat-icon>
+            {{ getStatusText(request.status) }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="createdAt">
+        <th mat-header-cell *matHeaderCellDef>Submitted</th>
+        <td mat-cell *matCellDef="let request">
+          {{ formatDate(request.createdAt) }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="processedAt">
+        <th mat-header-cell *matHeaderCellDef>Processed</th>
+        <td mat-cell *matCellDef="let request">
+          {{ formatDate(request.processedAt) }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="rejectionReason">
+        <th mat-header-cell *matHeaderCellDef>Reason for rejection</th>
+        <td mat-cell *matCellDef="let request">
+          <span *ngIf="request.rejectionReason" class="rejection-reason">
+            {{ request.rejectionReason }}
+          </span>
+          <span *ngIf="!request.rejectionReason">-</span>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+</div>

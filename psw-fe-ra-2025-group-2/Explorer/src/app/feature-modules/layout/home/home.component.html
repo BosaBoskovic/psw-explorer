@@ -1,0 +1,365 @@
+<!-- home.component.html -->
+<div class="home-container">
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <div class="hero-background"></div>
+    <div class="hero-content">
+      <!-- Mountains SVG Illustration with Circle Background -->
+      <div class="hero-illustration">
+        <div class="circle-background"></div>
+        <svg viewBox="0 0 400 200" class="mountains-svg">
+          <!-- Back mountain -->
+          <path d="M 0 200 L 100 80 L 200 200 Z" fill="#2F4B3A" opacity="0.6"/>
+          <!-- Front left mountain -->
+          <path d="M 50 200 L 150 60 L 250 200 Z" fill="#1F3A2C"/>
+          <!-- Front right mountain -->
+          <path d="M 200 200 L 280 100 L 360 200 Z" fill="#2F4B3A"/>
+          <!-- Snow caps -->
+          <path d="M 150 60 L 140 80 L 160 80 Z" fill="#F4EEDC"/>
+          <path d="M 280 100 L 270 115 L 290 115 Z" fill="#F4EEDC"/>
+          <!-- Sun -->
+          <circle cx="320" cy="50" r="25" fill="#C46332" opacity="0.8"/>
+        </svg>
+      </div>
+
+      <h1 class="hero-title">Explorer</h1>
+      <p class="hero-subtitle">WHERE TRAILS BEGIN</p>
+      <p class="hero-description">Discover the nature. Join our adventure.</p>
+
+      <div class="hero-buttons">
+        <button class="btn-primary" [routerLink]="['/search']">Explore Tours</button>
+        <button class="btn-secondary" [routerLink]="['/my-blogs']">Read Blogs</button>
+      </div>
+    </div>
+  </section>
+ 
+  <section class="section popular-tours-section">
+    <h2 class="section-title">
+      {{ user?.role === 'author' ? 'My Tours' : 'Popular Tours' }}
+    </h2>
+
+    <!-- Dynamic cards for tourists -->
+    <ng-container *ngIf="user?.role === 'tourist'; else staticPopular">
+      <!-- Loading -->
+      <div class="popular-loading" *ngIf="trendingLoading">
+        <div class="loading-spinner"></div>
+        <p>Loading popular tours...</p>
+      </div>
+
+      <!-- Error -->
+      <div class="popular-error" *ngIf="trendingError && !trendingLoading">
+        <p>Failed to load popular tours.</p>
+      </div>
+
+      <!-- Empty -->
+      <div class="popular-empty" *ngIf="!trendingLoading && !trendingError && trendingTours.length === 0">
+        <p>No popular tours yet</p>
+      </div>
+
+      <!-- Tour cards -->
+      <div class="popular-tours-grid" *ngIf="!trendingLoading && !trendingError && trendingTours.length > 0">
+        <div
+          class="popular-tours-card"
+          *ngFor="let tour of trendingTours; let i = index"
+          [routerLink]="['/tour-details', tour.id]">
+          <img
+            [src]="tour.coverImageUrl || getFallbackImage(i)"
+            [alt]="tour.name"
+            (error)="$any($event.target).src = getFallbackImage(i)">
+          <div class="popular-tours-card-content">
+            <h3>{{ tour.name }}</h3>
+            <p>{{ tour.description | slice:0:60 }}{{ tour.description && tour.description.length > 60 ? '...' : '' }}</p>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- Static fallback for non-tourist users -->
+    <ng-template #staticPopular>
+      <div class="popular-tours-grid">
+        <div class="popular-tours-card">
+          <img src="assets/images/river.jpg" alt="River route">
+          <div class="popular-tours-card-content">
+            <h3>River Trails</h3>
+            <p>Peaceful riverside paths</p>
+          </div>
+        </div>
+
+        <div class="popular-tours-card">
+          <img src="assets/images/biciklisticka.jpg" alt="Cycling route">
+          <div class="popular-tours-card-content">
+            <h3>Cycling Routes</h3>
+            <p>Scenic bike adventures</p>
+          </div>
+        </div>
+
+        <div class="popular-tours-card">
+          <img src="assets/images/drina.jpg" alt="Green valleys">
+          <div class="popular-tours-card-content">
+            <h3>Green Valleys</h3>
+            <p>Nature & slow travel</p>
+          </div>
+        </div>
+
+        <div class="popular-tours-card">
+          <img src="assets/images/monastery.jpg" alt="Monastery route">
+          <div class="popular-tours-card-content">
+            <h3>Cultural Trails</h3>
+            <p>History and heritage</p>
+          </div>
+        </div>
+
+        <div class="popular-tours-card">
+          <img src="assets/images/off-road.jpg" alt="Off road">
+          <div class="popular-tours-card-content">
+            <h3>Off-Road Tours</h3>
+            <p>Adventure beyond roads</p>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </section>
+
+  <!-- EXPLORE SECTION -->
+  <section class="section explore-section" [routerLink]="['/my-blogs']" *ngIf="user?.role === 'author' || user?.role === 'tourist' || user?.role === 'administrator'">
+    <h2 class="section-title">Explore Explorer</h2>
+
+    <div class="cards-grid">
+      <!-- Card 1: My Tours (Author only) -->
+      <div class="explore-card" [routerLink]="['/author/tours']" *ngIf="user?.role === 'author'">
+        <div class="card-image tours-bg">
+          <svg viewBox="0 0 100 60" class="card-icon">
+            <path d="M 20 50 L 50 15 L 80 50 Z" fill="#1F3A2C"/>
+            <path d="M 50 15 L 45 23 L 55 23 Z" fill="#F4EEDC"/>
+            <circle cx="50" cy="30" r="3" fill="#C46332"/>
+          </svg>
+        </div>
+        <div class="card-content">
+          <h3>My Tours</h3>
+          <p>Create and manage your adventure tours</p>
+        </div>
+      </div>
+
+      <!-- Card 2: My Blogs (Author or Tourist) -->
+      <div class="explore-card" [routerLink]="['/my-blogs']" *ngIf="user?.role === 'author' || user?.role === 'tourist'">
+        <div class="card-image blogs-bg">
+          <svg viewBox="0 0 100 60" class="card-icon">
+            <rect x="30" y="20" width="40" height="30" rx="3" fill="none" stroke="#1F3A2C" stroke-width="2"/>
+            <line x1="35" y1="28" x2="55" y2="28" stroke="#C46332" stroke-width="2"/>
+            <line x1="35" y1="35" x2="60" y2="35" stroke="#2F4B3A" stroke-width="2"/>
+            <line x1="35" y1="42" x2="50" y2="42" stroke="#2F4B3A" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="card-content">
+          <h3>My Blog</h3>
+          <p>Share your travel stories and experiences</p>
+        </div>
+      </div>
+
+      <!-- Card 3: Clubs (Tourist only) -->
+      <div class="explore-card" [routerLink]="['/stakeholders/clubs']" *ngIf="user?.role === 'tourist'">
+        <div class="card-image clubs-bg">
+          <svg viewBox="0 0 100 60" class="card-icon">
+            <circle cx="40" cy="25" r="6" fill="#C46332"/>
+            <circle cx="60" cy="25" r="6" fill="#C46332"/>
+            <circle cx="50" cy="40" r="6" fill="#C46332"/>
+            <path d="M 40 31 L 50 34 L 60 31" stroke="#1F3A2C" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+        <div class="card-content">
+          <h3>Clubs</h3>
+          <p>Join adventure clubs and meet fellow explorers</p>
+        </div>
+      </div>
+
+      <!-- Card 4: My Preferences (Tourist only) -->
+      <div class="explore-card" [routerLink]="['/tourist/preferences']" *ngIf="user?.role === 'tourist'">
+        <div class="card-image preferences-bg">
+          <svg viewBox="0 0 100 60" class="card-icon">
+            <circle cx="50" cy="30" r="15" fill="none" stroke="#1F3A2C" stroke-width="2"/>
+            <path d="M 50 18 L 53 25 L 60 26 L 55 31 L 56 38 L 50 35 L 44 38 L 45 31 L 40 26 L 47 25 Z" fill="#C46332"/>
+          </svg>
+        </div>
+        <div class="card-content">
+          <h3>My Preferences</h3>
+          <p>Customize your adventure experience</p>
+        </div>
+      </div>
+
+      <!-- Card 5: My Equipment (Tourist only) -->
+      <div class="explore-card" [routerLink]="['/tourist-equipment']" *ngIf="user?.role === 'tourist'">
+        <div class="card-image equipment-bg">
+          <svg viewBox="0 0 100 60" class="card-icon">
+            <rect x="35" y="20" width="30" height="25" rx="2" fill="none" stroke="#1F3A2C" stroke-width="2"/>
+            <path d="M 42 20 L 42 15 L 58 15 L 58 20" stroke="#C46332" stroke-width="2" fill="none"/>
+            <line x1="40" y1="30" x2="60" y2="30" stroke="#2F4B3A" stroke-width="1.5"/>
+            <line x1="40" y1="36" x2="60" y2="36" stroke="#2F4B3A" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="card-content">
+          <h3>My Equipment</h3>
+          <p>Track and manage your gear collection</p>
+        </div>
+      </div>
+
+      <!-- Card 6: Tours (Tourist only) -->
+      <div
+        class="explore-card"
+        [routerLink]="['/tourist/tours-view']"
+        *ngIf="user?.role === 'tourist'">
+
+        <div class="card-image tours-bg">
+          <svg viewBox="0 0 100 60" class="card-icon">
+            <path d="M 15 45 L 50 10 L 85 45 Z" fill="#1F3A2C"/>
+            <circle cx="50" cy="32" r="4" fill="#C46332"/>
+            <path d="M 30 45 H 70" stroke="#F4EEDC" stroke-width="3"/>
+          </svg>
+        </div>
+
+        <div class="card-content">
+          <h3>My Tours</h3>
+          <p>View and manage your active and completed tours</p>
+        </div>
+
+      </div>
+
+      <!-- Card 7: Manage Equipment (Admin) -->
+      <div class="explore-card admin-card" [routerLink]="['/equipment']" *ngIf="user?.role === 'administrator'">
+        <div class="card-image admin-equipment-bg">
+          <svg viewBox="0 0 100 60" class="card-icon">
+            <circle cx="45" cy="30" r="8" fill="none" stroke="#C46332" stroke-width="2"/>
+            <path d="M 45 22 L 47 26 L 45 30 L 43 26 Z M 37 30 L 41 32 L 45 30 L 41 28 Z M 45 38 L 43 34 L 45 30 L 47 34 Z M 53 30 L 49 28 L 45 30 L 49 32 Z" fill="#1F3A2C"/>
+          </svg>
+        </div>
+        <div class="card-content">
+          <h3>Manage Equipment</h3>
+          <p>Admin: Control equipment inventory</p>
+        </div>
+      </div>
+
+      <!-- Card 8: Tourist Objects (Admin) -->
+      <div class="explore-card admin-card" [routerLink]="['/tourist-object']" *ngIf="user?.role === 'administrator'">
+        <div class="card-image tourist-objects-bg">
+          <svg viewBox="0 0 100 60" class="card-icon">
+            <path d="M 30 45 L 50 20 L 70 45 Z" fill="#2F4B3A"/>
+            <rect x="45" y="35" width="10" height="10" fill="#C46332"/>
+            <circle cx="35" cy="25" r="8" fill="#DCCFA8" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="card-content">
+          <h3>Manage Tourist Objects</h3>
+          <p>Admin: Oversee attractions and landmarks</p>
+        </div>
+      </div>
+
+      <!-- Card 9: Author Awards (Admin) -->
+      <div class="explore-card admin-card" [routerLink]="['/author-awards']" *ngIf="user?.role === 'administrator'">
+        <div class="card-image awards-bg">
+          <svg viewBox="0 0 100 60" class="card-icon">
+            <circle cx="50" cy="28" r="12" fill="none" stroke="#C46332" stroke-width="2"/>
+            <path d="M 50 20 L 52 25 L 57 26 L 53 30 L 54 35 L 50 32 L 46 35 L 47 30 L 43 26 L 48 25 Z" fill="#C46332"/>
+            <path d="M 45 38 L 45 48 L 50 45 L 55 48 L 55 38" fill="#1F3A2C"/>
+          </svg>
+        </div>
+        <div class="card-content">
+          <h3>Manage Author Awards</h3>
+          <p>Admin: Recognize outstanding creators</p>
+        </div>
+      </div>
+
+      <!-- Card 10: Monuments (Admin) -->
+      <div class="explore-card admin-card" [routerLink]="['/monuments']" *ngIf="user?.role === 'administrator'">
+        <div class="card-image monuments-bg">
+          <svg viewBox="0 0 100 60" class="card-icon">
+            <rect x="35" y="20" width="8" height="25" fill="#1F3A2C"/>
+            <rect x="48" y="20" width="8" height="25" fill="#1F3A2C"/>
+            <rect x="60" y="20" width="8" height="25" fill="#1F3A2C"/>
+            <rect x="30" y="15" width="45" height="5" fill="#C46332"/>
+            <rect x="28" y="45" width="49" height="3" fill="#2F4B3A"/>
+          </svg>
+        </div>
+        <div class="card-content">
+          <h3>Manage Monuments</h3>
+          <p>Admin: Curate historic sites</p>
+        </div>
+      </div>
+
+      <!-- Card 11: Manage Users (Admin) -->
+      <div class="explore-card admin-card" [routerLink]="['/administration/users']" *ngIf="user?.role === 'administrator'">
+        <div class="card-image users-bg">
+          <svg viewBox="0 0 100 60" class="card-icon">
+            <circle cx="40" cy="25" r="6" fill="#C46332"/>
+            <path d="M 30 40 Q 40 33 50 40" fill="#1F3A2C"/>
+            <circle cx="60" cy="28" r="5" fill="#2F4B3A"/>
+            <path d="M 52 43 Q 60 38 68 43" fill="#2F4B3A"/>
+          </svg>
+        </div>
+        <div class="card-content">
+          <h3>Manage Users</h3>
+          <p>Admin: User management and permissions</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE SECTION -->
+  <section class="section why-section">
+    <h2 class="section-title">Why Choose Explorer?</h2>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 50 50" width="50" height="50">
+            <path d="M 15 30 L 25 10 L 35 30 L 40 28 L 25 5 L 10 28 Z" fill="#C46332"/>
+          </svg>
+        </div>
+        <h3>Verified guides</h3>
+        <p>Expert local guides who know every trail</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 50 50" width="50" height="50">
+            <path d="M 25 10 L 28 20 L 38 22 L 30 28 L 32 38 L 25 33 L 18 38 L 20 28 L 12 22 L 22 20 Z" fill="#C46332"/>
+          </svg>
+        </div>
+        <h3>Custom routes</h3>
+        <p>Design adventures that match your style</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 50 50" width="50" height="50">
+            <circle cx="25" cy="25" r="15" fill="none" stroke="#C46332" stroke-width="3"/>
+            <path d="M 25 15 L 25 25 L 32 32" stroke="#C46332" stroke-width="3" fill="none"/>
+          </svg>
+        </div>
+        <h3>24/7 Support</h3>
+        <p>We're here whenever adventure calls</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 50 50" width="50" height="50">
+            <rect x="15" y="20" width="20" height="15" rx="2" fill="none" stroke="#C46332" stroke-width="2"/>
+            <path d="M 22 20 L 22 16 L 28 16 L 28 20" stroke="#C46332" stroke-width="2" fill="none"/>
+            <circle cx="25" cy="28" r="3" fill="#C46332"/>
+          </svg>
+        </div>
+        <h3>Easy booking</h3>
+        <p>Simple reservations, hassle-free planning</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="section cta-section" *ngIf="!user || user.username === ''">
+    <div class="cta-content">
+      <h2>Sign up for amazing adventures</h2>
+      <p>Join thousands of explorers discovering the world with Explorer</p>
+      <button class="btn-primary cta-btn"[routerLink]="['/register']">Start My Journey</button>
+    </div>
+  </section>
+</div>
+
+<xp-onboarding></xp-onboarding>

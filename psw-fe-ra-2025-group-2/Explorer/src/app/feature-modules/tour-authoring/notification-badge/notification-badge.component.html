@@ -1,0 +1,12 @@
+<button 
+  mat-icon-button 
+  (click)="navigateToNotifications()"
+  matTooltip="Notifications"
+  class="notification-button">
+  
+  <mat-icon>notifications</mat-icon>
+  
+  <span *ngIf="unreadCount > 0" class="custom-badge">
+    {{ unreadCount }}
+  </span>
+</button>

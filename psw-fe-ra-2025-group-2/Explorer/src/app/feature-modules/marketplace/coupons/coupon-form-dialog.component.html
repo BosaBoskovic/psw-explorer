@@ -1,0 +1,42 @@
+<div class="dialog-header">
+  <h2>
+    {{ isEditMode ? 'Update Coupon' : 'Create Coupon' }}
+  </h2>
+  <p class="dialog-subtitle">
+    {{ isEditMode ? 'Edit discount details' : 'Define discount rules for your tours' }}
+  </p>
+</div>
+
+
+<form [formGroup]="couponForm" (ngSubmit)="save()" class="coupon-form">
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Discount %</mat-label>
+    <input matInput type="number" formControlName="discountPercentage" placeholder="0-100" />
+    <mat-error *ngIf="couponForm.controls['discountPercentage'].hasError('required')">
+      Discount is required
+    </mat-error>
+    <mat-error *ngIf="couponForm.controls['discountPercentage'].hasError('min') || couponForm.controls['discountPercentage'].hasError('max')">
+      Discount must be between 1 and 100
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Tour</mat-label>
+    <mat-select formControlName="tourId">
+      <mat-option [value]="null">All Tours</mat-option>
+      <mat-option *ngFor="let tour of tours" [value]="tour.id">{{ tour.name }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Expiration Date</mat-label>
+    <input matInput type="date" formControlName="validUntil" />
+  </mat-form-field>
+
+  <div class="form-buttons">
+    <button mat-raised-button type="submit">
+      {{ isEditMode ? 'Update' : 'Create' }}
+    </button>
+    <button mat-button type="button" (click)="dialogRef.close()">Cancel</button>
+  </div>
+</form>

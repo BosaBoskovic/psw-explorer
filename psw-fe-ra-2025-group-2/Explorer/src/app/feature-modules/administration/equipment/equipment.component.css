@@ -1,0 +1,206 @@
+/* Add button in header styled like blog add button */
+.equipment-add-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--color-accent) !important;
+  color: var(--color-text-light) !important;
+  border-radius: 999px;
+  padding: 0.5rem 1.4rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  box-shadow: var(--shadow-soft);
+}
+
+.equipment-add-btn:hover {
+  background-color: var(--color-accent) !important;
+  box-shadow: var(--shadow-soft);
+}
+
+.equipment-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  min-height: calc(100vh - 80px);
+  background: linear-gradient(180deg, #1F3A2C 0%, #1B3327 100%);
+}
+
+.equipment-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--color-bg-alt);
+  padding: 1.2rem 1.5rem;
+  border-radius: 18px;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.equipment-header h1 {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-olive);
+  line-height: 2rem;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 32px;
+  margin: 0;
+}
+
+.box {
+  width: 100%;
+  margin: 0;
+  border-radius: 12px;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+  
+.box h3 {
+  text-align: center;
+  margin-bottom: 16px;
+  padding: 0.8rem 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text-light);
+  font-family: var(--font-body);
+  border: 3px solid var(--color-accent);
+  border-radius: 12px;
+  background-color: var(--color-accent);
+  letter-spacing: 0.5px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-body);
+  background-color: var(--color-card);
+  color: var(--color-text-dark);
+  box-shadow: var(--shadow-soft);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+thead tr {
+  background-color: var(--color-bg-alt);
+  color: var(--color-text-light);
+}
+
+th,
+td {
+  padding: 12px 15px;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--color-olive);
+}
+
+tbody tr:nth-of-type(even) {
+  background-color: var(--color-sand);
+}
+
+tbody tr:last-of-type {
+  border-bottom: 2px solid var(--color-bg-alt);
+}
+
+th:last-child,
+td:last-child {
+  width: 40px;
+  padding-left: 6px;
+  padding-right: 8px;
+  text-align: right;
+}
+
+.icon-btn {
+  margin: 0;
+  padding: 4px;
+}
+
+.icon-btn mat-icon {
+  font-size: 20px;
+}
+
+.icon-btn.danger mat-icon {
+  color: var(--color-accent);
+}
+
+/* EDIT/ADD DIALOG STYLES */
+::ng-deep .equipment-dialog .mat-mdc-dialog-container {
+  background: #D4C39A !important;
+  border-radius: 24px !important;
+  padding: 0 !important;
+  max-width: 380px !important;
+  width: 90% !important;
+  overflow: hidden !important;
+}
+
+::ng-deep .equipment-dialog .mdc-dialog__surface {
+  background: #D4C39A !important;
+  box-shadow: none !important;
+}
+
+.equipment-form-container {
+  background: #D4C39A !important;
+  padding: 20px !important;
+  border-radius: 24px !important;
+}
+
+.equipment-form-container h2 {
+  color: #1F3A2C !important;
+  font-size: 1.2rem !important;
+  margin: 0 0 14px 0 !important;
+  text-align: center;
+  font-weight: 600;
+}
+
+.equipment-form-container mat-form-field {
+  width: 100%;
+  font-size: 0.85rem !important;
+}
+
+.equipment-form-container input,
+.equipment-form-container textarea {
+  font-size: 0.85rem !important;
+  padding: 6px 10px !important;
+  background: #E5DDB8 !important;
+  color: #1F3A2C !important;
+}
+
+.equipment-form-container .mat-mdc-text-field-wrapper {
+  background: #E5DDB8 !important;
+}
+
+.equipment-form-container .mat-mdc-form-field-flex {
+  background: #E5DDB8 !important;
+  padding: 2px 6px !important;
+}
+
+.equipment-form-container label {
+  color: #1F3A2C !important;
+  font-size: 0.8rem !important;
+}
+
+.equipment-form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  justify-content: flex-end;
+}
+
+.equipment-form-actions button {
+  padding: 6px 16px !important;
+  font-size: 0.8rem !important;
+  border-radius: 18px !important;
+  min-width: 70px !important;
+}

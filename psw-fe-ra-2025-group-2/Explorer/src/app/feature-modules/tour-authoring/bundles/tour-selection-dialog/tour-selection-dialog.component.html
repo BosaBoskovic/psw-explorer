@@ -1,0 +1,67 @@
+<h2 mat-dialog-title style="font-family: var(--font-heading); color: var(--color-text-dark);">
+  <mat-icon style="vertical-align: middle; margin-right: 8px; color: var(--color-accent);">tour</mat-icon>
+  Select Published Tours
+</h2>
+
+<mat-dialog-content>
+  <!-- LOADING STATE -->
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading tours...</p>
+  </div>
+
+  <!-- ERROR STATE -->
+  <div *ngIf="errorMessage && !loading" class="error-message">
+    <mat-icon>error</mat-icon>
+    <span>{{ errorMessage }}</span>
+  </div>
+
+  <!-- NO TOURS -->
+  <div *ngIf="!loading && !errorMessage && availableTours.length === 0" class="no-tours">
+    <mat-icon>tour</mat-icon>
+    <h3>No Published Tours</h3>
+    <p>You need to have published tours to add them to a bundle.</p>
+  </div>
+
+  <!-- TOURS LIST -->
+  <div *ngIf="!loading && availableTours.length > 0" class="tours-list">
+    <p class="selection-hint">
+      <strong>{{ getSelectedToursCount() }}</strong> tour(s) selected — minimum 2 required
+    </p>
+    
+    <div class="tour-item" *ngFor="let tour of availableTours" 
+         [class.selected]="isTourSelected(tour.id!)"
+         (click)="toggleTourSelection(tour.id!)">
+      
+      <mat-checkbox 
+        [checked]="isTourSelected(tour.id!)"
+        (click)="$event.stopPropagation()"
+        (change)="toggleTourSelection(tour.id!)"
+        color="primary">
+      </mat-checkbox>
+      
+      <div class="tour-info">
+        <h4>{{ tour.name }}</h4>
+        <p class="tour-description">{{ tour.description }}</p>
+        <div class="tour-price">
+          <mat-icon>sell</mat-icon>
+          <span>{{ tour.price || 0 }} AC</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" style="padding: 1rem; border-top: 2px solid var(--color-olive);">
+  <button mat-stroked-button (click)="onCancel()" 
+          style="border-radius: 999px; border: 2px solid var(--color-olive); color: var(--color-text-dark);">
+    Cancel
+  </button>
+  <button mat-raised-button 
+          (click)="onConfirm()"
+          [disabled]="getSelectedToursCount() < 2"
+          style="border-radius: 999px; background-color: var(--color-accent); color: white; margin-left: 8px;">
+    <mat-icon>check</mat-icon>
+    Confirm ({{ getSelectedToursCount() }})
+  </button>
+</mat-dialog-actions>

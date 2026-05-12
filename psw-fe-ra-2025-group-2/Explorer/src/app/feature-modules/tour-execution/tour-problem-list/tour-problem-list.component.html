@@ -1,0 +1,99 @@
+<div class="tour-problems-container">
+  <h2>Reported problems</h2>
+
+  
+  <form (ngSubmit)="submitForm()" class="problem-form">
+    <h3 *ngIf="!isEditing">Report a new problem</h3>
+    <h3 *ngIf="isEditing">Edit problem</h3>
+
+    <div class="form-row">
+      <label for="tourId">Tour ID</label>
+      <input
+        id="tourId"
+        type="number"
+        [(ngModel)]="formModel.tourId"
+        name="tourId"
+        required
+      />
+    </div>
+
+    <div class="form-row">
+      <label for="category">Category</label>
+      <input
+        id="category"
+        type="text"
+        [(ngModel)]="formModel.category"
+        name="category"
+        required
+      />
+    </div>
+
+    <div class="form-row">
+      <label for="priority">Priority</label>
+      <select
+        id="priority"
+        [(ngModel)]="formModel.priority"
+        name="priority"
+        required
+      >
+        <option value="">-- Select --</option>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        [(ngModel)]="formModel.description"
+        name="description"
+        rows="3"
+        required
+      ></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit">
+        {{ isEditing ? 'Save changes' : 'Report problem' }}
+      </button>
+      <button type="button" (click)="resetForm()" *ngIf="isEditing">
+        Cancel changes
+      </button>
+    </div>
+  </form>
+
+  <div *ngIf="isLoading">Loading...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <table *ngIf="!isLoading && problems.length > 0">
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Tour Id</th>
+        <th>Category</th>
+        <th>Priority</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of problems">
+        <td>{{ p.id }}</td>
+        <td>{{ p.tourId }}</td>
+        <td>{{ p.category }}</td>
+        <td>{{ p.priority }}</td>
+        <td>{{ p.description }}</td>
+        <td>
+          <button type="button" (click)="startEdit(p)">Edit</button>
+          <button type="button" (click)="deleteProblem(p)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!isLoading && problems.length === 0">
+    There are currently no reported problems.
+  </div>
+</div>

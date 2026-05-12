@@ -1,0 +1,73 @@
+<div class="coupon-container">
+  <!-- HEADER -->
+  <div class="coupon-header">
+    <h2>Coupons</h2>
+    <button mat-raised-button (click)="openCreateDialog()">
+      <mat-icon>add</mat-icon>
+      New Coupon
+    </button>
+  </div>
+
+  <!-- LOADING -->
+  <div *ngIf="isLoading" class="loading">
+    Loading coupons...
+  </div>
+
+  <!-- ERROR -->
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <!-- SUCCESS -->
+  <div *ngIf="successMessage" class="success">
+    {{ successMessage }}
+  </div>
+
+  <!-- COUPONS GRID -->
+  <div *ngIf="!isLoading && coupons.length > 0" class="coupons-grid">
+    <div *ngFor="let coupon of coupons" class="coupon-card">
+      
+      <!-- CARD HEADER -->
+      <div class="coupon-card-header">
+        <span class="coupon-code">{{ coupon.code }}</span>
+        <span class="coupon-discount">-{{ coupon.discountPercentage }}%</span>
+      </div>
+
+      <!-- CARD BODY -->
+      <div class="coupon-card-body">
+        
+        <!-- TOUR INFO -->
+        <div class="coupon-info-row">
+          <mat-icon>tour</mat-icon>
+          <span class="coupon-info-label">Tour:</span>
+          <span class="coupon-tour-name">{{ coupon.tourName || 'All Tours' }}</span>
+        </div>
+
+        <!-- EXPIRY DATE -->
+        <div class="coupon-info-row">
+          <mat-icon>event</mat-icon>
+          <span class="coupon-info-label">Valid Until:</span>
+          <span class="coupon-info-value">
+            {{ coupon.validUntil ? (coupon.validUntil | date:'mediumDate') : 'No Expiry' }}
+          </span>
+        </div>
+
+      <!-- CARD ACTIONS -->
+      <div class="coupon-card-actions">
+        <button mat-button class="btn-edit-coupon" (click)="openEditDialog(coupon)">
+          <mat-icon>edit</mat-icon>
+          Edit
+        </button>
+        <button mat-button class="btn-delete-coupon" (click)="deleteCoupon(coupon.code)">
+          <mat-icon>delete</mat-icon>
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div *ngIf="!isLoading && coupons.length === 0" class="no-coupons">
+    <p>No coupons found. Create your first coupon to start offering discounts!</p>
+  </div>
+</div>

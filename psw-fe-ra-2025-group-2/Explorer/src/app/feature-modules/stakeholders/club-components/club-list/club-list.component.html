@@ -1,0 +1,478 @@
+<div class="club-list-container">
+
+  <!-- HEADER WRAP (1200px) -->
+  <div class="header-wrap">
+    <div class="club-list-header">
+      <h1>Clubs</h1>
+
+      <button
+        mat-raised-button
+        class="btn-pill btn-orange"
+        *ngIf="currentUser?.role === 'tourist'"
+        [routerLink]="['/stakeholders','clubs','new']"
+        type="button"
+      >
+        <mat-icon>add</mat-icon>
+        Create Club
+      </button>
+    </div>
+  </div>
+
+  <!-- GRID: LEFT lists + RIGHT global leaderboard -->
+  <div class="page-grid">
+
+    <!-- =========================
+         LEFT
+    ========================== -->
+    <div class="left-col">
+
+      <!-- LOADING -->
+      <div *ngIf="isLoading" class="loading-state">
+        <mat-spinner diameter="50"></mat-spinner>
+        <p>Loading clubs...</p>
+      </div>
+
+      <!-- ERROR -->
+      <div *ngIf="!isLoading && error" class="error-message">
+        <mat-icon>error</mat-icon>
+        {{ error }}
+      </div>
+
+      <!-- EMPTY -->
+      <div
+        *ngIf="!isLoading && !error
+          && ownedClubs.length === 0
+          && memberClubs.length === 0
+          && (currentUser?.role !== 'tourist' || joinableClubs.length === 0)"
+        class="no-clubs"
+      >
+        <mat-icon>group</mat-icon>
+        <p>No clubs to show.</p>
+      </div>
+
+      <!-- =========================
+           1) OWNED CLUBS
+      ========================== -->
+      <div *ngIf="!isLoading && !error && ownedClubs.length > 0">
+        <h2 class="section-title">My clubs</h2>
+
+        <div class="club-list">
+          <div *ngFor="let club of ownedClubs" class="club-card">
+            <h3>{{ club.name }}</h3>
+            <p>{{ club.description }}</p>
+
+            <!-- badges -->
+            <app-club-badges [clubId]="club.id"></app-club-badges>
+
+            <div *ngIf="club.imageUrls?.length" class="images">
+              <img *ngFor="let img of club.imageUrls" [src]="resolveImg(img)" alt="Club image" />
+            </div>
+
+            <div class="actions">
+              <!-- top row -->
+              <div class="actions-row actions-row-top">
+                <button mat-icon-button (click)="onEdit(club)" class="action-btn edit-btn" type="button">
+                  <mat-icon>edit</mat-icon>
+                </button>
+
+                <button mat-icon-button (click)="onDelete(club)" class="action-btn delete-btn" type="button">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+
+              <!-- bottom row -->
+              <div class="actions-row actions-row-bottom">
+                <button mat-stroked-button class="btn-pill btn-olive-outline" type="button" (click)="openOwnerModal(club)">
+                  <mat-icon>settings</mat-icon>
+                  Manage
+                </button>
+
+                <button mat-stroked-button class="btn-pill btn-sand-outline" type="button" (click)="openLeaderboardModal(club)">
+                  <mat-icon>leaderboard</mat-icon>
+                  Leaderboard
+                </button>
+
+                <button mat-stroked-button class="btn-pill btn-chat-outline" type="button" (click)="openChat(club)">
+                  <mat-icon>chat</mat-icon>
+                  Chat
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================
+           2) MEMBER CLUBS
+      ========================== -->
+      <div *ngIf="!isLoading && !error && memberClubs.length > 0" style="margin-top: 22px;">
+        <h2 class="section-title">Clubs I'm in</h2>
+
+        <div class="club-list">
+          <div *ngFor="let club of memberClubs" class="club-card">
+            <h3>{{ club.name }}</h3>
+            <p>{{ club.description }}</p>
+
+            <div *ngIf="club.imageUrls?.length" class="images">
+              <img *ngFor="let img of club.imageUrls" [src]="resolveImg(img)" alt="Club image" />
+            </div>
+
+            <div class="actions">
+              <button mat-stroked-button class="btn-pill btn-sand-outline" type="button" (click)="openLeaderboardModal(club)">
+                <mat-icon>leaderboard</mat-icon>
+                Leaderboard
+              </button>
+
+              <button mat-stroked-button class="btn-pill btn-chat-outline" type="button" (click)="openChat(club)">
+                <mat-icon>chat</mat-icon>
+                Chat
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================
+           3) JOINABLE CLUBS
+      ========================== -->
+      <div
+        *ngIf="!isLoading && !error && currentUser?.role === 'tourist' && joinableClubs.length > 0"
+        style="margin-top: 22px;"
+      >
+        <h2 class="section-title">Join a club</h2>
+
+        <div class="club-list">
+          <div *ngFor="let club of joinableClubs" class="club-card">
+            <h3>{{ club.name }}</h3>
+            <p>{{ club.description }}</p>
+
+            <div *ngIf="club.imageUrls?.length" class="images">
+              <img *ngFor="let img of club.imageUrls" [src]="resolveImg(img)" alt="Club image" />
+            </div>
+
+            <div class="tourist-actions">
+              <ng-container *ngIf="isInvited(club); else notInvited">
+                <button mat-raised-button class="btn-pill btn-accent" type="button"
+                        (click)="acceptInvitationTourist(club)" [disabled]="actionLoading">
+                  Accept invite
+                </button>
+
+                <button mat-raised-button class="btn-pill btn-bgalt" type="button"
+                        (click)="rejectInvitationTourist(club)" [disabled]="actionLoading">
+                  Reject invite
+                </button>
+              </ng-container>
+
+              <ng-template #notInvited>
+                <button *ngIf="isJoinRequested(club)" mat-raised-button class="btn-pill btn-accent" type="button"
+                        (click)="withdrawRequest(club)" [disabled]="actionLoading">
+                  Requested (Withdraw)
+                </button>
+
+                <button *ngIf="!isJoinRequested(club)" mat-raised-button class="btn-pill btn-bgalt" type="button"
+                        (click)="joinClub(club)" [disabled]="actionLoading">
+                  Join club
+                </button>
+              </ng-template>
+            </div>
+
+            <p *ngIf="actionMessages[club.id]" class="info-message">
+              {{ actionMessages[club.id] }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /left-col -->
+
+    <!-- =========================
+         RIGHT: GLOBAL CLUB LEADERBOARD
+    ========================== -->
+    <div class="right-col" *ngIf="!isLoading && !error">
+      <div class="club-lb-card">
+
+        <div class="club-lb-header">
+          <div class="club-lb-title">
+            <h3>Clubs leaderboard</h3>
+            <div class="hint">Total XP = sum of members’ XP</div>
+          </div>
+        </div>
+
+        <div *ngIf="clubsLbLoading" class="club-lb-empty">
+          Loading leaderboard...
+        </div>
+
+        <div *ngIf="!clubsLbLoading && clubsLbError" class="error-message" style="margin:12px;">
+          <mat-icon>error</mat-icon>
+          {{ clubsLbError }}
+        </div>
+
+        <div *ngIf="!clubsLbLoading && !clubsLbError && clubsLbRows.length === 0" class="club-lb-empty">
+          No clubs yet.
+        </div>
+
+        <div *ngIf="!clubsLbLoading && !clubsLbError && clubsLbRows.length > 0">
+          <table class="club-lb-table">
+            <thead>
+              <tr>
+                <th style="width: 90px;">Rank</th>
+                <th>Club</th>
+                <th style="width: 110px;">Members</th>
+                <th style="width: 120px;">XP</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let r of clubsLbRows; trackBy: trackByClubId"
+                  [ngClass]="'rank-' + r.rank">
+                <td class="rank-cell">
+                  <span class="rank-pill">
+                    <span class="medal" *ngIf="r.rank <= 3">
+                      {{ r.rank === 1 ? '🥇' : r.rank === 2 ? '🥈' : '🥉' }}
+                    </span>
+                    #{{ r.rank }}
+                  </span>
+                </td>
+
+                <td>
+                  <div class="club-cell">
+                    <div class="club-name-cell">{{ r.clubName }}</div>
+                  </div>
+                </td>
+
+                <td><span class="level-badge">{{ r.membersCount }}</span></td>
+
+                <td class="xp-cell">
+                  <span class="xp-value">{{ r.totalXp }}</span>
+                  <span class="xp-label">XP</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div><!-- /right-col -->
+
+  </div><!-- /page-grid -->
+</div>
+
+<!-- =========================
+     OWNER MODAL (Manage)
+========================== -->
+<div class="modal-overlay" *ngIf="showOwnerModal" (click)="closeOwnerModal()">
+  <div class="modal-content club-owner-modal" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <div class="modal-title">
+        <h3>Manage Club</h3>
+        <div class="club-name">{{ selectedOwnerClub?.name }}</div>
+      </div>
+
+      <button mat-icon-button type="button" (click)="closeOwnerModal()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <!-- INVITE -->
+    <div class="modal-section">
+      <h4>Invite tourists</h4>
+
+      <div class="modal-row">
+        <input
+          class="modal-input"
+          type="text"
+          placeholder="Search tourist..."
+          [(ngModel)]="modalInviteQuery"
+          (keyup.enter)="loadInvitableTouristsForModal()"
+        />
+
+        <button
+          mat-raised-button
+          class="btn-pill btn-accent"
+          type="button"
+          (click)="loadInvitableTouristsForModal()"
+          [disabled]="modalInvitableLoading"
+        >
+          {{ modalInvitableLoading ? 'Loading...' : 'Load' }}
+        </button>
+      </div>
+
+      <div class="modal-state" *ngIf="modalInvitableLoading">Loading...</div>
+      <div class="modal-state" *ngIf="!modalInvitableLoading && modalInvitableTourists.length === 0">
+        No tourists to invite.
+      </div>
+
+      <div class="modal-list" *ngIf="!modalInvitableLoading && modalInvitableTourists.length > 0">
+        <div class="modal-list-item" *ngFor="let t of modalInvitableTourists">
+          <div class="item-left"><b>{{ t.username }}</b></div>
+
+          <button
+            mat-raised-button
+            class="btn-pill btn-bgalt"
+            type="button"
+            (click)="inviteTouristFromModal(t)"
+            [disabled]="modalInvitingTouristId === t.id"
+          >
+            {{ modalInvitingTouristId === t.id ? 'Sending...' : 'Invite' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- JOIN REQUESTS -->
+    <div class="modal-section">
+      <div class="modal-section-header">
+        <h4>Join requests</h4>
+        <button mat-stroked-button class="btn-pill btn-sand-outline" type="button" (click)="reloadJoinRequestsForModal()">
+          Refresh
+        </button>
+      </div>
+
+      <div class="modal-state" *ngIf="modalJoinRequestsLoading">Loading requests...</div>
+      <div class="modal-state" *ngIf="!modalJoinRequestsLoading && modalJoinRequests.length === 0">
+        No join requests.
+      </div>
+
+      <div class="modal-list" *ngIf="!modalJoinRequestsLoading && modalJoinRequests.length > 0">
+        <div class="modal-list-item" *ngFor="let u of modalJoinRequests">
+          <div class="item-left"><b>{{ u.username }}</b></div>
+
+          <div class="item-actions">
+            <button mat-raised-button class="btn-pill btn-accent" type="button"
+                    (click)="acceptRequestFromModal(u)" [disabled]="ownerActionLoading">
+              Accept
+            </button>
+            <button mat-raised-button class="btn-pill btn-bgalt" type="button"
+                    (click)="rejectRequestFromModal(u)" [disabled]="ownerActionLoading">
+              Reject
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEMBERS -->
+    <div class="modal-section">
+      <div class="modal-section-header">
+        <h4>Members</h4>
+        <button mat-stroked-button class="btn-pill btn-sand-outline" type="button" (click)="reloadMembersForModal()">
+          Refresh
+        </button>
+      </div>
+
+      <div class="modal-state" *ngIf="modalMembersLoading">Loading members...</div>
+      <div class="modal-state" *ngIf="!modalMembersLoading && modalMembers.length === 0">
+        Club doesn't have any members.
+      </div>
+
+      <div class="modal-list" *ngIf="!modalMembersLoading && modalMembers.length > 0">
+        <div class="modal-list-item" *ngFor="let u of modalMembers">
+          <div class="item-left"><b>{{ u.username }}</b></div>
+
+          <button mat-raised-button class="btn-pill btn-bgalt" type="button"
+                  (click)="removeMemberFromModal(u)" [disabled]="ownerActionLoading">
+            Remove
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p *ngIf="modalMessage" class="modal-message">{{ modalMessage }}</p>
+  </div>
+</div>
+
+<!-- =========================
+     LEADERBOARD MODAL
+========================== -->
+<div class="modal-overlay" *ngIf="showLeaderboardModal" (click)="closeLeaderboardModal()">
+  <div class="modal-content club-owner-modal" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <div class="modal-title">
+        <h3>Leaderboard</h3>
+        <div class="club-name">{{ selectedLeaderboardClub?.name }}</div>
+      </div>
+
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button mat-stroked-button class="btn-pill btn-sand-outline" type="button"
+                (click)="reloadLeaderboard()" [disabled]="leaderboardLoading">
+          <mat-icon>refresh</mat-icon>
+          Refresh
+        </button>
+
+        <button mat-icon-button type="button" (click)="closeLeaderboardModal()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="leaderboardLoading" class="modal-state">Loading leaderboard...</div>
+
+    <div *ngIf="!leaderboardLoading && leaderboardError" class="error-message" style="margin-top:12px;">
+      <mat-icon>error</mat-icon>
+      {{ leaderboardError }}
+    </div>
+
+    <div *ngIf="!leaderboardLoading && !leaderboardError && leaderboardRows.length === 0" class="modal-state">
+      No members yet.
+    </div>
+
+    <div *ngIf="!leaderboardLoading && !leaderboardError && leaderboardRows.length > 0" class="leaderboard-card">
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Member</th>
+            <th>Level</th>
+            <th>XP</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let r of leaderboardRows; trackBy: trackByTouristId"
+              [ngClass]="'rank-' + r.rank">
+            <td class="rank-cell">
+              <span class="rank-pill">
+                <span class="medal" *ngIf="r.rank <= 3">
+                  {{ r.rank === 1 ? '🥇' : r.rank === 2 ? '🥈' : '🥉' }}
+                </span>
+                #{{ r.rank }}
+              </span>
+            </td>
+
+            <td class="user-cell">
+              <span class="username">{{ r.username }}</span>
+            </td>
+
+            <td><span class="level-badge">Lv {{ r.level }}</span></td>
+
+            <td class="xp-cell">
+              <span class="xp-value">{{ r.totalXp }}</span>
+              <span class="xp-label">XP</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- =========================
+     💬 CHAT MODAL
+========================== -->
+<ng-container *ngFor="let club of clubs">
+  <div class="chat-modal-overlay"
+       *ngIf="showChat[club.id]"
+       (click)="closeChat(club.id)">
+    <div class="chat-modal-content" (click)="$event.stopPropagation()">
+      <app-club-chat
+        [clubId]="club.id"
+        [clubName]="club.name"
+        [members]="chatMembers[club.id] || []"
+        (closeChat)="closeChat(club.id)">
+      </app-club-chat>
+    </div>
+  </div>
+</ng-container>

@@ -1,0 +1,612 @@
+/* ===============================
+   TOUR REVIEWS - CONTAINER
+   =============================== */
+
+.tour-reviews-container {
+  min-height: 100vh;
+  background: var(--color-bg-main);
+  padding: 2rem 0;
+}
+
+.container-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ===============================
+   HEADER
+   =============================== */
+
+.tour-reviews-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem 0;
+  border-bottom: 2px solid var(--color-olive-deep);
+}
+
+.tour-reviews-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text-light);
+  font-family: var(--font-heading);
+}
+
+.btn-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-accent);
+  color: var(--color-text-light);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(196, 99, 50, 0.3);
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-header:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(196, 99, 50, 0.5);
+  background: #A64826;
+}
+
+.btn-header .icon {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* ===============================
+   STATUS MESSAGES
+   =============================== */
+
+.status-messages {
+  margin-bottom: 2rem;
+}
+
+.msg-box {
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.msg-info {
+  background: linear-gradient(135deg, var(--color-olive) 0%, var(--color-olive-deep) 100%);
+  color: var(--color-text-dark);
+  border: 2px solid var(--color-bg-alt);
+}
+
+.msg-warning {
+  background: linear-gradient(135deg, #FFA726 0%, #FF9800 100%);
+  color: var(--color-text-light);
+  border: 2px solid #F57C00;
+}
+
+/* ===============================
+   CARD STYLING
+   =============================== */
+
+.card {
+  background: linear-gradient(135deg, var(--color-card) 0%, var(--color-sand) 100%);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 2px solid var(--color-olive-deep);
+}
+
+.card h3 {
+  margin: 0 0 1.5rem 0;
+  color: var(--color-text-dark);
+  font-size: 1.5rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+/* ===============================
+   ADD REVIEW FORM
+   =============================== */
+
+.add-review-card {
+  background: linear-gradient(135deg, var(--color-card) 0%, var(--color-sand) 100%);
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--color-text-dark);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.input-explorer {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-olive-deep);
+  border-radius: 8px;
+  background: white;
+  color: var(--color-text-dark);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  max-width: 1100px;
+}
+
+.input-explorer:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(196, 99, 50, 0.1);
+}
+
+.textarea-explorer {
+  resize: vertical;
+  min-height: 100px;
+  font-family: inherit;
+    max-width: 1100px;
+}
+
+/* ===============================
+   IMAGE EDIT SECTION
+   =============================== */
+
+.image-edit-section {
+  margin-bottom: 1.5rem;
+}
+
+.image-edit-section > p {
+  margin: 0 0 0.75rem 0;
+  color: var(--color-text-dark);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.image-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.image-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-olive);
+  color: var(--color-text-dark);
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+.image-chip span {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.btn-x {
+  background: var(--color-accent);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  transition: all 0.2s ease;
+}
+
+.btn-x:hover {
+  background: #A64826;
+  transform: scale(1.1);
+}
+
+.add-image-box {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.add-image-box .input-explorer {
+  flex: 1;
+}
+
+/* ===============================
+   DROP ZONE
+   =============================== */
+
+.drop-zone {
+  border: 2px dashed var(--color-olive-deep);
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+
+.drop-zone:hover {
+  border-color: var(--color-accent);
+  background-color: rgba(196, 99, 50, 0.05);
+}
+
+.drop-zone.dragging {
+  border-color: var(--color-accent);
+  background-color: rgba(196, 99, 50, 0.1);
+  transform: scale(1.01);
+}
+
+.drop-zone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.drop-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.drop-zone-content p {
+  margin: 0;
+  color: var(--color-text-dark);
+  font-size: 0.95rem;
+}
+
+.drop-zone-separator {
+  color: var(--color-text-dark);
+  opacity: 0.6;
+  font-size: 0.85rem;
+  margin: 0.3rem 0;
+}
+
+.custom-file-upload {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  background-color: var(--color-olive);
+  color: var(--color-text-dark);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  text-align: center;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.custom-file-upload:hover {
+  background-color: var(--color-olive-deep);
+}
+
+.custom-file-upload input[type="file"] {
+  display: none;
+}
+
+/* ===============================
+   IMAGE PREVIEW LIST
+   =============================== */
+
+.image-preview-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.image-preview-item {
+  position: relative;
+  display: inline-block;
+}
+
+.image-preview-item .preview-image {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid var(--color-olive-deep);
+}
+
+.image-preview-item .btn-x {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  font-size: 16px;
+}
+
+/* ===============================
+   BUTTONS
+   =============================== */
+
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--color-text-light);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(196, 99, 50, 0.3);
+}
+
+.btn-primary:hover {
+  background: #A64826;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(196, 99, 50, 0.5);
+}
+
+.btn-secondary {
+  background: var(--color-card);
+  color: var(--color-text-dark);
+  border: 2px solid var(--color-olive-deep);
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--color-olive);
+  border-color: var(--color-bg-alt);
+  transform: translateY(-2px);
+}
+
+.btn-small {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+.actions-right {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+/* ===============================
+   NO REVIEWS
+   =============================== */
+
+.no-reviews {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: linear-gradient(135deg, var(--color-card) 0%, var(--color-sand) 100%);
+  border-radius: 12px;
+  border: 2px solid var(--color-olive-deep);
+}
+
+.no-reviews p {
+  margin: 0;
+  color: var(--color-text-dark);
+  font-size: 1.1rem;
+  opacity: 0.7;
+}
+
+/* ===============================
+   REVIEW CARD
+   =============================== */
+
+.review-card {
+  background: linear-gradient(135deg, var(--color-card) 0%, var(--color-sand) 100%);
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--color-olive-deep);
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stars {
+  color: var(--color-accent);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.username {
+  color: var(--color-text-dark);
+  font-weight: 600;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.date {
+  color: var(--color-text-dark);
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+
+.badge {
+  background: var(--color-accent);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ===============================
+   REVIEW CONTENT
+   =============================== */
+
+.review-content {
+  color: var(--color-text-dark);
+}
+
+.comment-text {
+  margin: 0 0 1.5rem 0;
+  line-height: 1.6;
+  font-size: 1rem;
+  color: var(--color-text-dark);
+  
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.review-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid var(--color-olive-deep);
+  transition: transform 0.3s ease;
+}
+
+.review-img:hover {
+  transform: scale(1.05);
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.action-btn {
+  background: var(--color-card);
+  color: var(--color-text-dark);
+  border: 2px solid var(--color-olive-deep);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.action-btn:hover {
+  background: var(--color-olive);
+  transform: translateY(-2px);
+}
+
+.action-btn.delete {
+  border-color: #C85A54;
+  color: #C85A54;
+}
+
+.action-btn.delete:hover {
+  background: #C85A54;
+  color: white;
+}
+
+/* ===============================
+   EDIT FORM INLINE
+   =============================== */
+
+.edit-form-inline {
+  margin-top: 1rem;
+}
+
+.edit-form-inline label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--color-text-dark);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.mb-2 {
+  margin-bottom: 1rem;
+}
+
+.mt-3 {
+  margin-top: 1.5rem;
+}
+
+/* ===============================
+   RESPONSIVE
+   =============================== */
+
+@media (max-width: 768px) {
+  .tour-reviews-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .tour-reviews-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .review-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .card-actions {
+    flex-direction: column;
+  }
+
+  .action-btn {
+    width: 100%;
+  }
+
+  .add-image-box {
+    flex-direction: column;
+    max-width: 120px;
+  }
+
+  .add-image-box .input-explorer {
+    width: 100%;
+  }
+
+  .drop-zone {
+    padding: 1.5rem 1rem;
+  }
+
+  .drop-icon {
+    font-size: 2rem;
+  }
+
+  .image-preview-list {
+    justify-content: center;
+  }
+
+  .image-preview-item .preview-image {
+    width: 100px;
+    height: 100px;
+  }
+}

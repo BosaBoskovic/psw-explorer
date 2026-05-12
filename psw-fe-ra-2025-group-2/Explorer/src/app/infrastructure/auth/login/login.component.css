@@ -1,0 +1,119 @@
+/* PAGE WRAPPER */
+
+form {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CARD */
+
+form > div {
+  width: 400px;
+  padding: 2.2rem 2rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+
+  background-color: var(--color-card);
+  border-radius: 22px;
+
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.25),
+    inset 0 0 0 1px rgba(31, 58, 44, 0.08);
+}
+
+/* MATERIAL FORM FIELD OVERRIDE */
+
+mat-form-field {
+  width: 100%;
+}
+
+/* INPUT LOOK */
+
+.mat-mdc-text-field-wrapper {
+  background-color: var(--color-sand);
+  border-radius: 12px;
+}
+
+/* LABEL COLOR */
+
+.mat-mdc-floating-label {
+  color: var(--color-text-dark);
+}
+
+/* INPUT TEXT */
+
+.mat-mdc-input-element {
+  color: var(--color-text-dark);
+}
+
+/* FOCUS STATE */
+
+mat-form-field.mat-focused .mat-mdc-text-field-wrapper {
+  box-shadow: 0 0 0 2px rgba(47, 75, 58, 0.25);
+}
+
+/* LOGIN BUTTON – PRIMARY */
+
+button[type="submit"] {
+  margin-top: 0.5rem;
+
+  background-color: var(--color-accent);
+  color: var(--color-text-light);
+
+  border-radius: 999px;
+  padding: 0.6rem 1.4rem;
+  font-size: 0.95rem;
+}
+
+button[type="submit"]:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+/* SIGN UP TEXT */
+
+p {
+  margin-top: 0.8rem;
+  text-align: center;
+
+  font-size: 0.85rem;
+  color: var(--color-text-dark);
+}
+
+/* SIGN UP LINK */
+
+p a {
+  margin-left: 4px;
+  color: var(--color-accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+p a:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+  form > div {
+    width: 100%;
+    margin: 0 1rem;
+    padding: 1.8rem 1.5rem;
+  }
+}
+
+.error-message {
+  background-color: rgba(255, 0, 0, 0.1);
+  color: #d32f2f; /* Crvena boja */
+  padding: 0.8rem;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.9rem;
+  border: 1px solid #d32f2f;
+  margin-bottom: 0.5rem;
+}

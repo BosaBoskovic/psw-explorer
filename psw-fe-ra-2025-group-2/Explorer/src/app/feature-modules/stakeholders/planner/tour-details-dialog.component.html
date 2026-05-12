@@ -1,0 +1,123 @@
+<div class="dialog-container">
+  <!-- Close button moved to top-right of content -->
+  <button class="close-btn" (click)="onClose()">✕</button>
+
+  <div class="dialog-content">
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading tour details...</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !loading" class="error-state">
+      <p>❌ Failed to load tour details.</p>
+      <button class="btn-secondary" (click)="loadTourDetails()">Retry</button>
+    </div>
+
+    <!-- Tour Details -->
+    <div *ngIf="tourDetails && !loading" class="tour-details">
+      
+      <!-- Difficulty Badge -->
+      <div class="detail-section">
+        <h3>{{ data.tourName }}</h3>
+        <div class="difficulty-badge" [class]="getDifficultyClass(tourDetails?.difficulty || 0)">
+          {{ getDifficultyLabel(tourDetails?.difficulty || 0) }}
+        </div>
+      </div>
+
+      <!-- Average Cost Card moved below other sections and using English UI strings -->
+
+      <!-- Distance & Duration -->
+      <div class="detail-section">
+        <h3>Distance & Duration</h3>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="icon">📏</span>
+            <div class="info-text">
+              <span class="label">Distance</span>
+              <span class="value">{{ tourDetails.lengthKm || 'N/A' }} km</span>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <span class="icon">🚶</span>
+            <div class="info-text">
+              <span class="label">Walking</span>
+              <span class="value">{{ tourDetails.walkingMinutes || 0 }} min</span>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <span class="icon">🚴</span>
+            <div class="info-text">
+              <span class="label">Cycling</span>
+              <span class="value">{{ tourDetails.bicycleMinutes || 0 }} min</span>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <span class="icon">🚗</span>
+            <div class="info-text">
+              <span class="label">Driving</span>
+              <span class="value">{{ tourDetails.carMinutes || 0 }} min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Equipment -->
+      <div class="detail-section" *ngIf="tourDetails?.equipment && tourDetails.equipment.length > 0">
+        <h3>Required Equipment</h3>
+        <div class="equipment-list">
+          <div *ngFor="let item of tourDetails.equipment" class="equipment-item">
+            <span class="equipment-icon">🎒</span>
+            <div class="equipment-info">
+              <span class="equipment-name">{{ item.name }}</span>
+              <span class="equipment-desc" *ngIf="item.description">{{ item.description }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section" *ngIf="!tourDetails?.equipment || tourDetails.equipment.length === 0">
+        <h3>Required Equipment</h3>
+        <p class="no-equipment">No special equipment required</p>
+      </div>
+
+      <!-- Starting Point -->
+      <div class="detail-section">
+        <h3>Starting Point</h3>
+        <div class="location-info">
+          <span class="icon">📍</span>
+          <div class="coordinates">
+            <p><strong>Latitude:</strong> {{ tourDetails.firstKeyPointLatitude || 'N/A' }}</p>
+            <p><strong>Longitude:</strong> {{ tourDetails.firstKeyPointLongitude || 'N/A' }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Average Cost Card (moved below other content) -->
+      <div *ngIf="(tourDetails?.averageCost || tourPublic?.averageCost) as ac" class="detail-section">
+        <h3>Estimated average cost
+          <span style="float:right">
+            <button mat-stroked-button color="primary" [disabled]="displayCurrency==='EUR'" (click)="displayCurrency='EUR'">EUR</button>
+            <button mat-stroked-button color="primary" [disabled]="displayCurrency==='RSD'" (click)="displayCurrency='RSD'">RSD</button>
+          </span>
+        </h3>
+
+        <div class="average-cost-card">
+          <div class="total">≈ {{ formatCurrencyValue(ac.totalPerPerson) }} per person</div>
+          <div class="breakdown">
+            <div>Transport: {{ formatCurrencyValue(ac.breakdown?.transport) }}</div>
+            <div>Food & Drink: {{ formatCurrencyValue(ac.breakdown?.foodAndDrink) }}</div>
+            <div>Tickets: {{ formatCurrencyValue(ac.breakdown?.tickets) }}</div>
+            <div>Other: {{ formatCurrencyValue(ac.breakdown?.other) }}</div>
+          </div>
+          <div class="disclaimer">Informative estimate. Costs may vary depending on season, user choices and availability of services.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

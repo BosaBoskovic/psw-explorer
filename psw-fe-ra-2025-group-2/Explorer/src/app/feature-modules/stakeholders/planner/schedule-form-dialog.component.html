@@ -1,0 +1,90 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h2>{{ getTitle() }} for {{ data.date | date:'dd.MM.yyyy' }}</h2>
+    <button class="close-btn" (click)="onCancel()">✕</button>
+  </div>
+
+  <form [formGroup]="scheduleForm" (ngSubmit)="onSubmit()" class="schedule-form">
+    <!-- Tour Selection -->
+    <div class="form-group">
+      <label for="tour">Select Tour *</label>
+      <select id="tour" formControlName="tourId" class="form-control">
+        <option [value]="null" disabled>-- Select a tour --</option>
+        <option *ngFor="let tour of myTours" [value]="tour.id">
+          {{ tour.name }}
+        </option>
+      </select>
+      <div class="error-message" *ngIf="scheduleForm.get('tourId')?.invalid && scheduleForm.get('tourId')?.touched">
+        You must select a tour
+      </div>
+    </div>
+
+    <!-- Start Time -->
+    <div class="form-group">
+      <label for="startTime">Start Time *</label>
+      <input 
+        type="time" 
+        id="startTime" 
+        formControlName="startTime"
+        class="form-control"
+        min="00:00" max="23:59" step="60"
+        placeholder="HH:mm">
+      <div class="error-message" *ngIf="scheduleForm.get('startTime')?.invalid && scheduleForm.get('startTime')?.touched">
+        Start time is required
+      </div>
+      <div class="helper-text">Format: 00:00 - 23:59</div>
+    </div>
+
+    <!-- End Time -->
+    <div class="form-group">
+      <label for="endTime">End Time *</label>
+      <input 
+        type="time" 
+        id="endTime" 
+        formControlName="endTime"
+        class="form-control"
+        min="00:00" max="23:59" step="60"
+        placeholder="HH:mm">
+      <div class="error-message" *ngIf="scheduleForm.get('endTime')?.invalid && scheduleForm.get('endTime')?.touched">
+        End time is required
+      </div>
+      <div class="helper-text">Format: 00:00 - 23:59</div>
+    </div>
+
+    <!-- Schedule Notes -->
+    <div class="form-group">
+      <label for="notes">Notes</label>
+      <textarea 
+        id="notes" 
+        formControlName="notes" 
+        rows="3"
+        placeholder="Optional: add notes about this tour..."
+        class="form-control"></textarea>
+    </div>
+
+    <!-- Day Notes (only for CREATE mode and new day) -->
+    <div class="form-group" *ngIf="!isEditMode && !data.hasExistingEntry">
+      <label for="dayNotes">Day Notes</label>
+      <textarea 
+        id="dayNotes" 
+        formControlName="dayNotes" 
+        rows="2"
+        placeholder="Optional: add notes about the entire day..."
+        class="form-control"></textarea>
+    </div>
+
+    <!-- Overlap Warning -->
+    <div *ngIf="overlapWarning" class="overlap-warning">
+      <span>⚠️ {{ overlapWarning }}</span>
+    </div>
+    <!-- Action Buttons -->
+    <div class="dialog-actions">
+      <button type="button" class="btn-secondary" (click)="onCancel()">
+        Cancel
+      </button>
+      <button type="submit" class="btn-primary" [disabled]="scheduleForm.invalid">
+        {{ isEditMode ? 'Update' : 'Schedule' }}
+      </button>
+    </div>
+  </form>
+</div>

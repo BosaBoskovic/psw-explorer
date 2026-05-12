@@ -1,0 +1,56 @@
+<div class="diary-list-container">
+  <div class="diary-list-header">
+    <h1>Digital Diaries</h1>
+    <button mat-raised-button color="primary" *ngIf="currentUser && currentUser.role === 'tourist'" (click)="addDiary()">
+      <mat-icon>add</mat-icon> Create Diary
+    </button>
+  </div>
+  
+  <div *ngIf="isLoading" class="loading-state">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Loading diaries...</p>
+  </div>
+  
+  <div *ngIf="error" class="error-message">
+    <mat-icon>error</mat-icon>
+    {{ error }}
+  </div>
+
+  <div *ngIf="!isLoading && !error && diaries.length === 0" class="no-diaries">
+    <mat-icon>book</mat-icon>
+    <p>No diaries found. Create your first diary!</p>
+  </div>
+
+  <div class="diaries-grid" *ngIf="!isLoading && diaries.length > 0">
+    <mat-card *ngFor="let diary of diaries" class="diary-card">
+      <mat-card-header>
+        <mat-card-title>{{ diary.name }}</mat-card-title>
+        <mat-card-subtitle>{{ diary.createdDate | date:'medium' }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="diary-info">
+          <div class="info-row">
+            <mat-icon>flag</mat-icon>
+            <span><strong>Status:</strong> {{ diary.status }}</span>
+          </div>
+          <div class="info-row">
+            <mat-icon>location_city</mat-icon>
+            <span><strong>City:</strong> {{ diary.city || 'N/A' }}</span>
+          </div>
+          <div class="info-row">
+            <mat-icon>public</mat-icon>
+            <span><strong>Country:</strong> {{ diary.country || 'N/A' }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+      <mat-card-actions *ngIf="canEdit(diary)">
+        <button mat-icon-button class="icon-btn" (click)="editDiary(diary)" title="Edit">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button class="icon-btn danger" (click)="deleteDiary(diary.id!)" title="Delete">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,6 @@
+<a routerLink="/shopping-cart" class="cart-icon-link" title="My shopping cart">
+  <span class="cart-icon">🛒</span>
+  <span *ngIf="itemCount > 0" class="cart-badge">
+    {{ itemCount > 99 ? '99+' : itemCount }}
+  </span>
+</a>

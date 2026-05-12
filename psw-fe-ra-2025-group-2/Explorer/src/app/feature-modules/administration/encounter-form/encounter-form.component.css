@@ -1,0 +1,158 @@
+/* --- FORMA --- */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Polja zauzimaju punu širinu ili pola, zavisno od potrebe */
+.form-field {
+    width: 100%;
+}
+
+/* Angular Material Input overrides za našu temu */
+::ng-deep .mat-form-field-appearance-fill .mat-form-field-flex {
+    background-color: rgba(255, 255, 255, 0.5) !important; /* Polu-providna bela */
+    border-radius: 4px;
+}
+
+::ng-deep .mat-form-field-label {
+    color: var(--color-bg-main, #1F3A2C) !important; /* Tamno zeleni labeli */
+}
+
+::ng-deep .mat-input-element {
+    color: var(--color-bg-main, #1F3A2C) !important; /* Tamno zeleni tekst unosa */
+}
+
+/* --- MAPA --- */
+.map-container {
+    margin: 1.5rem 0;
+    border: 2px solid var(--color-bg-main, #1F3A2C);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.map-container label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--color-bg-main, #1F3A2C);
+}
+
+/* OBAVEZNO: Mapa mora imati visinu da bi se videla */
+xp-map {
+    height: 400px; 
+    width: 100%;
+    display: block;
+}
+
+/* --- KOORDINATE I DUGMAD --- */
+.coordinates {
+    font-family: monospace;
+    background-color: var(--color-bg-main, #1F3A2C);
+    color: var(--color-text-light, #F7F3E8);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.buttons {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+
+.buttons button {
+    background-color: var(--color-accent, #BC4639) !important; /* Terracotta */
+    padding: 0.6rem 2rem;
+    font-size: 1.1rem;
+}
+
+.upload-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dropzone {
+  border: 2px dashed rgba(31, 58, 44, 0.35);
+  border-radius: 12px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.dropzone:hover {
+  border-color: rgba(31, 58, 44, 0.65);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.dropzone.dragging {
+  border-color: #E67E22;
+  background: rgba(230, 126, 34, 0.08);
+  transform: scale(1.01);
+}
+
+.dropzone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.dz-title {
+  font-weight: 800;
+  color: #1F3A2C;
+}
+
+.dz-subtitle {
+  color: #666;
+  font-size: 13px;
+}
+
+.dz-hint {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #777;
+}
+
+.hidden-file-input {
+  display: none;
+}
+
+.choose-btn {
+  border-radius: 10px !important;
+  font-weight: 800 !important;
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.preview-img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #eee;
+}
+
+.preview-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.remove-btn {
+  font-weight: 800 !important;
+}
+
+.image-error {
+margin-top: 8px;
+font-size: 12px;
+color: #f44336;
+}

@@ -1,0 +1,93 @@
+<div class="form-container">
+  <h3>{{ shouldEdit ? 'Edit Monument' : 'Add Monument' }}</h3>
+  
+  <form [formGroup]="monumentForm">
+    <mat-form-field appearance="fill">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" type="text" required/>
+      <mat-error>{{ getErrorMessage('name') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Description</mat-label>
+      <textarea 
+        matInput
+        cdkTextareaAutosize
+        cdkAutosizeMinRows="3"
+        cdkAutosizeMaxRows="5"
+        formControlName="description"
+        required></textarea>
+      <mat-error>{{ getErrorMessage('description') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Year of Creation</mat-label>
+      <input matInput formControlName="yearOfCreation" type="number" required/>
+      <mat-error>{{ getErrorMessage('yearOfCreation') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" *ngIf="shouldEdit">
+      <mat-label>State</mat-label>
+      <mat-select formControlName="state" required>
+        <mat-option value="Active">Active</mat-option>
+        <mat-option value="Inactive">Inactive</mat-option>
+      </mat-select>
+      <mat-error>{{ getErrorMessage('state') }}</mat-error>
+    </mat-form-field>
+
+    <div class="coordinates-section">
+      <mat-form-field appearance="fill">
+        <mat-label>Latitude</mat-label>
+        <input matInput type="number" formControlName="latitude" required step="0.000001"/>
+        <mat-hint>Range: -90 to 90 degrees</mat-hint>
+        <mat-error>{{ getErrorMessage('latitude') }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Longitude</mat-label>
+        <input matInput type="number" formControlName="longitude" required step="0.000001"/>
+        <mat-hint>Range: -180 to 180 degrees</mat-hint>
+        <mat-error>{{ getErrorMessage('longitude') }}</mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="map-section">
+      <p class="map-hint">
+        <mat-icon>info</mat-icon>
+        Click on the map to set location
+      </p>
+      <xp-map 
+          [objects]="getMapPoints()"
+          [enableRouting]="false"
+          [readonly]="false"
+          [autoFitBounds]="false"
+          [showResetButton]="false"
+          [centerLat]="monumentForm.get('latitude')?.value || 45.2396"
+          [centerLng]="monumentForm.get('longitude')?.value || 19.8227"
+          [zoom]="15"
+          (pointSelected)="onMapClick($event)">
+      </xp-map>
+    </div>
+
+    <div class="form-actions">
+      <button 
+        *ngIf="!shouldEdit" 
+        mat-raised-button 
+        class="explorer-btn" 
+        type="button"
+        (click)="addMonument()" 
+        [disabled]="!monumentForm.valid">
+        Done
+      </button>
+      <button 
+        *ngIf="shouldEdit" 
+        mat-raised-button 
+        class="explorer-btn" 
+        type="button"
+        (click)="updateMonument()" 
+        [disabled]="!monumentForm.valid">
+        Save Changes
+      </button>
+    </div>
+  </form>
+</div>

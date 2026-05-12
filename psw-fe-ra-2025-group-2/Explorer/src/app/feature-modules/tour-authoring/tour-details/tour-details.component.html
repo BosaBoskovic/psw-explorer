@@ -1,0 +1,191 @@
+<div *ngIf="tour" class="tour-details-minimal">
+  <div class="minimal-header">
+    <h2>{{ tour.name }}</h2>
+    <span class="badge status" [class.draft]="tour.status === 0" [class.published]="tour.status === 1" [class.archived]="tour.status === 2">
+      {{ tour.status === 0 ? 'Draft' : tour.status === 1 ? 'Published' : 'Archived' }}
+    </span>
+  </div>
+  <!-- Summary header only — full content is inside tabs below -->
+
+  <mat-tab-group [selectedIndex]="selectedTab" (selectedIndexChange)="onTabChange($event)">
+    
+    <mat-tab label="Details">
+      <div class="tab-content">
+        <div class="minimal-section">
+          <div class="minimal-label">Description</div>
+          <div class="minimal-value">{{ tour.description }}</div>
+        </div>
+        <div class="divider"></div>
+        <div class="minimal-section">
+          <div class="minimal-label">Difficulty</div>
+          <div class="minimal-value"><span class="difficulty-badge">{{ tour.difficulty }}</span></div>
+        </div>
+        <div class="divider"></div>
+        <div class="minimal-section">
+          <div class="minimal-label">Tags</div>
+          <div class="minimal-value">
+            <span class="tag" *ngFor="let tag of tour.tags">{{ tag }}</span>
+            <span *ngIf="!tour.tags || tour.tags.length === 0">—</span>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="minimal-section">
+          <div class="minimal-label">Price</div>
+          <div class="minimal-value price">{{ tour.price || 0 }}AC</div>
+        </div>
+        <div class="divider"></div>
+        <div class="minimal-section">
+          <div class="minimal-label">Length</div>
+          <div class="minimal-value">{{ tour.lengthKm ? tour.lengthKm.toFixed(2) : '0.00' }} km</div>
+        </div>
+        <div class="divider"></div>
+        <div class="minimal-section">
+          <div class="minimal-label">Required equipment</div>
+          <div class="minimal-value">
+            <span *ngIf="equipmentLoading">Loading equipment...</span>
+            <span *ngIf="!equipmentLoading && requiredEquipment.length === 0">None.</span>
+            <span class="equipment-item" *ngFor="let item of requiredEquipment">{{ item.name }}</span>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div *ngIf="tour.averageCost" class="minimal-section average-cost-card">
+          <div class="minimal-label">
+            Estimated average cost
+            <span style="float:right">
+              <button mat-stroked-button color="primary" [disabled]="displayCurrency==='EUR'" (click)="displayCurrency='EUR'">EUR</button>
+              <button mat-stroked-button color="primary" [disabled]="displayCurrency==='RSD'" (click)="displayCurrency='RSD'">RSD</button>
+            </span>
+          </div>
+          <div class="minimal-value">
+            <div class="total">≈ {{ formatCurrencyValue(tour.averageCost.totalPerPerson) }} per person</div>
+            <div class="breakdown">
+              <div>Transport: {{ formatCurrencyValue(tour.averageCost.breakdown.transport) }}</div>
+              <div>Food & Drink: {{ formatCurrencyValue(tour.averageCost.breakdown.foodAndDrink) }}</div>
+              <div>Tickets: {{ formatCurrencyValue(tour.averageCost.breakdown.tickets) }}</div>
+              <div>Other: {{ formatCurrencyValue(tour.averageCost.breakdown.other) }}</div>
+            </div>
+            <div class="disclaimer">Informative estimate. Costs may vary depending on season, user choices and availability of services.</div>
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Statistics">
+      <div class="tab-content statistics-tab-content">
+        <div *ngIf="statisticsLoading" class="loading-container">
+          <mat-spinner diameter="60"></mat-spinner>
+          <p>Loading statistics...</p>
+        </div>
+
+        <div *ngIf="!statisticsLoading && statistics" class="statistics-container">
+          <div class="statistics-header">
+            <h2>KeyPoint & Encounter Statistics</h2>
+            <p class="subtitle">Interaction Analytics for {{ statistics.tourName }}</p>
+          </div>
+          
+          <div *ngIf="statistics.keyPoints.length === 0" class="no-data-card">
+            <mat-icon>info_outline</mat-icon>
+            <h3>No Data Available Yet</h3>
+            <p>Tourist activity will appear here once they start exploring this tour.</p>
+          </div>
+
+          <div *ngIf="statistics.keyPoints.length > 0" class="keypoints-grid">
+            <mat-card *ngFor="let kp of statistics.keyPoints" class="keypoint-card-modern">
+              
+              <div class="card-header">
+                <div class="keypoint-badge">
+                  <mat-icon>place</mat-icon>
+                  <span class="ordinal">{{ kp.ordinalNo }}</span>
+                </div>
+                <div class="keypoint-info">
+                  <h3>{{ kp.name }}</h3>
+                  <span class="keypoint-label">KeyPoint #{{ kp.ordinalNo }}</span>
+                </div>
+              </div>
+
+              <div class="tourist-count-section">
+                <div class="count-circle">
+                  <div class="circle-inner">
+                    <span class="count-number">{{ kp.touristsArrived }}</span>
+                    <span class="count-label">Tourists</span>
+                  </div>
+                </div>
+                <div class="count-details">
+                  <mat-icon>people</mat-icon>
+                  <span>{{ kp.touristsArrived }}  tourist{{ kp.touristsArrived !== 1 ? 's' : '' }} arrived</span>
+                </div>
+              </div>
+
+              <div *ngIf="kp.encounter" class="encounter-section">
+                <div class="encounter-header-modern">
+                  <mat-icon>explore</mat-icon>
+                  <h4>{{ kp.encounter.encounterName }}</h4>
+                </div>
+
+                <div class="encounter-metrics">
+                  <div class="metric-box">
+                    <mat-icon class="metric-icon">assignment</mat-icon>
+                    <div class="metric-content">
+                      <span class="metric-value">{{ kp.encounter.totalAttempts }}</span>
+                      <span class="metric-label">Total Attempts</span>
+                    </div>
+                  </div>
+
+                  <div class="metric-box success-metric">
+                    <mat-icon class="metric-icon">check_circle</mat-icon>
+                    <div class="metric-content">
+                      <span class="metric-value">{{ kp.encounter.successfulAttempts }}</span>
+                      <span class="metric-label">Successful</span>
+                    </div>
+                  </div>
+
+                  <div class="metric-box rate-metric" 
+                       [class.high]="kp.encounter.successRate >= 70" 
+                       [class.medium]="kp.encounter.successRate >= 40 && kp.encounter.successRate < 70" 
+                       [class.low]="kp.encounter.successRate < 40">
+                    <mat-icon class="metric-icon">percent</mat-icon>
+                    <div class="metric-content">
+                      <span class="metric-value">{{ kp.encounter.successRate.toFixed(1) }}%</span>
+                      <span class="metric-label">Success Rate</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="progress-section">
+                  <div class="progress-header">
+                    <span>Completion Progress</span>
+                    <span class="progress-percentage">{{ kp.encounter.successRate.toFixed(1) }}%</span>
+                  </div>
+                  <div class="custom-progress-bar">
+                    <div class="progress-fill" 
+                         [style.width.%]="kp.encounter.successRate"
+                         [class.high]="kp.encounter.successRate >= 70"
+                         [class.medium]="kp.encounter.successRate >= 40 && kp.encounter.successRate < 70"
+                         [class.low]="kp.encounter.successRate < 40">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div *ngIf="!kp.encounter" class="no-encounter-badge">
+                <mat-icon>info</mat-icon>
+                <span>No encounter challenge</span>
+              </div>
+
+            </mat-card>
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+
+  </mat-tab-group>
+
+  <div class="details-actions">
+    <button mat-stroked-button class="btn-back" (click)="router.navigate(['/author/tours'])">
+      <mat-icon>arrow_back</mat-icon> Back
+    </button>
+    <button mat-flat-button color="primary" class="btn-edit" (click)="router.navigate(['/author/tours/' + tour.id + '/edit'])">
+      <mat-icon>edit</mat-icon> Update
+    </button>
+  </div>
+</div>

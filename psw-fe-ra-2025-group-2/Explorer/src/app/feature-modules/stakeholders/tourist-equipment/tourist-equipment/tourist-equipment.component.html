@@ -1,0 +1,62 @@
+<div class="equipment-page">
+  <div class="equipment-header">
+    <h1>Tourist Equipment</h1>
+  </div>
+
+  <div class="container">
+  <div class="box">
+    <h3>All Equipment</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let eq of allEquipment">
+          <td>{{eq.name}}</td>
+          <td>{{eq.description}}</td>
+          <td>
+            <button
+              [disabled]="isInList(eq.id!)"
+              mat-icon-button
+              class="icon-btn"
+              (click)="add(eq.id!)">
+              <mat-icon>add</mat-icon>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box">
+    <h3>My Equipment</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let eq of touristEquipment?.equipments">
+          <td>{{eq.name}}</td>
+          <td>{{eq.description}}</td>
+          <td>
+            <button
+              mat-icon-button
+              class="icon-btn danger"
+              (click)="remove(eq.id!)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>

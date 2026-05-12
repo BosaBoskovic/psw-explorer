@@ -1,0 +1,32 @@
+<div class="wallet-container">
+  <!-- HEADER -->
+  <div class="wallet-header">
+    <h1>
+      <span class="wallet-icon">💰</span>
+      My Adventure Wallet
+    </h1>
+    <p class="wallet-subtitle">Track your Adventure Coins balance</p>
+  </div>
+
+  <!-- LOADING STATE -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="spinner-large"></div>
+    <p class="loading-text">Loading your wallet...</p>
+  </div>
+
+  <!-- ERROR STATE -->
+  <div *ngIf="error && !loading" class="error-container">
+    <div class="error-icon">⚠️</div>
+    <h3>Oops! Something went wrong</h3>
+    <p>{{ error }}</p>
+  </div>
+
+  <!-- BALANCE CARD -->
+  <div *ngIf="!loading && !error" class="balance-card">
+    <p class="balance-label">Current Balance</p>
+    <div class="balance-amount">
+      <h2 class="balance-number">{{ balance }}</h2>
+      <span class="currency-label">Adventure Coins</span>
+    </div>
+  </div>
+</div>

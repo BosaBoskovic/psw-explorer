@@ -1,0 +1,58 @@
+<section class="section purchase-history">
+  <div class="purchase-history__card card">
+
+    <div class="purchase-history__header">
+      <h2>Purchase History</h2>
+
+      <div class="purchase-history__meta" *ngIf="!loading && records?.length">
+        {{ records.length }} purchase{{ records.length === 1 ? '' : 's' }}
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="purchase-history__state purchase-history__state--loading">
+      Loading purchases…
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="errorMessage" class="purchase-history__state purchase-history__state--error">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Table -->
+    <div class="purchase-history__table-wrap" *ngIf="!loading && records.length > 0">
+      <table class="purchase-history__table">
+        <thead>
+          <tr>
+            <th>Tour</th>
+            <th class="is-right">Price</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+
+       <tbody>
+          <tr *ngFor="let r of records">
+            <td class="tour">
+              {{ displayName(r) }}
+            </td>
+
+            <td class="price is-right">
+              {{ r.price | currency:'EUR' }}
+            </td>
+
+            <td class="date">
+              {{ r.createdAt | date:'medium' }}
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+
+    <!-- Empty -->
+    <div *ngIf="!loading && records.length === 0" class="purchase-history__state purchase-history__state--empty">
+      No purchases yet.
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,127 @@
+
+.purchase-history__card {
+  /* oslanja se na .card iz globalnog */
+  max-width: 1000px;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+}
+
+.purchase-history__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(24, 32, 21, 0.12); /* --color-text-dark sa alfa */
+  margin-bottom: 1rem;
+}
+
+.purchase-history__header h2 {
+  color: var(--color-text-dark);
+  margin: 0;
+}
+
+.purchase-history__meta {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: rgba(24, 32, 21, 0.7);
+}
+
+/* States */
+.purchase-history__state {
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+.purchase-history__state--loading {
+  background: var(--color-sand);
+  color: rgba(24, 32, 21, 0.75);
+  border: 1px solid rgba(24, 32, 21, 0.12);
+}
+
+.purchase-history__state--error {
+  background: var(--color-accent); 
+  color: var(--color-text-dark);
+  border: 1px solid rgba(196, 99, 50, 0.35);
+}
+
+.purchase-history__state--empty {
+  background: var(--color-olive); 
+  color: rgba(24, 32, 21, 0.8);
+  border: 1px dashed rgba(24, 32, 21, 0.2);
+}
+
+/* Table */
+.purchase-history__table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(24, 32, 21, 0.12);
+  background: var(--color-sand);
+}
+
+.purchase-history__table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+.purchase-history__table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--color-olive); 
+  color: var(--color-text-dark);
+  font-weight: 700;
+  font-family: var(--font-body);
+  padding: 0.95rem 1rem;
+  border-bottom: 1px solid rgba(24, 32, 21, 0.15);
+}
+
+.purchase-history__table tbody td {
+  padding: 0.95rem 1rem;
+  color: var(--color-text-dark);
+  border-bottom: 1px solid rgba(24, 32, 21, 0.08);
+  font-family: var(--font-body);
+}
+
+.purchase-history__table tbody tr:hover {
+  background: var(--color-sand);
+}
+
+.tour {
+  font-weight: 650;
+}
+
+.price {
+  font-weight: 800;
+  color: var(--color-accent);
+}
+
+.date {
+  color: rgba(24, 32, 21, 0.75);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.is-right {
+  text-align: right;
+}
+
+/* Mobile */
+@media (max-width: 720px) {
+  .purchase-history__card {
+    padding: 1.25rem;
+  }
+
+  .purchase-history__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .purchase-history__table {
+    min-width: 620px;
+  }
+}

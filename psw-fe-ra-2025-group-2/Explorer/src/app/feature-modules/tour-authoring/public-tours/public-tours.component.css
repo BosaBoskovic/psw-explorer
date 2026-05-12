@@ -1,0 +1,574 @@
+/* ===============================
+   PUBLIC TOURS – CONTAINER
+   =============================== */
+
+.public-tours-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  font-family: var(--font-body);
+  min-height: calc(100vh - 80px);
+  background: linear-gradient(180deg, #1F3A2C 0%, #1B3327 100%);
+}
+
+/* HEADER */
+
+.tours-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--color-bg-alt);
+  padding: 1.2rem 1.5rem;
+  border-radius: 18px;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.tours-header h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-olive);
+}
+
+/* OLD TITLE - REMOVE */
+.public-tours-container h2 {
+  display: none;
+}
+
+/* ===============================
+   GRID
+   =============================== */
+
+.tour-list {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+}
+
+/* ===============================
+   CARD
+   =============================== */
+
+.tour-card {
+  grid-column: span 12;
+  background: #D4C39A;
+  border: 2px solid #A89968;
+  border-radius: 20px;
+  padding: 0;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  min-height: 500px;
+}
+
+.tour-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* 3 cards per row */
+@media (min-width: 900px) {
+  .tour-card {
+    grid-column: span 4;
+  }
+}
+
+/* ===============================
+   HEADER
+   =============================== */
+
+.tour-header {
+  background: linear-gradient(135deg, #1F3A2C 0%, #2D5740 100%);
+  padding: 1.2rem 1.5rem;
+  border-bottom: 3px solid #8B7355;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.tour-title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #E5DDB8;
+  flex: 1;
+}
+
+/* ===============================
+   BADGES
+   =============================== */
+
+.badges {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: flex-start;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: none;
+  background: #E5DDB8;
+  color: #1F3A2C;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.badge.price {
+  background: #8B7355;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid #6B5D47;
+  box-shadow: 0 2px 8px rgba(139, 115, 85, 0.3);
+}
+
+/* ===============================
+   RATING / SUBTITLE
+   =============================== */
+
+.subtitle-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  padding: 1rem 1.5rem 0.5rem 1.5rem;
+
+  color: #1F1F1F;
+  margin-bottom: 0.3rem;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  padding-bottom: 0.4rem;
+}
+
+.subtitle-row .meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #1F1F1F;
+  font-weight: 500;
+}
+
+.subtitle-row mat-icon {
+  color: #1F1F1F;
+  font-size: 18px;
+
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: #F5E6D3;
+  border: 2px solid #D4C39A;
+  color: #1F3A2C;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* ===============================
+   DESCRIPTION
+   =============================== */
+
+.desc {
+  margin: 0;
+  padding: 0.5rem 1.5rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #1F3A2C;
+}
+
+/* ===============================
+   TAGS
+   =============================== */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem 1.5rem 1rem 1.5rem;
+}
+
+.tag {
+  font-size: 0.75rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid #A89968;
+  background: #E5DDB8;
+  color: #1F3A2C;
+  font-weight: 500;
+}
+
+/* ===============================
+   SECTIONS (First Key Point / Reviews)
+   =============================== */
+
+.section {
+  margin-top: 0;
+  padding: 1rem 1.5rem;
+  border-top: 2px solid #C5B888;
+}
+
+.section h4 {
+  margin: 0 0 0.75rem 0;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1F3A2C;
+}
+
+/* ===============================
+   FIRST KEY POINT
+   =============================== */
+
+.keypoint-box {
+  margin-top: 0;
+
+  /*background: #E5DDB8 !important;*/
+  border: 1.5px solid #C5B888 !important;
+  border-radius: 16px !important;
+  padding: 1rem 1.2rem !important;
+  color: #1F3A2C !important;
+  font-family: var(--font-body) !important;
+}
+
+.keypoint-box .keypoint-title,
+.keypoint-box .keypoint-desc,
+.keypoint-box mat-icon {
+  color: #1F3A2C !important;
+
+  background: #E5DDB8;
+  border: 1px solid #C5B888;
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+
+}
+
+.keypoint-title {
+  margin: 0 0 0.5rem 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+
+  color: #1F3A2C !important;
+
+}
+
+.keypoint-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #1F3A2C !important;
+
+  opacity: 0.9;
+}
+
+/* ===============================
+   REVIEWS
+   =============================== */
+
+.reviews {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.review-card {
+  background: #E5DDB8;
+  border: 1px solid #C5B888;
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+}
+
+.review-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.review-author {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #1F3A2C;
+}
+
+.review-score {
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: #1F3A2C;
+  background: #F5F0E5;
+  border: 1px solid #C5B888;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+}
+
+.review-comment {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #1F3A2C;
+  opacity: 0.9;
+}
+
+/* EMPTY STATE (No reviews yet) */
+.section .state {
+  margin-top: 0;
+  text-align: center;
+  padding: 1rem 1.2rem;
+  background: #E5DDB8;
+  border: 1px dashed #C5B888;
+  border-radius: 16px;
+  font-size: 0.85rem;
+  color: #1F3A2C;
+  opacity: 0.9;
+}
+
+/* ===============================
+   ERROR / LOADING
+   =============================== */
+
+.error {
+  margin-top: 1rem;
+  color: #FFFFFF;
+  background: #C85A54;
+  border: 1px solid #A84842;
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+  font-size: 0.95rem;
+}
+
+.state {
+  margin-top: 1rem;
+  padding: 1.5rem;
+  background: #E5DDB8;
+  border: 1px solid #C5B888;
+  border-radius: 16px;
+  text-align: center;
+  color: #1F3A2C;
+  font-size: 1rem;
+}
+
+.tour-actions {
+  margin-top: auto;
+  padding: 1rem 1.5rem;
+  border-top: 2px solid #C5B888;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.tour-actions > * {
+  flex: 1;
+}
+
+
+/* Paginacija */
+
+.pagination {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.6rem 1rem;
+
+  background: rgba(229, 221, 184, 0.95);
+  border-radius: 16px;
+  border: 2px solid #A89968;
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  z-index: 1000;
+}
+
+.public-tours-container {
+  padding-bottom: 90px; /* prostor za paginaciju */
+}
+
+.page-btn {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 14px;
+
+  border-radius: 12px;
+  border: 2px solid #A89968;
+  background: #E5DDB8;
+
+  font-size: 1.05rem;   /* ✅ krupnije */
+  font-weight: 700;
+  color: #1F3A2C;
+
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.page-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.page-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.page-btn.active {
+  background: #1F3A2C;
+  color: #E5DDB8;
+  border-color: #1F3A2C;
+  box-shadow: 0 8px 18px rgba(31, 58, 44, 0.35);
+}
+
+
+.reviews-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border-radius: 8px;
+  background: #E67E22;
+  color: #FFFFFF;
+  border: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-body);
+  width: 100%;
+}
+
+.reviews-button:hover {
+  background: #D35400;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(230, 126, 34, 0.3);
+}
+
+.reviews-button mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+:host ::ng-deep .add-to-cart-wrapper {
+  flex: 1;
+  display: flex;
+}
+
+:host ::ng-deep .add-to-cart-btn {
+  width: 100%;
+  background-color: #1F3A2C !important;
+  min-width: unset !important;
+  padding: 6px 18px !important;
+  font-size: 0.9rem !important;
+}
+
+:host ::ng-deep .add-to-cart-btn:hover:not(:disabled) {
+  background-color: #2D5740 !important;
+  box-shadow: 0 4px 12px rgba(31, 58, 44, 0.3) !important;
+}
+
+:host ::ng-deep .add-to-cart-btn.disabled,
+:host ::ng-deep .add-to-cart-btn:disabled {
+  background-color: #9ca3af !important;
+}
+
+:host ::ng-deep .add-to-cart-btn.loading {
+  background-color: #3A6B52 !important;
+}
+
+.tour-image img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  margin-top: 10px;
+}
+
+.tour-cover{
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  margin-bottom: 10px;
+}
+/* Header Actions */
+.header-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.btn-filters {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-olive-deep);
+  background-color: var(--color-bg-alt);
+  color: var(--color-text-light);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  position: relative;
+}
+
+.btn-filters:hover {
+  background-color: rgba(244, 238, 220, 0.2);
+}
+
+.btn-filters mat-icon {
+  font-size: 1.2rem;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.filter-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: var(--color-accent);
+  color: var(--color-text-light);
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.owned-button{
+background:#6b6b6b;
+color:#fff;
+border:none;
+border-radius:10px;
+padding:10px 14px;
+opacity:.85;
+cursor:not-allowed;
+display:inline-flex;
+align-items:center;
+gap:8px;
+}

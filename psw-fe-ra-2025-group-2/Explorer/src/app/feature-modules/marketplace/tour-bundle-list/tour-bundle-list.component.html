@@ -1,0 +1,58 @@
+<h1>Bundles</h1>
+
+<div *ngIf="loading" class="state">Loading...</div>
+
+<div *ngIf="!loading && bundles.length === 0" class="state">
+  No bundles available.
+</div>
+
+<div class="bundle-list" *ngIf="!loading && bundles.length > 0">
+  <div class="bundle-card" *ngFor="let b of bundles">
+
+    <!-- HEADER like tours -->
+    <div class="bundle-header">
+      <h3 class="bundle-title">{{ b.name }}</h3>
+
+      <div class="badges">
+        <span class="badge">{{ b.tourIds.length || 0 }} tours</span>
+
+        <span class="badge price">
+          {{ b.price }} €
+        </span>
+
+        <span class="badge old"
+              *ngIf="b.totalToursPrice != null && b.totalToursPrice > b.price">
+          {{ b.totalToursPrice }} €
+        </span>
+      </div>
+    </div>
+
+    <!-- BODY -->
+    <div class="bundle-body">
+      <p class="save"
+         *ngIf="b.totalToursPrice != null && b.totalToursPrice > b.price">
+        Save {{ b.totalToursPrice - b.price }} €
+      </p>
+
+      <p class="meta">
+        Included: <b>{{ b.tourIds.length || 0 }}</b> tours
+      </p>
+    </div>
+
+   
+    <div class="bundle-actions">
+        <button
+          mat-stroked-button
+          class="view-btn"
+          (click)="viewBundle(b)">
+          View
+        </button>
+
+      <xp-add-to-cart-button
+        [itemType]="'BUNDLE'"
+        [bundleId]="b.id">
+      </xp-add-to-cart-button>
+    </div>
+
+  </div>
+</div>

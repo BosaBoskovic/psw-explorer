@@ -1,0 +1,142 @@
+<div class="bundle-form-page">
+  <!-- HEADER -->
+  <div class="form-header">
+    <button mat-button (click)="onCancel()" class="back-btn">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Bundles
+    </button>
+    <h1>{{ isEditMode ? 'Edit Bundle' : 'Create New Bundle' }}</h1>
+  </div>
+
+  <!-- LOADING STATE -->
+  <div *ngIf="loading" class="loading-container">
+    <p>Loading tours...</p>
+  </div>
+
+  <!-- FORM -->
+  <div *ngIf="!loading" class="form-container">
+    <form [formGroup]="bundleForm" (ngSubmit)="onSubmit()">
+      
+      <!-- BASIC INFO SECTION -->
+      <div class="form-section basic-info">
+        <h3>Bundle Information</h3>
+        
+        <!-- Bundle Name -->
+        <mat-form-field appearance="fill">
+          <mat-label>Bundle Name</mat-label>
+          <input matInput formControlName="name" placeholder="e.g., Adventure Package">
+          <mat-error *ngIf="bundleForm.get('name')?.hasError('required')">
+            Name is required
+          </mat-error>
+          <mat-error *ngIf="bundleForm.get('name')?.hasError('minlength')">
+            Name must be at least 3 characters
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Bundle Price -->
+        <mat-form-field appearance="fill">
+          <mat-label>Bundle Price (AC)</mat-label>
+          <input matInput type="number" formControlName="price" placeholder="0.00">
+          <mat-icon matPrefix>sell</mat-icon>
+          <mat-error *ngIf="bundleForm.get('price')?.hasError('required')">
+            Price is required
+          </mat-error>
+          <mat-error *ngIf="bundleForm.get('price')?.hasError('min')">
+            Price must be 0 or greater
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- TOURS SELECTION SECTION -->
+      <div class="form-section tours-selection">
+        <div class="section-header">
+          <h3>Select Tours for Bundle</h3>
+          <p class="hint">Choose at least 2 published tours to create a bundle</p>
+        </div>
+
+        <!-- SELECT TOURS BUTTON -->
+        <button mat-raised-button color="accent" type="button" (click)="openTourSelectionDialog()" class="select-tours-btn">
+          <mat-icon>playlist_add</mat-icon>
+          Select Tours
+        </button>
+
+        <!-- PRICE SUMMARY -->
+        <div class="price-summary" *ngIf="getSelectedToursCount() > 0">
+          <div class="summary-row">
+            <span>Selected Tours:</span>
+            <strong>{{ getSelectedToursCount() }}</strong>
+          </div>
+          <div class="summary-row">
+            <span>Total Tours Price:</span>
+            <strong>{{ getTotalToursPrice() | number:'1.0-2' }} AC</strong>
+          </div>
+          <div class="summary-row bundle-price-row">
+            <span>Your Bundle Price:</span>
+            <strong class="bundle-price-value">{{ bundleForm.get('price')?.value | number:'1.0-2' }} AC</strong>
+          </div>
+          <div class="summary-row savings-row" *ngIf="getTotalToursPrice() - bundleForm.get('price')?.value > 0">
+            <span>Customer Savings:</span>
+            <strong class="savings-value">
+              {{ getTotalToursPrice() - bundleForm.get('price')?.value | number:'1.0-2' }} AC
+              ({{ ((getTotalToursPrice() - bundleForm.get('price')?.value) / getTotalToursPrice() * 100) | number:'1.0-1' }}%)
+            </strong>
+          </div>
+        </div>
+
+        <!-- VALIDATION WARNING -->
+        <div class="validation-warning" *ngIf="getSelectedToursCount() < 2">
+          <mat-icon>warning</mat-icon>
+          <span>You need to select at least 2 tours to create a bundle. 
+            {{ canPublish() ? '' : 'Current selection: ' + getSelectedToursCount() }}</span>
+        </div>
+
+        <!-- SELECTED TOURS LIST -->
+        <div *ngIf="selectedTours.length > 0" class="selected-tours-list">
+          <h4>Selected Tours:</h4>
+          <div 
+            *ngFor="let tour of selectedTours" 
+            class="tour-card selected">
+            
+            <!-- Tour Info -->
+            <div class="tour-info">
+              <h4>{{ tour.name }}</h4>
+              <p class="tour-description">{{ tour.description }}</p>
+              
+              <div class="tour-details">
+                <div class="detail-item">
+                  <mat-icon>sell</mat-icon>
+                  <span>{{ tour.price || 0 }} AC</span>
+                </div>
+                <div class="detail-item" *ngIf="tour.difficulty !== null && tour.difficulty !== undefined">
+                  <mat-icon>trending_up</mat-icon>
+                  <span>Difficulty: {{ tour.difficulty }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM ACTIONS -->
+      <div class="form-actions">
+        <button 
+          mat-stroked-button 
+          type="button" 
+          (click)="onCancel()"
+          class="btn-cancel">
+          Cancel
+        </button>
+        
+        <button 
+          mat-raised-button 
+          color="primary" 
+          type="submit"
+          [disabled]="bundleForm.invalid || getSelectedToursCount() < 2"
+          class="btn-submit">
+          <mat-icon>save</mat-icon>
+          {{ isEditMode ? 'Update Bundle' : 'Create Bundle' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

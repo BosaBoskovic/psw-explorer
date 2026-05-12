@@ -1,0 +1,150 @@
+.onboarding-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(43, 58, 44, 0.4); /* Zatamnjenje pozadine */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    backdrop-filter: blur(5px);
+  }
+  
+  .onboarding-card {
+    background: #EBE7DD; /* Krem boja sa slike */
+    width: 380px;
+    min-height: 520px;
+    padding: 40px 30px;
+    border-radius: 40px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  
+  .circle-bg {
+    background: #D4C5A9; /* Boja kruga iza planine */
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .mountain-icon {
+    font-size: 90px;
+    width: 90px;
+    height: 90px;
+    color: #3B4A3C; /* Tamno zelena boja planine */
+  }
+  
+  .title {
+    color: #333;
+    font-size: 26px;
+    font-weight: 800;
+    margin-top: 30px;
+    line-height: 1.2;
+    font-family: 'Aptos Bold', sans-serif;
+  }
+  
+  .body-text {
+    color: #555;
+    font-size: 16px;
+    margin: 20px 0;
+    line-height: 1.6;
+    white-space: pre-line; 
+  }
+  
+  .dots-container {
+    margin: 20px 0;
+  }
+  .dot {
+    height: 10px;
+    width: 10px;
+    background-color: transparent;
+    border: 1.5px solid #333;
+    border-radius: 50%;
+    display: inline-block;
+    margin: 0 6px;
+    transition: all 0.3s ease;
+    cursor: pointer; 
+  }
+  
+  .dot:hover {
+    background-color: rgba(51, 51, 51, 0.2); 
+  }
+  
+  .dot.active {
+    background-color: #333;
+    width: 12px;
+    height: 12px;
+    cursor: default; 
+  }
+
+  .footer-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 10px;
+  }
+  
+  .btn-next {
+    background: #D4C5A9;
+    border: none;
+    padding: 14px 50px;
+    border-radius: 18px;
+    font-weight: 700;
+    color: #222;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  
+  .btn-next:hover {
+    background: #c5b493;
+  }
+  
+  .btn-skip {
+    background: transparent;
+    border: none;
+    color: #444;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .btn-primary-action {
+    background-color: #3B4A3C !important; 
+    color: white !important;               
+    border: none;
+    padding: 14px 40px;
+    border-radius: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 4px 15px rgba(59, 74, 60, 0.4); 
+    transition: all 0.2s ease-in-out;
+    display: inline-block;
+    min-width: 160px;
+}
+
+.btn-primary-action:hover {
+    transform: translateY(-2px); 
+    background-color: #2F3B30 !important;
+    box-shadow: 0 6px 20px rgba(59, 74, 60, 0.6);
+}
+.mountain-icon {
+    font-size: 90px;
+    width: 90px;
+    height: 90px;
+    color: #3B4A3C;
+    transition: all 0.3s ease-in-out; /* Dodaj ovo za glatku promenu */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }

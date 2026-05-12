@@ -1,0 +1,143 @@
+<div class="map-container">
+  <div class="map-header">
+    <h2>Active Encounters Map</h2>
+    <p>Find challenges near you and earn XP!</p>
+  </div>
+
+  <div class="map-body">
+    <div class="map-left">
+      <xp-map
+        [objects]="mapObjects"
+        [centerLat]="45.2396"
+        [centerLng]="19.8227"
+        [zoom]="13"
+        [readonly]="true"
+        (markerClicked)="onMarkerClicked($event)">
+      </xp-map>
+    </div>
+
+    <div class="map-right">
+      <h3>Encounters</h3>
+
+      <div class="list">
+        <button class="list-item"
+                *ngFor="let e of encounters"
+                (click)="selectEncounter(e)"
+                [class.active]="selected?.id === e.id"
+                [class.completed-item]="completedEncounterIds.has(e.id)">
+          
+          <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+              <div>
+                  <div class="title">{{ e.name }}</div>
+                  <div class="meta">{{ e.type }} • {{ e.XP }} XP</div>
+              </div>
+              
+              <div *ngIf="completedEncounterIds.has(e.id)" class="checkmark-badge">
+                  <mat-icon>check</mat-icon>
+              </div>
+          </div>
+        </button>
+      </div>
+
+      <div *ngIf="selected" class="details">
+        <h4>{{ selected.name }}</h4>
+        <p>{{ selected.description }}</p>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;" *ngIf="!isCompleted()">
+            <button
+              [ngClass]="getActivateButtonClass()"
+              (click)="activateSelected()"
+              [disabled]="isActivateDisabled()">
+              {{ getActivateButtonText() }}
+            </button>
+
+            <button *ngIf="isActivated()" 
+                    style="background: #e0e0e0; color: #333; border: 1px solid #ccc;"
+                    (click)="cancelActivation()">
+                Cancel
+            </button>
+        </div>
+
+        <div *ngIf="isCompleted()" class="completed-box" style="margin-top: 15px; padding: 10px; background: #e8f5e9; color: #2e7d32; border-radius: 8px; text-align: center; font-weight: bold; border: 1px solid #c8e6c9;">
+            ✅ Challenge Completed!
+        </div>
+
+        <div class="error" *ngIf="errorMsg">{{ errorMsg }}</div>
+
+        <div *ngIf="isHiddenLocationSelected() && isActivated() && !isCompleted()" class="hidden-ui">
+          <p class="hint">
+            Analyze the photo, find where it was taken, and stand within <b>{{ selected.DistanceTreshold || 5 }}m</b> for <b>30s</b>.
+          </p>
+
+          <img *ngIf="getSelectedImageUrl()" class="photo" [src]="getSelectedImageUrl()!" alt="Encounter photo" />
+          
+          <div class="progress" *ngIf="status">
+              <div>Progress: {{ status.secondsInsideZone }} / {{ status.requiredSeconds }} seconds</div>
+              <mat-progress-bar mode="determinate" [value]="getProgressPercent()"></mat-progress-bar>
+          </div>
+          
+          <div class="progress-text" *ngIf="isTracking">
+              📡 Tracking your location...
+          </div>
+        </div>
+
+        <div *ngIf="isSocialSelected() && isActivated() && !isCompleted()" class="social-ui">
+            <p class="hint">
+              Gather <b>{{ selected.requiredPeople || 0 }}</b> tourists within <b>{{ selected.range || 0 }}m</b> to complete!
+            </p>
+
+            <div class="status-panel" *ngIf="status">
+                <div class="status-row">
+                    <span>In range:</span>
+                    <span [class.in-range]="isUserInRange" [class.out-range]="!isUserInRange">
+                        {{ isUserInRange ? 'YES' : 'NO' }}
+                    </span>
+                </div>
+
+                <div class="status-row">
+                    <span>Active tourists:</span>
+                    <span class="count-badge">
+                        {{ status?.activeTourists ?? 0 }} / {{ selected?.requiredPeople || 0 }}
+                    </span>
+                </div>
+            </div>
+            
+            <div class="progress-text" *ngIf="isTracking">
+              Checking for other tourists...
+            </div>
+        </div>
+
+        <div *ngIf="isMiscSelected() && !isCompleted()" class="misc-ui">
+            <p class="hint">
+                This is a standard challenge. 
+                <span *ngIf="!isActivated()"><b>Activate</b> it first within 20m.</span>
+                <span *ngIf="isActivated()">Now complete it!</span>
+            </p>
+
+            <div class="status-panel">
+                <div class="status-row">
+                    <span>In range (20m):</span>
+                    <span [class.in-range]="isUserInRange" [class.out-range]="!isUserInRange">
+                        {{ isUserInRange ? 'YES' : 'NO' }}
+                    </span>
+                </div>
+            </div>
+
+            <button 
+                mat-raised-button 
+                color="primary" 
+                class="btn-activate"
+                (click)="completeMisc()"
+                [disabled]="!isActivated()"> 
+                ✅ Complete Challenge
+            </button>
+        </div>
+
+      </div> 
+      <div *ngIf="!selected" class="empty">
+        Select an encounter from the list.
+      </div>
+
+    </div>
+  </div>
+</div>

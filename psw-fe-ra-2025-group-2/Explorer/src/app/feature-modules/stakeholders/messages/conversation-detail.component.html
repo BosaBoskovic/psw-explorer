@@ -1,0 +1,111 @@
+<div class="conversation-detail-container">
+  <!-- HEADER SA BACK DUGMETOM -->
+  <div class="conversation-header">
+    <button class="btn-back" (click)="goBack()">
+      ← Back to Messages
+    </button>
+    <div class="user-info">
+      <div class="avatar-large">
+        {{ getInitials(getUsernameById(conversationUserId)) }}
+      </div>
+      <div class="user-details">
+        <h2>{{ getUsernameById(conversationUserId) }}</h2>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- MESSAGES SECTION -->
+  <div class="messages-section" #messagesContainer>
+    <div class="messages-wrapper">
+      <div *ngFor="let msg of messages" 
+           class="message-item"
+           [class.own-message]="msg.senderId === currentUser?.id"
+           [class.other-message]="msg.senderId !== currentUser?.id">
+        
+        <div class="message-bubble" [class.editing]="isEditing(msg)">
+          <!-- Message Header -->
+          <div class="message-info">
+            <span class="sender-name">
+              {{ msg.senderId === currentUser?.id 
+                  ? 'You' 
+                  : getUsernameById(msg.senderId) }}
+            </span>            
+            <span class="message-time">
+              {{ msg.createdAt | date:'MMM d, h:mm a' }}
+              <span *ngIf="msg.updatedAt && msg.updatedAt !== msg.createdAt" class="edited-badge">
+                (edited)
+              </span>
+            </span>
+          </div>
+
+          <!-- NORMAL MODE - Display Message -->
+          <div *ngIf="!isEditing(msg)">
+            <p class="message-text">{{ msg.content }}</p>
+
+            <!-- Message Actions (samo za svoje poruke) -->
+            <div class="message-actions" *ngIf="msg.senderId === currentUser?.id">
+              <button class="action-btn edit-btn" (click)="startEdit(msg)">
+                ✏️ Edit
+              </button>
+              <button class="action-btn delete-btn" (click)="deleteMessage(msg)">
+                🗑️ Delete
+              </button>
+            </div>
+          </div>
+
+          <!-- EDIT MODE - Inline Editing -->
+          <!-- EDIT MODE - Inline Editing -->
+<div *ngIf="isEditing(msg)">
+  <textarea 
+    class="edit-input"
+    [(ngModel)]="editingContent"
+    (keydown.escape)="cancelEdit()"
+    autofocus></textarea>
+  
+  <div class="edit-actions">
+    <button class="cancel-btn" (click)="cancelEdit()">
+      Cancel
+    </button>
+    <button class="save-btn" (click)="saveEdit(msg)">
+      💾 Save
+    </button>
+  </div>
+</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOADING STATE -->
+    <div class="loading-state" *ngIf="isLoading">
+      <div class="spinner"></div>
+      <p>Loading messages...</p>
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-messages" *ngIf="!isLoading && messages.length === 0">
+      <div class="empty-icon">💬</div>
+      <h3>No messages yet</h3>
+      <p>Start the conversation by sending a message below</p>
+    </div>
+  </div>
+
+  <!-- INPUT SECTION -->
+  <div class="input-section">
+    <div class="input-wrapper">
+      <input 
+        #messageInput
+        type="text" 
+        [(ngModel)]="newMessageContent"
+        placeholder="Type your message..."
+        (keyup.enter)="sendMessage()"
+        class="message-input" />
+      <button 
+        class="btn-send" 
+        (click)="sendMessage()"
+        [disabled]="!newMessageContent.trim()">
+        Send 
+      </button>
+    </div>
+  </div>
+</div>

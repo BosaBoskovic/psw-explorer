@@ -1,0 +1,352 @@
+/* Overlay */
+.help-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(50, 50, 40, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Modal */
+.help-modal {
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  background: #f7f4ec;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* Header */
+.help-header {
+  background: #2f4b3a;
+  color: #fdf5e6;
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-left {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.mascot {
+  font-size: 2.2rem;
+}
+
+.help-header h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.help-header p {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+.close-btn {
+  color: #fdf5e6 !important;
+}
+
+/* Body */
+.help-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+/* Feature card */
+.feature-card {
+  background: #fffaf0;
+  border-radius: 18px;
+  padding: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  border: 2px solid var(--color-accent);
+}
+
+.feature-left {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.feature-icon {
+  font-size: 22px;
+  width: 22px;
+  height: 22px;
+  color: var(--color-accent);
+}
+
+.feature-card h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #2f4b3a;
+}
+
+.feature-card p {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  color: #5a4f3b;
+}
+
+/* FAQ */
+.category-title {
+  margin: 2rem 0 1rem;
+  color: var(--color-accent);;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.faq-card {
+  background: #fffaf0;
+  border-radius: 14px;
+  margin-bottom: 0.75rem;
+  border: 2px solid var(--color-accent);;
+}
+
+.faq-q {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background: transparent;
+  border: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: #2f4b3a;
+}
+
+.faq-q mat-icon {
+  color: var(--color-accent);
+}
+
+.faq-a {
+  padding: 1rem 1.25rem;
+  background: #fdf7ec;
+  font-size: 0.95rem;
+  color: #4b3f2f;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Support */
+.support-card {
+  margin-top: 2.5rem;
+  background: #fffaf0;
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  border: 2px solid var(--color-accent);
+}
+
+.support-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2f4b3a;
+}
+
+.support-card p {
+  margin: 0.5rem 0 1.25rem;
+  font-size: 0.95rem;
+  color: #5a4f3b;
+}
+
+.open-chat-btn {
+  background: var(--color-accent) !important;
+  color: var(--color-text-light) !important;
+  border-radius: 999px !important;
+  padding: 0.75rem 2.2rem !important;
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.open-chat-btn mat-icon {
+  color: white;
+}
+
+/* Admin add FAQ */
+.admin-add-card {
+  background: #fffaf0;
+  border: 2px dashed var(--color-accent);
+  border-radius: 18px;
+  padding: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.admin-add-card h3 {
+  margin: 0 0 1rem;
+  color: var(--color-accent);
+  font-size: 1.05rem;
+}
+
+.admin-add-card input,
+.admin-add-card textarea {
+  width: 100%;
+  margin-bottom: 0.75rem;
+  padding: 0.6rem;
+  border-radius: 10px;
+  border: 1px solid #e0d6bf;
+}
+
+/* Admin actions */
+.admin-actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.category-select-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.category-select-wrapper select,
+.category-select-wrapper input {
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid #e0d6bf;
+  font-size: 0.95rem;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.faq-edit-form {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.faq-edit-form input,
+.faq-edit-form textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 10px;
+  border: 1px solid #e0d6bf;
+  font-size: 0.95rem;
+}
+
+
+/* ===== ADMIN BUTTONS ===== */
+.admin-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Primary (Save) */
+.btn-primary {
+  background: var(--color-accent);;
+  color: var(--color-text-light);
+  border: none;
+  border-radius: 999px;
+  padding: 0.45rem 1.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.btn-primary:hover {
+  background: var(--color-accent);
+}
+
+/* Outline (Edit) */
+.btn-outline {
+  background: transparent;
+  color: var(--color-accent);
+  border: 2px solid var(--color-accent);
+  border-radius: 999px;
+  padding: 0.4rem 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.btn-outline:hover {
+  background: rgba(255, 140, 66, 0.08);
+}
+
+/* Danger (Delete – soft) */
+.btn-danger {
+  background: #fff2e8;
+  color: #b23a2c;
+  border: 1px solid #b23a2c;
+  border-radius: 999px;
+  padding: 0.4rem 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.btn-danger:hover {
+  background: #ffe1cc;
+}
+
+/* Ghost (Cancel) */
+.btn-ghost {
+  background: transparent;
+  color: #7a6a55;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.btn-ghost:hover {
+  text-decoration: underline;
+}
+
+.admin-actions mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.admin-support{
+    border: 2px solid var(--color-accent);
+    background: #fffaf2;
+}
+
+.open-chat-btn.admin{
+    background-color: var(--color-accent) !important;
+    color: white !important;
+}

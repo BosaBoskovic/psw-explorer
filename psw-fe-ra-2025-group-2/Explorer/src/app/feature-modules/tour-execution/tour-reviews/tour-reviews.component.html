@@ -1,0 +1,168 @@
+<div class="tour-reviews-container section">
+  
+  <div class="container-content">
+      <!-- HEADER -->
+      <div class="tour-reviews-header">
+          <h1>Reviews for Tour: {{ tourName }}</h1>
+          
+          <button class="btn-header"
+                  (click)="toggleAddForm()" 
+                  *ngIf="canAddReview">
+              <span class="icon">{{ shouldShowAddForm ? '✕' : '+' }}</span>
+              {{ shouldShowAddForm ? 'Close form' : 'Write a review' }}
+          </button>
+      </div>
+
+      <!-- STATUS MESSAGES -->
+      <div class="status-messages" *ngIf="user && user.role === 'tourist'">
+        
+        <div *ngIf="hasUserReviewed()" class="msg-box msg-info">
+            ✓ You already reviewed this tour.
+        </div>
+
+        <div *ngIf="!hasExecution && !hasUserReviewed()" class="msg-box msg-warning">
+            ⚠ You have to start and participate in the tour if you want to leave a review.
+        </div>
+
+        <div *ngIf="hasExecution && completionPercentage < 35 && !hasUserReviewed()" class="msg-box msg-warning">
+            ⚠ You finished only {{ completionPercentage | number:'1.0-0' }}% of the tour. You need to complete at least 35% to unlock the permission to leave a review.
+        </div>
+
+        <div *ngIf="hasExecution && completionPercentage >= 35 && !hasUserReviewed() && !isEligibleToReview" class="msg-box msg-warning">
+            ⚠ There have gone at least 7 days since your last activity on this tour. You can't leave a review.
+        </div>
+      </div>
+
+      <!-- ADD REVIEW FORM -->
+      <div *ngIf="shouldShowAddForm" class="card add-review-card">
+          <h3>New Review</h3>
+          
+          <div class="form-group">
+              <label>Grade (1-5):</label>
+              <input type="number" min="1" max="5" [(ngModel)]="newReviewRating" class="input-explorer">
+          </div>
+
+          <div class="form-group">
+              <textarea [(ngModel)]="newReviewComment" rows="4" placeholder="Describe your experience..." class="input-explorer textarea-explorer"></textarea>
+          </div>
+
+          <div class="image-edit-section">
+              <p>Images:</p>
+
+              <div class="image-preview-list" *ngIf="newReviewImages.length > 0">
+                  <div *ngFor="let img of newReviewImages; let i = index" class="image-preview-item">
+                      <img [src]="img" alt="Review image preview" class="preview-image">
+                      <button (click)="removeLinkFromNewReview(i)" class="btn-x">×</button>
+                  </div>
+              </div>
+
+              <div
+                class="drop-zone"
+                [class.dragging]="isDraggingNew"
+                (dragover)="onDragOverNew($event)"
+                (dragleave)="onDragLeaveNew($event)"
+                (drop)="onDropNew($event)">
+                <div class="drop-zone-content">
+                  <span class="drop-icon">📷</span>
+                  <p>Drag and drop an image here</p>
+                  <span class="drop-zone-separator">or</span>
+                  <label class="custom-file-upload">
+                    Browse Files
+                    <input type="file" (change)="onFileSelectedNew($event)" accept="image/*">
+                  </label>
+                </div>
+              </div>
+          </div>
+
+          <div class="actions-right">
+              <button (click)="onSubmitReview()" class="btn-primary">Submit Review</button>
+          </div>
+      </div>
+
+      <!-- NO REVIEWS MESSAGE -->
+      <div *ngIf="reviews.length === 0" class="no-reviews">
+        <p>There are no reviews for this tour.</p>
+      </div>
+
+      <!-- REVIEWS LIST -->
+      <div *ngFor="let review of reviews" class="card review-card">
+        
+        <div class="review-header">
+          <div class="header-left">
+              <span class="stars">★ {{ review.rating }}/5</span>
+              <span class="username"> - {{ review.touristName || 'Tourist' }}</span>
+          </div>
+
+          <div class="header-right">
+              <span class="date" *ngIf="review.reviewDate">
+                {{ review.reviewDate | date: 'dd.MM.yyyy HH:mm' }}
+              </span>
+              <span class="badge" *ngIf="review.completedPercentage">
+                {{ review.completedPercentage | number:'1.0-0' }}%
+              </span>
+          </div>
+        </div>
+        
+        <!-- VIEW MODE -->
+        <div *ngIf="editingReviewId !== review.id" class="review-content">
+            <p class="comment-text">{{ review.comment }}</p>
+
+            <div class="gallery" *ngIf="review.images && review.images.length > 0">
+                <img *ngFor="let img of review.images" [src]="img" class="review-img">
+            </div>
+            
+            <div *ngIf="user && user.id === review.touristId" class="card-actions">
+                <button (click)="onUpdate(review)" class="action-btn">
+                    ✎ Update
+                </button>
+                <button (click)="onDelete(review.id!)" class="action-btn delete">
+                    🗑 Delete
+                </button>
+            </div>
+        </div>
+
+        <!-- EDIT MODE -->
+        <div *ngIf="editingReviewId === review.id" class="edit-form-inline">
+            <label>Grade:</label>
+            <input type="number" min="1" max="5" [(ngModel)]="editedRating" class="input-explorer mb-2">
+            
+            <label>Comment:</label>
+            <textarea [(ngModel)]="editedComment" rows="3" class="input-explorer textarea-explorer mb-2"></textarea>
+            
+             <div class="image-edit-section">
+                <p>Edit images:</p>
+
+                <div class="image-preview-list" *ngIf="editedImages.length > 0">
+                    <div *ngFor="let img of editedImages; let i = index" class="image-preview-item">
+                        <img [src]="img" alt="Review image preview" class="preview-image">
+                        <button (click)="removeImage(i)" class="btn-x">×</button>
+                    </div>
+                </div>
+
+                <div
+                  class="drop-zone"
+                  [class.dragging]="isDraggingEdit"
+                  (dragover)="onDragOverEdit($event)"
+                  (dragleave)="onDragLeaveEdit($event)"
+                  (drop)="onDropEdit($event)">
+                  <div class="drop-zone-content">
+                    <span class="drop-icon">📷</span>
+                    <p>Drag and drop an image here</p>
+                    <span class="drop-zone-separator">or</span>
+                    <label class="custom-file-upload">
+                      Browse Files
+                      <input type="file" (change)="onFileSelectedEdit($event)" accept="image/*">
+                    </label>
+                  </div>
+                </div>
+            </div>
+
+            <div class="actions-right mt-3">
+                <button (click)="onSave(review)" class="btn-primary">Save</button>
+                <button (click)="onCancel()" class="btn-secondary">Cancel</button>
+            </div>
+        </div>
+
+      </div>
+  </div>
+</div>

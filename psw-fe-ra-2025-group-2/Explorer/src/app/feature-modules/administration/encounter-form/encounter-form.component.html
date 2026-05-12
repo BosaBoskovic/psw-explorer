@@ -1,0 +1,146 @@
+<form [formGroup]="encounterForm">
+  <div class="form-field">
+    <mat-form-field appearance="fill">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" type="text" />
+    </mat-form-field>
+  </div>
+
+  <div class="form-field">
+    <mat-form-field appearance="fill">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description"></textarea>
+    </mat-form-field>
+  </div>
+
+  <div class="form-field">
+    <mat-form-field appearance="fill">
+      <mat-label>XP</mat-label>
+      <input matInput formControlName="xp" type="number" min="1" />
+    </mat-form-field>
+  </div>
+
+  <div class="form-field">
+    <mat-form-field appearance="fill">
+      <mat-label>Type</mat-label>
+      <mat-select formControlName="type">
+        <mat-option value="Social">Social</mat-option>
+        <mat-option value="Location">Hidden Location</mat-option>
+        <mat-option value="Miscellaneous">Miscellaneous</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div *ngIf="encounterForm.value.type === 'Social'">
+    <div class="form-field">
+      <mat-form-field appearance="fill">
+        <mat-label>Required People</mat-label>
+        <input matInput formControlName="requiredPeople" type="number" min="1" />
+        <mat-error>Must be at least 1 person.</mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-field">
+      <mat-form-field appearance="fill">
+        <mat-label>Range (meters)</mat-label>
+        <input matInput formControlName="range" type="number" min="1" />
+        <mat-error>Must be positive distance.</mat-error>
+      </mat-form-field>
+    </div>
+  </div>
+  <div class="map-container">
+    <label>Click on the map to choose encounter location:</label>
+    <xp-map
+      #mainMap
+      [objects]="points"
+      (pointSelected)="onMapClick($event)"
+      [autoFitBounds]="false">
+    </xp-map>
+  </div>
+
+  <div class="coordinates" *ngIf="encounterForm.value.latitude && encounterForm.value.longitude">
+    Selected: {{encounterForm.value.latitude | number:'1.4-4'}}, {{encounterForm.value.longitude | number:'1.4-4'}}
+  </div>
+
+  <div *ngIf="encounterForm.value.type === 'Location'">
+
+    <div class="form-field">
+      <div class="upload-wrap">
+
+        <div
+          class="dropzone"
+          [class.dragging]="isDragging"
+          (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave($event)"
+          (drop)="onDrop($event)"
+          (click)="triggerFilePicker()"
+          role="button"
+          tabindex="0"
+          (keydown.enter)="triggerFilePicker()"
+          (keydown.space)="triggerFilePicker()"
+        >
+          <div class="dropzone-content">
+            <div class="dz-title">Drag & drop image here</div>
+            <div class="dz-subtitle">or</div>
+
+            <button mat-stroked-button type="button" class="choose-btn" (click)="triggerFilePicker(); $event.stopPropagation()">
+              Choose file
+            </button>
+
+            <div class="dz-hint">JPG / PNG / WEBP • max 10MB</div>
+          </div>
+
+          <input
+            #fileInput
+            class="hidden-file-input"
+            type="file"
+            accept="image/*"
+            (change)="onImageSelected($event)"
+          />
+          <div *ngIf="imageError" class="image-error">
+          {{ imageError }}
+          </div>
+        </div>
+
+        <div *ngIf="displayedImageUrl" class="preview">
+          <img [src]="displayedImageUrl" class="preview-img" alt="Encounter image" />
+
+          <div class="preview-actions">
+            <button mat-button type="button" class="remove-btn" (click)="clearImage()">
+              Remove
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <mat-form-field appearance="fill">
+        <mat-label>Activation Range (meters)</mat-label>
+        <input matInput formControlName="distanceTreshold" type="number" min="5" />
+      </mat-form-field>
+    </div>
+
+    <div class="map-container">
+      <label>Click on the map to mark where the photo was taken:</label>
+      <xp-map
+        #imageMap
+        [objects]="imagePoints"
+        (pointSelected)="onImageMapClick($event)"
+        [autoFitBounds]="false">
+      </xp-map>
+    </div>
+
+    <div class="coordinates" *ngIf="encounterForm.value.imageLatitude && encounterForm.value.imageLongitude">
+      Photo point: {{encounterForm.value.imageLatitude | number:'1.4-4'}}, {{encounterForm.value.imageLongitude | number:'1.4-4'}}
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button mat-raised-button color="primary"
+        (click)="submit()"
+        [disabled]="!encounterForm.valid || (encounterForm.value.type === 'Location' && !hasImageForLocation())">
+      Save
+    </button>
+  </div>
+</form>

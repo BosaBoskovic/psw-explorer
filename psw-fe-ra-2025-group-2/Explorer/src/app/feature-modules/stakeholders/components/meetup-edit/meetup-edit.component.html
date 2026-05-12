@@ -1,0 +1,18 @@
+<div class="meetup-edit-page">
+  <h2>{{ isNew ? 'New meetup' : 'Editing meetup' }}</h2>
+
+  <div *ngIf="loading">Loading...</div>
+
+  <div *ngIf="!loading">
+    <div class="overlay" *ngIf="submitting">
+      <mat-progress-spinner diameter="48" mode="indeterminate"></mat-progress-spinner>
+    </div>
+
+    <app-meetup-form
+      [meetup]="meetup"
+      [submitting]="submitting"
+      (save)="onSave($event)"
+      (cancel)="onCancel()"
+    ></app-meetup-form>
+  </div>
+</div>

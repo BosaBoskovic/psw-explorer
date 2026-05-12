@@ -1,0 +1,45 @@
+<div class="tourist-map-container">
+  <!-- Header -->
+  <div class="map-header">
+    <h1>
+      <mat-icon>map</mat-icon>
+      Tourist Map
+    </h1>
+    <p class="subtitle">Explore monuments and tourist attractions</p>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner></mat-spinner>
+    <p>Loading map data...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="error-container">
+    <mat-icon>error</mat-icon>
+    <p>{{ error }}</p>
+    <button mat-raised-button class="explorer-btn" (click)="refresh()">
+      <mat-icon>refresh</mat-icon>
+      Retry
+    </button>
+  </div>
+
+  <!-- Map Display -->
+  <div *ngIf="!loading && !error" class="map-display">
+    <xp-map 
+      [objects]="mapPoints"
+      [enableRouting]="false"
+      [readonly]="true"
+      [centerLat]="centerLat"
+      [centerLng]="centerLng"
+      [zoom]="zoom">
+    </xp-map>
+
+    <!-- Empty State -->
+    <div *ngIf="mapPoints.length === 0" class="empty-state">
+      <mat-icon>location_off</mat-icon>
+      <h3>No locations available</h3>
+      <p>There are currently no monuments or tourist objects to display</p>
+    </div>
+  </div>
+</div>

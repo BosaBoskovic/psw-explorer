@@ -1,0 +1,260 @@
+/*  PAGE BACKGROUND */
+
+.my-blogs-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  min-height: calc(100vh - 80px);
+
+  background: linear-gradient(
+    180deg,
+    #1F3A2C 0%,
+    #1B3327 100%
+  );
+}
+
+/*  HEADER */
+
+.my-blogs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+
+  background-color: var( --color-bg-alt);
+  padding: 1.2rem 1.5rem;
+  border-radius: 18px;
+  margin-bottom: 2rem;
+
+  box-shadow:var(--shadow-soft);
+}
+
+.my-blogs-header h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var( --color-olive);
+}
+
+.my-blogs-header button {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  background-color: var(--color-accent) !important;
+  color: var(--color-text-light) !important;
+
+  border-radius: 999px;
+  padding: 0.5rem 1.4rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+
+.my-blogs-header button:hover {
+  background-color: var(--color-accent) !important;
+  box-shadow:var(--shadow-soft);
+}
+
+/* FILTER SECTION  */
+
+.filter-section {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+
+  background-color: var( --color-bg-alt);
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  margin-bottom: 1.8rem;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/*   FILTER BUTTONS */
+
+.filter-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-buttons button {
+  background-color:var(--color-olive) !important;
+  color: var(--color-text-dark) !important;
+
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-family: var(--font-body);
+
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.filter-buttons button:hover {
+    background-color: var(--color-olive-deep) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+.filter-buttons button.active {
+  background-color: var(--color-bg-main) !important;
+  color: var(--color-text-light) !important;
+}
+
+.filter-buttons button mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  margin-right: 4px;
+}
+
+.filter-buttons button.active mat-icon {
+  color: var(--color-text-light);
+}
+
+/*   STATUS DROPDOWN  */
+
+.filter-section mat-form-field {
+  min-width: 220px;
+  background-color: var( --color-sand);
+   border-radius: var(--radius-sm);
+  height: 56px;
+  
+  
+}
+
+/*  RESULTS INFO */
+
+.results-info {
+  margin-bottom: 1.2rem;
+  font-size: 0.85rem;
+  color: var( --color-olive);
+}
+
+.results-info p {
+  margin: 0;
+}
+
+/* EMPTY STATE  */
+
+.no-blogs {
+  margin-top: 2.5rem;
+  padding: 3rem 1.5rem;
+
+  background-color: var( --color-olive);
+  color: var( --color-bg-alt);
+
+  border-radius: 20px;
+  text-align: center;
+  font-size: 0.95rem;
+
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+
+/* BLOG ITEM SPACING */
+
+.blogs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+app-blog-item {
+  display: block;
+}
+
+/*  RESPONSIVE  */
+
+@media (max-width: 600px) {
+
+  .my-blogs-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .my-blogs-header button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .filter-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-buttons {
+    flex-direction: column;
+  }
+
+  .filter-buttons button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .filter-section mat-form-field {
+    width: 100%;
+  }
+
+  .blogs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+:host ::ng-deep app-blog-item {
+  color: var(--color-text-dark);
+}
+
+:host ::ng-deep app-blog-item h1,
+:host ::ng-deep app-blog-item h2,
+:host ::ng-deep app-blog-item h3,
+:host ::ng-deep app-blog-item p,
+:host ::ng-deep app-blog-item span {
+  color: var(--color-text-dark);
+}
+
+/* Dugmad unutar blog kartice */
+:host ::ng-deep app-blog-item button {
+  /* Styles handled by blog-item component */
+}
+
+
+/* general reset */
+:host ::ng-deep app-blog-item button {
+  background-image: none !important;
+  border-radius: 999px !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.75rem !important;
+  padding: 0.4rem 1rem !important;
+  box-shadow: none !important;
+  text-transform: none !important;
+}
+
+/* EDIT */
+:host ::ng-deep app-blog-item button.btn-edit {
+  /* Styles handled by blog-item component */
+}
+
+:host ::ng-deep app-blog-item button.btn-edit:hover {
+  /* Styles handled by blog-item component */
+}
+
+/* ARCHIVE */
+:host ::ng-deep app-blog-item button.btn-archive,
+:host ::ng-deep app-blog-item button.archive {
+  /* Styles handled by blog-item component */
+}
+
+/* COMMENTS – primary action */
+:host ::ng-deep app-blog-item button.btn-comments,
+:host ::ng-deep app-blog-item button.comments {
+  /* Styles handled by blog-item component */
+}
+
+/* hover – unified */
+:host ::ng-deep app-blog-item button:hover {
+  transform: translateY(-1px);
+}

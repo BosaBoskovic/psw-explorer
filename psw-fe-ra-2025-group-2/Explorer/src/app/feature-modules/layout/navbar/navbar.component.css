@@ -1,0 +1,347 @@
+/* Crne ikone za novčanik, zvono i sve mat-icon u navbaru */
+.navbar-right mat-icon,
+.side-menu mat-icon,
+.burger-menu mat-icon,
+.mat-icon,
+.material-icons {
+  color: #111 !important;
+  fill: #111 !important;
+}
+
+/* Bele ikone za novčanik i zvono - direktno na mat-icon */
+.navbar-right button[mat-icon-button] mat-icon,
+.navbar-right button[mat-icon-button] mat-icon[ng-reflect-svg-icon="account_balance_wallet"],
+.navbar-right button[mat-icon-button] mat-icon[ng-reflect-svg-icon="notifications"] {
+  color: #111 !important;
+  fill: #111 !important;
+}
+
+/* Bele ikone u dropdown i burger menu - direktno na mat-icon */
+.side-menu a mat-icon,
+.burger-menu a mat-icon {
+  color: #111 !important;
+  fill: #111 !important;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  background: linear-gradient(
+  to bottom,
+  #1F3A2C 0%,
+  #2F4B3A 70%,
+  #2F4B3A 100%
+) !important;
+  padding: 1rem 2rem;
+}
+
+::ng-deep .mat-toolbar {
+  background-color: var(--color-bg-alt) !important;
+  color: var(--color-text-light) !important;
+}
+/* LOGO */
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.9rem;
+  color: var(--color-sand);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+
+/* CENTER NAV */
+.navbar-center {
+  display: flex;
+  gap: 2rem;
+}
+
+.navbar-center a {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  color: var(--color-sand);
+  opacity: 0.85;
+}
+
+.navbar-center a:hover {
+  opacity: 1;
+  color: var(--color-sand);
+}
+
+.navbar-center a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 2px;
+  background-color: var(--color-accent);
+}
+
+/* ===== DROPDOWN NAV ===== */
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-sand);
+  opacity: 0.85;
+  cursor: pointer;
+  padding: 0.3rem 0;
+}
+
+.nav-link:hover {
+  opacity: 1;
+}
+
+/* Dropdown box */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--color-bg-alt);
+  border-radius: 10px;
+  min-width: 200px;
+  padding: 0.6rem 0;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  z-index: 1000;
+}
+
+/* Dropdown links */
+.dropdown-menu a {
+  padding: 0.55rem 1.2rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+  opacity: 0.9;
+  white-space: nowrap;
+}
+
+.dropdown-menu a:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  opacity: 1;
+}
+
+/* Show dropdown on hover */
+.nav-item.dropdown:hover .dropdown-menu {
+  display: flex;
+}
+
+
+/* RIGHT */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Reset any accidental margins on direct children so spacing is driven by gap */
+.navbar-right > * {
+  margin: 0 !important;
+}
+
+/* Help modal host should not take space in the navbar */
+.navbar-right xp-help-modal {
+  /*display: none !important;*/
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: visible;
+}
+
+/* Ensure primary/secondary/danger buttons in navbar align vertically and have same size */
+.navbar-right .btn-secondary,
+.navbar-right .btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Make mat-icon buttons consistent size with text buttons */
+.navbar-right button[mat-icon-button] {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Align cart/custom components to the same vertical center */
+.navbar-right xp-cart-icon {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+}
+
+/* Ensure icons inside buttons don't increase height */
+.navbar-right .btn-danger mat-icon,
+.navbar-right .btn-secondary mat-icon {
+  vertical-align: middle;
+  font-size: 18px;
+  margin-right: 6px;
+}
+
+
+.profile-icon-btn {
+  border: 2px solid var(--color-sand);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--color-sand);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.profile-icon-btn mat-icon {
+  color: var(--color-sand) !important;
+}
+
+.profile-icon-btn:hover {
+  background-color: rgba(242, 235, 217, 0.15); 
+  transform: scale(1.05);
+}
+
+
+
+/* MOBILE DROPDOWN */
+.navbar-dropdown {
+  background-color: var(--color-bg-alt);
+  display: none;
+  flex-direction: column;
+  padding: 1.5rem;
+  gap: 1rem;
+}
+
+.navbar-dropdown button {
+  margin-top: 1rem;
+}
+
+.navbar-dropdown.open {
+  display: flex;
+}
+
+.navbar-dropdown a {
+  color: var(--color-text-light);
+  text-decoration: none;
+  font-family: var(--font-body);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .navbar-center {
+    display: none;
+  }
+
+  .burger {
+    display: flex;
+  }
+}
+
+
+/* ===== SIDE MENUS ===== */
+
+.side-menu {
+  position: absolute;
+  top: 80px;
+  right: 2rem;
+
+  background-color: #FDF5E6;
+  border-radius: 18px;
+  padding: 0.8rem 0;
+  width: 230px;
+
+  display: flex;
+  flex-direction: column;
+
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+  z-index: 2000;
+}
+
+
+.side-menu a {
+  padding: 0.75rem 1.5rem;
+
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  color: #4B3F2F;
+  text-decoration: none;
+  opacity: 0.85;
+
+  transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+}
+
+.side-menu a:hover {
+  background-color: rgba(75, 63, 47, 0.1);
+  color: #2F2A1E;
+  opacity: 1;
+  padding-left: 1.8rem;
+}
+
+
+.logout-btn {
+  margin-top: 0.5rem;
+  background: none;
+  border: none;
+
+  padding: 0.75rem 1.5rem;
+  text-align: left;
+
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  color: #4B3F2F;
+  cursor: pointer;
+  opacity: 0.95;
+}
+
+.logout-btn:hover {
+  background-color: rgba(75, 63, 47, 0.1);
+  color: #2F2A1E;
+}
+
+
+/* Buttons */
+.burger-btn {
+  color: var(--color-sand);
+}
+
+.navbar-right button[mat-icon-button] {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+

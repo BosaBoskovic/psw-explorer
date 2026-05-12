@@ -1,0 +1,200 @@
+<div class="emergency-page">
+  <div class="header">
+    <h1>Emergency mode</h1>
+    <div class="meta">
+      <div class="meta-actions">
+        <button mat-icon-button class="translate-header-btn" (click)="scrollToTranslator()" matTooltip="Jump to translator" aria-label="Jump to translator">
+          <mat-icon>translate</mat-icon>
+        </button>
+        <button mat-icon-button class="simulator-btn" [routerLink]="['/tourist/position-simulator']" matTooltip="Open Position Simulator" aria-label="Open Position Simulator">
+          <mat-icon>gps_fixed</mat-icon>
+        </button>
+        <div class="meta-country">
+          <strong>Country:</strong>
+          <span style="margin-left:8px">{{ country }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="state loading">Loading emergency data...</div>
+  <div *ngIf="error && !loading" class="state error">{{ error }}</div>
+
+  <div *ngIf="data && !loading">
+    <div class="grid">
+      <div class="card">
+        <h3>Hospitals</h3>
+        <div *ngIf="data.hospitals.length === 0" class="empty">No hospitals available for your current country.</div>
+        <ul *ngIf="data.hospitals.length > 0">
+          <li *ngFor="let h of data.hospitals">
+            <div class="item-row">
+              <div class="left">
+                <div class="name">{{ h.name }}</div>
+                <div class="address-inline" *ngIf="h.address">
+                  <span class="address-text">{{ h.address }}</span>
+                  <button mat-icon-button class="map-btn sm" aria-label="Open map" (click)="openMap(h.address)">
+                    <mat-icon>place</mat-icon>
+                  </button>
+                </div>
+              </div>
+              <div class="right" *ngIf="h.phone"><a [href]="phoneLink(h.phone)">{{ h.phone }}</a></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Police Stations</h3>
+        <div *ngIf="data.policeStations.length === 0" class="empty">No police stations available for your current country.</div>
+        <ul *ngIf="data.policeStations.length > 0">
+          <li *ngFor="let p of data.policeStations">
+            <div class="item-row">
+              <div class="left">
+                <div class="name">{{ p.name }}</div>
+                <div class="address-inline" *ngIf="p.address">
+                  <span class="address-text">{{ p.address }}</span>
+                  <button mat-icon-button class="map-btn sm" aria-label="Open map" (click)="openMap(p.address)">
+                    <mat-icon>place</mat-icon>
+                  </button>
+                </div>
+              </div>
+              <div class="right" *ngIf="p.phone"><a [href]="phoneLink(p.phone)">{{ p.phone }}</a></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Fire Stations</h3>
+        <div *ngIf="data.fireStations.length === 0" class="empty">No fire stations available for your current country.</div>
+        <ul *ngIf="data.fireStations.length > 0">
+          <li *ngFor="let f of data.fireStations">
+            <div class="item-row">
+              <div class="left">
+                <div class="name">{{ f.name }}</div>
+                <div class="address-inline" *ngIf="f.address">
+                  <span class="address-text">{{ f.address }}</span>
+                  <button mat-icon-button class="map-btn sm" aria-label="Open map" (click)="openMap(f.address)">
+                    <mat-icon>place</mat-icon>
+                  </button>
+                </div>
+              </div>
+              <div class="right" *ngIf="f.phone"><a [href]="phoneLink(f.phone)">{{ f.phone }}</a></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Embassies / Consulates</h3>
+        <div *ngIf="data.embassies.length === 0" class="empty">No embassies available for your current country.</div>
+        <ul *ngIf="data.embassies.length > 0">
+          <li *ngFor="let e of data.embassies">
+            <div class="item-row">
+              <div class="left">
+                <div class="name">{{ e.name }}</div>
+                <div class="address-inline" *ngIf="e.address">
+                  <span class="address-text">{{ e.address }}</span>
+                  <button mat-icon-button class="map-btn sm" aria-label="Open map" (click)="openMap(e.address)">
+                    <mat-icon>place</mat-icon>
+                  </button>
+                </div>
+                <div class="contact" *ngIf="e.email || e.website">
+                  <a *ngIf="e.email" [href]="'mailto:'+e.email">{{ e.email }}</a>
+                  <span *ngIf="e.email && e.website"> | </span>
+                  <a *ngIf="e.website" [href]="e.website" target="_blank">{{ e.website }}</a>
+                </div>
+              </div>
+              <div class="right" *ngIf="e.phone"><a [href]="phoneLink(e.phone)">{{ e.phone }}</a></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card full">
+        <h3>Instructions</h3>
+        <div class="instructions">{{ data.instructions }}</div>
+      </div>
+    </div>
+
+  <div class="card full translator-card" id="translator">
+    <div class="translator-container">
+      <h3>Translation</h3>
+
+      <div class="translator-layout">
+        <!-- ROW 1: From / Translate / To -->
+        <div class="cell from">
+          <label>{{ uiLabel('from') }}</label>
+          <select class="country-select"
+                  [(ngModel)]="sourceLang"
+                  (change)="onSourceLangChange()">
+            <option [ngValue]="null">-- select --</option>
+            <option *ngFor="let l of languages" [value]="l.code">{{ l.name }}</option>
+          </select>
+        </div>
+
+        <div class="cell action">
+          <button class="translate-btn"
+                  (click)="translate()"
+                  [disabled]="translating || !sourceLang || !targetLang || !selectedKey">
+            {{ translating ? uiLabel('translating') : uiLabel('translate') }}
+          </button>
+        </div>
+
+        <div class="cell to">
+          <label>{{ uiLabel('to') }}</label>
+          <select class="country-select"
+                  [(ngModel)]="targetLang"
+                  (change)="outputText=''; translateError=''">
+            <option [ngValue]="null">-- select --</option>
+            <option *ngFor="let l of languages" [value]="l.code">{{ l.name }}</option>
+          </select>
+        </div>
+
+        <!-- ROW 2: Category (under From) -->
+        <div class="cell category">
+          <label>{{ uiLabel('category') }}</label>
+          <select class="country-select"
+                  [(ngModel)]="selectedCategory"
+                  (change)="onCategoryChange()"
+                  [disabled]="!sourceLang || categories.length === 0">
+            <option [ngValue]="null">-- select --</option>
+            <option *ngFor="let c of categories" [ngValue]="c">
+              {{ categoryLabel(c) }}
+            </option>
+          </select>
+        </div>
+
+        <!-- ROW 3: Phrase (left) + Output (right) -->
+        <div class="cell phrase">
+          <label>{{ uiLabel('choosePhrase') }}</label>
+          <select class="country-select"
+                  [(ngModel)]="selectedKey"
+                  (change)="onPhraseSelected()"
+                  [disabled]="!selectedCategory">
+            <option [ngValue]="null">-- select --</option>
+            <option *ngFor="let s of sentencesForCategory" [ngValue]="s.key">
+              {{ s.text }}
+            </option>
+          </select>
+
+          <div class="hint" *ngIf="translateError">{{ translateError }}</div>
+        </div>
+
+        <div class="cell output">
+          <label>{{ uiLabel('output') }}</label>
+          <textarea [value]="outputText"
+                    rows="4"
+                    readonly
+                    placeholder="Translation will appear here"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+    <div class="disclaimer">{{ data.disclaimer }}</div>
+  </div>
+
+</div>

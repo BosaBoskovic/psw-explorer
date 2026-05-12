@@ -1,0 +1,43 @@
+<div class="user-list-page">
+  <div class="user-list-header">
+    <h3>Users</h3>
+    <button mat-raised-button class="add-btn" (click)="gotoAddUser()" style="margin-left: auto;">
+      <mat-icon>add</mat-icon> Add User
+    </button>
+  </div>
+  
+  <section class="section user-list-container">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Role</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of users">
+            <td>{{ u.username }}</td>
+            <td>{{ u.role }}</td>
+            <td>
+              <ng-container *ngIf="u.role !== 'Administrator'">
+                <button *ngIf="u.isActive; else unblockTemplate" (click)="blockUser(u.username)" class="block-btn"> 
+                  Block 
+                </button>
+                <ng-template #unblockTemplate>
+                  <button (click)="unblockUser(u.username)" class="unblock-btn"> 
+                    Unblock 
+                  </button>
+                </ng-template>
+              </ng-container>
+              <span *ngIf="u.role === 'Administrator'" style="color: gray; font-style: italic;">
+                Admin is not blockable.
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

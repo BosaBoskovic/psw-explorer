@@ -1,0 +1,92 @@
+.form-container {
+  padding: 20px;
+  background-color: var(--color-card);
+  border-radius: 8px;
+  min-width: 400px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.coordinates-section {
+  display: flex;
+  gap: 10px;
+}
+
+.coordinates-section mat-form-field {
+  flex: 1;
+}
+
+.map-section {
+  margin: 20px 0;
+  padding: 15px;
+  background-color: var(--color-card);
+  border-radius: 8px;
+  box-shadow: var(--shadow-soft);
+}
+
+.map-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-dark);
+  font-size: 14px;
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.map-section {
+  margin: 20px 0;
+  padding: 15px;
+  background-color: var(--color-card);
+  border-radius: 8px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+}
+
+.map-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-dark);
+  font-size: 14px;
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+xp-map {
+  height: 350px;
+  width: 100%;
+  display: block;
+  border: 1px solid var(--color-olive);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.form-actions button {
+  flex: 1;
+}
+
+.success-snackbar {
+  background-color: var(--color-bg-alt) !important;
+  color: var(--color-text-light) !important;
+}
+
+.error-snackbar {
+  background-color: var(--color-accent) !important;
+  color: var(--color-text-light) !important;
+}

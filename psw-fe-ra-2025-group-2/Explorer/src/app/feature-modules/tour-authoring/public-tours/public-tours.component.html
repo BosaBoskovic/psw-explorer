@@ -1,0 +1,125 @@
+<div class="public-tours-container">
+  <div class="tours-header">
+    <h1>Available Tours</h1>
+    <div class="header-actions">
+      <button class="btn-filters" (click)="openFilters()">
+        <mat-icon>filter_list</mat-icon>
+        Filters
+        <span *ngIf="activeFiltersCount > 0" class="filter-badge">
+          {{ activeFiltersCount }}
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="state">
+    Loading tours...
+  </div>
+
+  <div *ngIf="!loading && errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!loading && !errorMessage && tours.length === 0" class="state">
+    There are currently no published tours.
+  </div>
+
+  <div *ngIf="!loading && !errorMessage && tours.length > 0" class="tour-list">
+    <div class="tour-card" *ngFor="let tour of tours">
+
+      <div class="tour-header">
+        <div class="title-cover">
+          <h3 class="tour-title">{{ tour.name }}</h3>
+          <img
+            *ngIf="tour.coverImageUrl"
+            class="tour-cover"
+            [src]="resolveImageUrl(tour.coverImageUrl)"
+            [alt]="tour.name"
+          />
+        </div>
+
+        <div class="badges">
+
+          <span class="badge">Difficulty: {{ getDifficultyLabel(tour.difficulty) }}</span>
+          <span class="rating">⭐ {{ tour.averageRating | number:'1.1-1' }}/5</span>
+
+          <span class="badge price" *ngIf="tour.price !== undefined">
+            {{ tour.price | number:'1.0-2' }} AC
+          </span>
+          <span class="badge avg-cost" *ngIf="tour.averageCost">
+            Avg: {{ formatAverageCost(tour.averageCost) }} / person
+          </span>
+        </div>
+      </div>
+
+
+      <p class="desc">{{ tour.description }}</p>
+
+      <div class="subtitle-row">
+        <span class="meta">
+          <mat-icon>flag</mat-icon>
+          {{ tour.keyPointCount }} key points
+        </span>
+
+        <span class="meta">
+          <mat-icon>schedule</mat-icon>
+          {{ formatMinutes(tour.totalDurationMinutes) }}
+        </span>
+
+        <span class="meta">
+          <mat-icon>straighten</mat-icon>
+          {{ formatLengthKm(tour.lengthKm) }}
+        </span>
+
+        <span class="meta award" *ngIf="tour.hasAuthorAward">
+          <mat-icon>emoji_events</mat-icon>
+          {{ tour.authorAwardName || 'Awarded author' }}
+        </span>
+      </div>
+
+      <div class="tags" *ngIf="tour.tags && tour.tags.length > 0">
+        <span class="tag" *ngFor="let tag of tour.tags">{{ tag }}</span>
+      </div>
+
+      <div class="section" *ngIf="tour.firstKeyPoint">
+        <h4>First Key Point</h4>
+        <div class="keypoint-box">
+          <p class="keypoint-title">{{ tour.firstKeyPoint.name }}</p>
+          <p class="keypoint-desc">{{ tour.firstKeyPoint.description }}</p>
+        </div>
+      </div>
+
+      <div class="tour-actions">
+        <button class="reviews-button" (click)="openReviews(tour)">
+          <mat-icon>rate_review</mat-icon>
+
+          Reviews ({{ tour.reviews.length || 0 }})
+        </button>
+        <button class="owned-button" disabled *ngIf="isOwned(tour.id)">
+          <mat-icon>check_circle</mat-icon>
+          Owned
+        </button>
+
+
+        <xp-add-to-cart-button
+          *ngIf="!isOwned(tour.id)"
+          [tourId]="tour.id"
+          [tourStatus]="1">
+        </xp-add-to-cart-button>
+
+      </div>
+
+    </div>
+  </div>
+
+  <div class="pagination" *ngIf="!loading && !errorMessage && totalPages > 1">
+    <button
+      class="page-btn"
+      *ngFor="let p of pages"
+      [class.active]="p === page"
+      (click)="goToPage(p)">
+      {{ p }}
+    </button>
+  </div>
+
+</div>

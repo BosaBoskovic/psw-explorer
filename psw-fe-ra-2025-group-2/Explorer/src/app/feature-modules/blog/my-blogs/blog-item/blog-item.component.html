@@ -1,0 +1,90 @@
+<div class="blog-item">
+  <!--Status bedz-->
+  <div class="blog-header">
+    <div class="header-content">
+      <h2>{{ blog.title }}</h2>
+      <span class="status-badge" [ngClass]="statusClass">{{ statusLabel }}</span>
+    </div>
+  </div>
+
+  <div class="blog-content">
+    <p class="blog-date"><em>{{ blog.createdAt | date:'medium' }}</em></p>
+    <div class="blog-text" [innerHTML]="htmlContent"></div>
+
+    <!--Slike-->
+    <div class="images" *ngIf="blog.imageUrls && blog.imageUrls.length > 0">
+      <img *ngFor="let imgUrl of blog.imageUrls" [src]="imgUrl" alt="Blog image">
+    </div>
+
+    <!-- Glasanje -->
+    <div class="voting-section" *ngIf="canVote">
+      <!-- Like dugme + broj -->
+      <div class="vote-item">
+        <button 
+          class="vote-btn upvote-btn" 
+          [class.active]="blog.userVote === 1"
+          (click)="upvote()"
+          mat-icon-button>
+          <mat-icon>thumb_up</mat-icon>
+        </button>
+        <span class="vote-number">{{ blog.upvoteCount }}</span>
+      </div>
+    
+      <!-- Dislike dugme + broj -->
+      <div class="vote-item">
+        <button 
+          class="vote-btn downvote-btn" 
+          [class.active]="blog.userVote === -1"
+          (click)="downvote()"
+          mat-icon-button>
+          <mat-icon>thumb_down</mat-icon>
+        </button>
+        <span class="vote-number">{{ blog.downvoteCount }}</span>
+      </div>
+    </div>
+
+    <!--Dugmici za editovanje, arhiviranje, objavljivanje (za autore)--> 
+    <!-- Dugme za izmenu -->
+    <div class="blog-actions author-actions" *ngIf="showActions && isAuthor">
+      <button 
+        *ngIf="canEdit" 
+        mat-raised-button 
+        color="primary"
+        class="btn-edit"
+        [routerLink]="['/edit-blog', blog.id]">
+        <mat-icon>edit</mat-icon> Edit
+      </button>
+      
+      <button 
+        *ngIf="canPublish" 
+        mat-raised-button 
+        color="accent"
+        class="btn-publish"
+        (click)="publishBlog()">
+        <mat-icon>publish</mat-icon> Publish
+      </button>
+      
+      <button 
+        *ngIf="canArchive" 
+        mat-raised-button 
+        color="warn"
+        class="btn-archive"
+        (click)="archiveBlog()">
+        <mat-icon>archive</mat-icon> Archive
+      </button>
+    </div>
+
+    <div class="blog-actions">
+      <!-- Prikaži Comments dugme SAMO ako blog NIJE Draft -->
+      <button *ngIf="canViewComments" mat-raised-button class="btn-comments" (click)="viewComments()">
+        <mat-icon>comment</mat-icon>
+        Comments
+      </button>
+    </div>
+
+    <!-- Datum poslednje izmene -->
+    <div class="blog-footer" *ngIf="blog.updatedAt">
+      <small>Last updated: {{ blog.updatedAt | date:'medium' }}</small>
+    </div>
+  </div>
+</div>

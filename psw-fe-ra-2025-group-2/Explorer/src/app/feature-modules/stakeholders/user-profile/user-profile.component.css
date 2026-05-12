@@ -1,0 +1,366 @@
+/* Page wrapper */
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px 20px;
+  min-height: 100vh;
+  background-color: var(--color-bg-main);
+}
+
+/* Main profile card */
+.profile-card {
+  width: 100%;
+  max-width: 760px;
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 36px 40px;
+  box-sizing: border-box;
+}
+
+/* Loading */
+.loading {
+  text-align: center;
+  color: var(--color-text-light);
+  opacity: 0.8;
+  padding: 80px 0;
+}
+
+/* Title */
+h2 {
+  margin: 0 0 28px 0;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--color-text-dark);
+  text-align: center;
+  border-bottom: 2px solid var(--color-olive-deep);
+  padding-bottom: 14px;
+}
+
+/* Form */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Field wrapper */
+form > div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Labels */
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-dark);
+  margin-bottom: 6px;
+}
+
+/* Inputs */
+input[type="text"],
+textarea {
+  background-color: var(--color-sand);
+  border: 1.5px solid var(--color-olive);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  font-size: 14px;
+  color: var(--color-text-dark);
+  font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder {
+  color: rgba(24, 32, 21, 0.45);
+  font-style: italic;
+}
+
+/* Focus */
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-olive-deep);
+  background-color: var(--color-card);
+  box-shadow: 0 0 0 2px rgba(124, 140, 82, 0.2);
+}
+
+/* Textarea */
+textarea {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.5;
+}
+
+/* Error */
+.error {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+.error::before {
+  content: "⚠ ";
+}
+
+/* Save button */
+button[type="submit"] {
+  margin-top: 20px;
+  align-self: flex-end;
+  padding: 12px 28px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--color-olive-deep);
+  color: var(--color-text-light);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background-color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+button[type="submit"]:disabled {
+  background-color: rgba(24, 32, 21, 0.2);
+  color: rgba(24, 32, 21, 0.4);
+  cursor: not-allowed;
+}
+
+/* Image upload section */
+.image-section {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Drop zone */
+.drop-zone {
+  border: 2px dashed var(--color-olive);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  text-align: center;
+  background-color: var(--color-sand);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  margin: 0.5rem 0;
+}
+
+.drop-zone:hover {
+  border-color: var(--color-olive-deep);
+  background-color: rgba(124, 140, 82, 0.1);
+}
+
+.drop-zone.dragging {
+  border-color: var(--color-bg-alt);
+  background-color: rgba(47, 75, 58, 0.1);
+  transform: scale(1.01);
+}
+
+.drop-zone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.drop-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.drop-zone-content p {
+  margin: 0;
+  color: var(--color-text-dark);
+  font-size: 0.95rem;
+}
+
+.drop-zone-separator {
+  color: var(--color-text-dark);
+  opacity: 0.6;
+  font-size: 0.85rem;
+  margin: 0.3rem 0;
+}
+
+.custom-file-upload {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  background-color: var(--color-olive);
+  color: var(--color-text-dark);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  text-align: center;
+  transition: background 0.2s ease;
+}
+
+.custom-file-upload:hover {
+  background-color: var(--color-olive-deep);
+}
+
+.custom-file-upload input[type="file"] {
+  display: none;
+}
+
+.image-preview {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  padding: 0.6rem 0;
+}
+
+.preview-image {
+  max-width: 140px;
+  max-height: 140px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.image-preview button {
+  padding: 0.45rem 1rem;
+  font-size: 0.8rem;
+  font-family: var(--font-body);
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  background-color: var(--color-accent);
+  color: var(--color-text-light);
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.image-preview button:hover {
+  opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .profile-card {
+    padding: 28px 22px;
+  }
+
+  button[type="submit"] {
+    width: 100%;
+    align-self: stretch;
+  }
+}
+
+
+.profile-header {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 18px;
+  padding: 14px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.avatar-wrap {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  display: grid;
+  place-items: center;
+}
+
+.avatar-img {
+  width: 118px;
+  height: 118px;
+  border-radius: 999px;
+  object-fit: cover;
+  background: rgba(0, 0, 0, 0.04);
+  border: 2px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+  z-index: 2;
+}
+
+/* osnovni ring (uvek prisutan) */
+.base-ring {
+  position: absolute;
+  inset: 8px;
+  border-radius: 999px;
+  border: 3px solid rgba(0, 0, 0, 0.12);
+  z-index: 1;
+}
+
+/* dodatni “glow” ring da izgleda modernije */
+.base-ring::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 2px solid rgba(0, 0, 0, 0.06);
+}
+
+/* frame overlay (png) */
+.avatar-frame {
+  position: absolute;
+  inset: 0;
+  width: 148px;
+  height: 148px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* meta desno */
+.profile-meta .meta-line {
+  margin-bottom: 6px;
+}
+
+.toggle {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  user-select: none;
+}
+
+/* ===== CSS-only ring frame (no images) ===== */
+.ring-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 3;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.14));
+}
+
+/* Tier 1: soft olive + subtle glow */
+.ring-frame.tier-1 {
+  border: 6px solid rgba(124, 140, 82, 0.9);
+  box-shadow:
+    0 0 0 4px rgba(124, 140, 82, 0.18),
+    0 0 18px rgba(124, 140, 82, 0.22);
+}
+
+/* Tier 2: deeper accent ring */
+.ring-frame.tier-2 {
+  border: 6px solid rgba(47, 75, 58, 0.95);
+  box-shadow:
+    0 0 0 4px rgba(47, 75, 58, 0.18),
+    0 0 20px rgba(47, 75, 58, 0.22);
+}
+
+/* Tier 3+: “premium” multi-ring effect */
+.ring-frame.tier-3 {
+  border: 6px solid rgba(255, 215, 0, 0.9);
+  box-shadow:
+    0 0 0 4px rgba(255, 215, 0, 0.18),
+    0 0 24px rgba(255, 215, 0, 0.25);
+}
+
+/* Optional: add inner highlight ring */
+.ring-frame::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  opacity: 0.9;
+}

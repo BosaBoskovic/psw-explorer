@@ -1,0 +1,47 @@
+.badges-card{
+  margin-top: 1rem;
+  padding: 1.2rem;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+.header{
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header h2{ margin:0; }
+.header p{ margin:0.25rem 0 0; opacity:0.85; }
+
+.error{ margin-top: 0.75rem; color: #ffb4b4; }
+.empty{ margin-top: 0.75rem; opacity: 0.85; }
+
+.grid{
+  margin-top: 1rem;
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 12px;
+}
+
+.badge{
+  display:grid;
+  justify-items:center;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(0,0,0,0.12);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.badge img{
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.label{
+  margin-top: 8px;
+  font-weight: 800;
+}

@@ -1,0 +1,63 @@
+<div class="deposit-container">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>account_balance_wallet</mat-icon>
+          Deposit Adventure Coins
+        </mat-card-title>
+        <mat-card-subtitle>
+          Add Adventure Coins to tourist accounts
+        </mat-card-subtitle>
+      </mat-card-header>
+  
+      <mat-card-content>
+        <form [formGroup]="depositForm" (ngSubmit)="onSubmit()">
+          
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Select Tourist</mat-label>
+            <mat-select formControlName="touristId">
+              <mat-option [value]="0" disabled>-- Select a tourist --</mat-option>
+              <mat-option *ngFor="let t of availableTourists" [value]="t.id">
+                {{ t.username }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matPrefix>person</mat-icon>
+            <mat-error *ngIf="touristId?.hasError('required')">
+              Tourist is required
+            </mat-error>
+          </mat-form-field>
+          
+  
+          <!-- Amount field -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Amount (AC)</mat-label>
+            <input 
+              matInput 
+              type="number" 
+              formControlName="amount" 
+              placeholder="Enter amount of Adventure Coins">
+            <mat-icon matPrefix>monetization_on</mat-icon>
+            <mat-error *ngIf="amount?.hasError('required')">
+              Amount is required
+            </mat-error>
+            <mat-error *ngIf="amount?.hasError('min')">
+              Amount must be greater than 0
+            </mat-error>
+          </mat-form-field>
+  
+          <!-- Submit button -->
+          <div class="button-container">
+            <button 
+              mat-raised-button 
+              color="primary" 
+              type="submit"
+              [disabled]="loading || depositForm.invalid">
+              <mat-icon *ngIf="!loading">send</mat-icon>
+              <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+              <span>{{ loading ? 'Processing...' : 'Deposit Coins' }}</span>
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>

@@ -1,0 +1,35 @@
+<form [formGroup]="equipmentForm" class="equipment-form-modal">
+  <mat-form-field>
+    <mat-label>Name</mat-label>
+    <input matInput formControlName="name" type="text" />
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Description</mat-label>
+    <textarea
+      matInput
+      cdkTextareaAutosize
+      cdkAutosizeMinRows="1"
+      cdkAutosizeMaxRows="5"
+      formControlName="description">
+    </textarea>
+  </mat-form-field>
+
+  <button
+    *ngIf="!shouldEdit"
+    mat-raised-button
+    class="explorer-btn"
+    type="submit"
+    (click)="addEquipment()">
+    Done
+  </button>
+
+  <button
+    *ngIf="shouldEdit"
+    mat-raised-button
+    class="explorer-btn"
+    type="submit"
+    (click)="updateEquipment()">
+    Done
+  </button>
+</form>

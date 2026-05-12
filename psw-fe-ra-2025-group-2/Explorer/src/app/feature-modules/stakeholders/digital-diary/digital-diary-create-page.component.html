@@ -1,0 +1,13 @@
+<div class="diary-page-container">
+  <div *ngIf="isSaving" class="saving-state">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Saving diary...</p>
+  </div>
+  
+  <div *ngIf="error" class="error-message">
+    <mat-icon>error</mat-icon>
+    {{ error }}
+  </div>
+  
+  <app-digital-diary-form *ngIf="!isSaving" (diarySaved)="onDiarySaved($event)"></app-digital-diary-form>
+</div>

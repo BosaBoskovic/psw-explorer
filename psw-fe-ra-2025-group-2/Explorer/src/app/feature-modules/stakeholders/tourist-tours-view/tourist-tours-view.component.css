@@ -1,0 +1,195 @@
+.tours-page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  font-family: var(--font-body);
+  min-height: calc(100vh - 80px);
+  background: linear-gradient(180deg, #1F3A2C 0%, #1B3327 100%); 
+  max-width: 1200px;
+}
+
+.tours-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--color-bg-alt);
+  padding: 1.2rem 1.5rem;
+  border-radius: 18px;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-soft);
+  max-width: 1200px;
+  
+}
+
+.tours-header h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-olive);
+}
+
+.empty-message {
+  text-align: center;
+  padding: 3rem;
+  color: #1F3A2C;
+  font-size: 1.1rem;
+  background-color: #D4C39A;
+  border: 2px solid #A89968;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.tours-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 2rem;
+  padding: 1rem 0;
+}
+
+.tour-card {
+  background: #D4C39A;
+  border: 2px solid #A89968;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.tour-card:hover {
+  transform: translateY(-4px);
+  background-color: #E5DDB8;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.tour-title-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #C5B888;
+}
+
+.tour-name {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1F3A2C;
+  flex: 1;
+}
+
+.difficulty-badge {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.difficulty-badge.difficulty-0,
+.difficulty-badge.difficulty-1,
+.difficulty-badge.difficulty-2 {
+  background: #7DB89A;
+  color: #FFFFFF;
+}
+
+.difficulty-badge.difficulty-3 {
+  background: #E67E22;
+  color: #FFFFFF;
+}
+
+.difficulty-badge.difficulty-4,
+.difficulty-badge.difficulty-5 {
+  background: #C85A54;
+  color: #FFFFFF;
+}
+
+.tour-description {
+  color: #2D5740;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+  flex: 1;
+}
+
+.tour-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+
+.btn-start,
+.btn-continue,
+.btn-reviews {
+  flex: 1;
+  min-width: 120px;
+  padding: 0.65rem 1.2rem !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+  transition: all 0.2s ease !important;
+  text-transform: none !important;
+}
+
+.btn-start {
+  background-color: #1F3A2C !important;
+  color: #E5DDB8 !important;
+}
+
+.btn-start:hover {
+  background-color: #2D5740 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(31, 58, 44, 0.3);
+}
+
+.btn-continue {
+  background-color: #7DB89A !important;
+  color: #FFFFFF !important;
+}
+
+.btn-continue:hover {
+  background-color: #6AA585 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(125, 184, 154, 0.3);
+}
+
+.btn-reviews {
+  background-color: #8B7355 !important;
+  color: #FFFFFF !important;
+}
+
+.btn-reviews:hover {
+  background-color: #6B5D47 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(139, 115, 85, 0.3);
+}
+
+@media (max-width: 768px) {
+  .tours-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .tour-title-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .tour-actions {
+    flex-direction: column;
+  }
+  
+  .btn-start,
+  .btn-continue,
+  .btn-reviews {
+    width: 100%;
+  }
+}

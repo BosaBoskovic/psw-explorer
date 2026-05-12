@@ -1,0 +1,67 @@
+/* PAGE */
+
+.meetup-edit-page {
+  padding: 2.5rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: var(--color-text-light);
+}
+
+/* TITLE */
+
+.meetup-edit-page h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+}
+
+/* LOADING TEXT */
+
+.meetup-edit-page > div {
+  text-align: center;
+}
+
+/* FORM WRAPPER CONTEXT */
+
+.meetup-edit-page app-meetup-form {
+  display: block;
+  position: relative;
+}
+
+/* OVERLAY */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(31, 58, 44, 0.65);
+  backdrop-filter: blur(3px);
+  z-index: 50;
+  border-radius: 20px;
+}
+
+/* SPINNER */
+
+.overlay mat-progress-spinner {
+  --mdc-circular-progress-active-indicator-color: var(--color-accent);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .meetup-edit-page {
+    padding: 1.5rem 1rem;
+  }
+
+  .meetup-edit-page h2 {
+    font-size: 1.7rem;
+  }
+}

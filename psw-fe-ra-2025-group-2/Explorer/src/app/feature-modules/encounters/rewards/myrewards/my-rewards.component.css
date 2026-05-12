@@ -1,0 +1,494 @@
+:host {
+  display: block;
+  padding: 20px 12px;
+}
+
+.rewards-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding: 0 4px;
+}
+
+.header h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--color-bg-main);
+  font-weight: 900;
+  font-size: 28px;
+}
+
+.header mat-icon {
+  font-size: 36px;
+  width: 36px;
+  height: 36px;
+}
+
+.loading-container,
+.error-container,
+.no-rewards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 32px;
+  text-align: center;
+  background: var(--color-sand);
+  border-radius: 18px;
+  margin-top: 24px;
+}
+
+.loading-container mat-icon,
+.error-container mat-icon,
+.no-rewards mat-icon {
+  font-size: 72px;
+  width: 72px;
+  height: 72px;
+  color: rgba(31, 58, 44, 0.5);
+  margin-bottom: 16px;
+}
+
+.no-rewards h3 {
+  color: var(--color-bg-main);
+  font-weight: 900;
+  margin: 8px 0;
+}
+
+.no-rewards p {
+  color: rgba(24, 32, 21, 0.75);
+  margin: 8px 0;
+}
+
+.error-container mat-icon {
+  color: #BC4639;
+}
+
+.error-container p {
+  color: #BC4639;
+  margin-bottom: 16px;
+}
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: var(--color-sand);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow-soft);
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.active-stat {
+  border-color: rgba(76, 175, 80, 0.3);
+}
+
+.active-stat .stat-icon {
+  background: rgba(76, 175, 80, 0.15);
+  color: #4caf50;
+}
+
+.used-stat {
+  border-color: rgba(33, 150, 243, 0.3);
+}
+
+.used-stat .stat-icon {
+  background: rgba(33, 150, 243, 0.15);
+  color: #2196f3;
+}
+
+.expired-stat {
+  border-color: rgba(158, 158, 158, 0.3);
+}
+
+.expired-stat .stat-icon {
+  background: rgba(158, 158, 158, 0.15);
+  color: #9e9e9e;
+}
+
+.stat-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-icon mat-icon {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+}
+
+.stat-info {
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--color-bg-main);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(24, 32, 21, 0.7);
+}
+
+/* Rewards Section */
+.rewards-section {
+  margin-bottom: 40px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px 0;
+  color: var(--color-bg-main);
+  font-weight: 900;
+  font-size: 22px;
+}
+
+.section-title mat-icon {
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+}
+
+/* Rewards Grid */
+.rewards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 20px;
+}
+
+.reward-card {
+  background: var(--color-sand) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--shadow-soft) !important;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border: 2px solid transparent !important;
+}
+
+.reward-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+.active-card {
+  border-color: rgba(76, 175, 80, 0.4) !important;
+}
+
+.used-card {
+  border-color: rgba(33, 150, 243, 0.3) !important;
+  opacity: 0.85;
+}
+
+.expired-card {
+  border-color: rgba(158, 158, 158, 0.3) !important;
+  opacity: 0.7;
+}
+
+/* Reward Header */
+.reward-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: rgba(31, 58, 44, 0.06);
+  border-bottom: 1px solid rgba(31, 58, 44, 0.12);
+}
+
+.level-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--color-bg-main);
+  color: var(--color-text-light);
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+}
+
+.level-badge mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.status-chip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.status-chip mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.status-active {
+  background: rgba(76, 175, 80, 0.15);
+  color: #2e7d32;
+  border: 1px solid rgba(76, 175, 80, 0.35);
+}
+
+.status-used {
+  background: rgba(33, 150, 243, 0.15);
+  color: #1565c0;
+  border: 1px solid rgba(33, 150, 243, 0.35);
+}
+
+.status-expired {
+  background: rgba(158, 158, 158, 0.15);
+  color: #616161;
+  border: 1px solid rgba(158, 158, 158, 0.35);
+}
+
+/* Reward Body */
+.reward-body {
+  display: flex;
+  gap: 20px;
+  padding: 24px;
+}
+
+.discount-circle {
+  flex-shrink: 0;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-accent), #d4721e);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(230, 126, 34, 0.3);
+}
+
+.used-discount {
+  background: linear-gradient(135deg, #2196f3, #1976d2);
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+}
+
+.expired-discount {
+  background: linear-gradient(135deg, #9e9e9e, #757575);
+  box-shadow: 0 4px 12px rgba(158, 158, 158, 0.3);
+}
+
+.discount-value {
+  font-size: 36px;
+  font-weight: 900;
+  color: white;
+  line-height: 1;
+}
+
+.discount-label {
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.95);
+  margin-top: 2px;
+}
+
+.reward-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reward-title {
+  margin: 0;
+  color: var(--color-bg-main);
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.reward-info-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(24, 32, 21, 0.7);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.info-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.coupon-code-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(31, 58, 44, 0.08);
+  border: 1px solid rgba(31, 58, 44, 0.18);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.coupon-code {
+  flex: 1;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-bg-main);
+  letter-spacing: 0.05em;
+  word-break: break-all;
+}
+
+.coupon-code-container button {
+  flex-shrink: 0;
+}
+
+.coupon-code-container button mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  color: var(--color-accent);
+}
+
+.reward-dates {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.date-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(24, 32, 21, 0.75);
+}
+
+.date-item mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  color: rgba(31, 58, 44, 0.6);
+}
+
+.date-item.expires {
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.date-item.expired-date {
+  color: #9e9e9e;
+}
+
+.days-left {
+  font-weight: 900;
+  color: var(--color-accent);
+  margin-left: 4px;
+}
+
+.active-coupons-title {
+  color: #f5f0e6; /* krem */
+  font-weight: 600;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+/* Reward Actions */
+.reward-actions {
+  padding: 16px !important;
+  border-top: 1px solid rgba(31, 58, 44, 0.12);
+  background: rgba(31, 58, 44, 0.03);
+}
+
+.reward-actions button {
+  width: 100%;
+  background-color: var(--color-accent) !important;
+  color: var(--color-text-light) !important;
+  font-weight: 900;
+  border-radius: 12px;
+}
+
+.reward-actions button mat-icon {
+  margin-right: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .rewards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .rewards-container {
+    padding: 16px 8px;
+  }
+
+  .header h2 {
+    font-size: 22px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rewards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reward-body {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .discount-circle {
+    width: 120px;
+    height: 120px;
+  }
+
+  .discount-value {
+    font-size: 42px;
+  }
+}

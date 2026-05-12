@@ -1,0 +1,250 @@
+<div class="tour-search-container">
+
+  <!-- Header -->
+  <div class="map-header">
+    <h1>Explore</h1>
+  </div>
+
+  <div class="city-search">
+    <label>City:</label>
+    <input
+      type="text"
+      [(ngModel)]="cityQuery"
+      placeholder="Enter city name"
+      (keyup.enter)="searchCity()"
+    >
+    <button class="btn-primary" (click)="searchCity()">Find</button>
+  </div>
+
+  <div class="distance-search-row">
+
+    <!-- Left: Distance input -->
+    <div class="range-input-inline">
+      <label>Distance (km):</label>
+      <input
+        type="number"
+        [(ngModel)]="rangeKm"
+        min="1"
+        max="500"
+        (keyup.enter)="page = 1; searchTours()"
+      >
+    </div>
+
+    <div class="search-actions">
+
+      <button class="btn-primary" (click)="page = 1; searchTours()">
+        Search
+      </button>
+
+      <button class="btn-filters" (click)="openFilters()">
+        <mat-icon>filter_list</mat-icon>
+        <span
+          *ngIf="activeFiltersCount > 0" class="filter-badge">
+          {{ activeFiltersCount }}
+        </span>
+      </button>
+
+    </div>
+  </div>
+
+
+  <p
+    class="subtitle"
+    [class.subtitle-error]="mapPointRequired"
+  >
+    Select point on the map to explore tours nearby
+  </p>
+
+  
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner></mat-spinner>
+    <p>Loading map data...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="error-container">
+    <mat-icon color="warn">error</mat-icon>
+    <p>{{ error }}</p>
+
+    <button mat-raised-button color="primary" (click)="refresh()">
+      <mat-icon>refresh</mat-icon>
+      Retry
+    </button>
+  </div>
+
+  
+ 
+
+  <!-- FULL MAP BEFORE SEARCH -->
+  <div
+    *ngIf="!loading && !error && !searchExecuted"
+    class="map-display"
+  >
+   <xp-map
+    [objects]="mapPoints"
+    [enableRouting]="false"
+    [readonly]="false"
+    [centerLat]="centerLat"
+    [centerLng]="centerLng"
+    [zoom]="zoom"
+    (pointSelected)="onMapClick($event)"
+    (markerClicked)="onMarkerClicked($event)">
+  </xp-map>
+
+  </div>
+
+
+  <!-- SPLIT LAYOUT -->
+  <div
+    class="split-layout"
+    *ngIf="!loading && !error && searchExecuted"
+  >
+      <!-- LEFT: Map Display -->
+      <div class="map-display">
+        <xp-map
+          [objects]="mapPoints"
+          [enableRouting]="false"
+          [readonly]="false"
+          [centerLat]="centerLat"
+          [centerLng]="centerLng"
+          [zoom]="zoom"
+          (pointSelected)="onMapClick($event)"
+          (markerClicked)="onMarkerClicked($event)">
+        </xp-map>
+      </div>
+
+       
+     <!-- RIGHT: RESULTS -->
+  <div class="split-results">
+
+     <!-- Active Filters Display -->
+  <div *ngIf="activeFiltersCount > 0" class="active-filters">
+    <span class="filter-label">Active filters:</span>
+
+    <mat-chip-set>
+      <mat-chip *ngIf="filterState.environmentType !== undefined" (removed)="clearEnvironmentType()">
+        Environment: {{ getEnvironmentTypeLabel(filterState.environmentType) }}
+        <button matChipRemove><mat-icon>cancel</mat-icon></button>
+      </mat-chip>
+
+      <mat-chip *ngIf="filterState.adventureLevel !== undefined" (removed)="clearAdventureLevel()">
+        Adventure: {{ getAdventureLevelLabel(filterState.adventureLevel) }}
+        <button matChipRemove><mat-icon>cancel</mat-icon></button>
+      </mat-chip>
+
+      <mat-chip *ngIf="filterState.difficulty.length > 0" (removed)="clearDifficulty()">
+        Difficulty: {{ filterState.difficulty.join(', ') }}
+        <button matChipRemove><mat-icon>cancel</mat-icon></button>
+      </mat-chip>
+
+      <mat-chip *ngIf="filterState.minPrice !== undefined || filterState.maxPrice !== undefined" (removed)="clearPrice()">
+        Price: {{ filterState.minPrice || 0 }}AC - {{ filterState.maxPrice || '∞' }}AC
+        <button matChipRemove><mat-icon>cancel</mat-icon></button>
+      </mat-chip>
+
+      <mat-chip *ngIf="filterState.suitableFor.length > 0" (removed)="clearSuitableFor()">
+        Suitable: {{ filterState.suitableFor.length }} selected
+        <button matChipRemove><mat-icon>cancel</mat-icon></button>
+      </mat-chip>
+
+      <mat-chip *ngIf="filterState.foodTypes.length > 0" (removed)="clearFoodTypes()">
+        Food: {{ filterState.foodTypes.length }} selected
+        <button matChipRemove><mat-icon>cancel</mat-icon></button>
+      </mat-chip>
+
+      <mat-chip *ngIf="filterState.activityTypes.length > 0" (removed)="clearActivityTypes()">
+        Activities: {{ filterState.activityTypes.length }} selected
+        <button matChipRemove><mat-icon>cancel</mat-icon></button>
+      </mat-chip>
+    </mat-chip-set>
+
+    <button mat-button (click)="clearAllFilters()" class="clear-all-btn">
+      <mat-icon>clear_all</mat-icon> Clear All
+    </button>
+  </div>
+
+
+    <!-- NO RESULTS -->
+    <div *ngIf="tours.length === 0" class="no-results-container">
+        <mat-icon>sentiment_dissatisfied</mat-icon>
+        <p>Sorry, no active tours near you.</p>
+        <p>Try expanding distance or choose another location.</p>
+      </div>
+
+      <!-- RESULTS TABLE -->
+
+    <div *ngIf="tours.length > 0" class="tour-list tour-list--split"></div>
+    <div class="tour-list tour-list--split">
+      <div class="tour-card"
+          *ngFor="let tour of tours"
+          (click)="onTourRowClicked(tour)"
+          [class.selected-card]="tour.id === selectedTourId">
+
+        <div class="tour-header">
+          <h3 class="tour-title">{{ tour.name }}</h3>
+
+          <div class="badges">
+            <span class="badge">
+              Difficulty: {{ getDifficultyLabel(tour.difficulty) }}
+            </span>
+
+            <span class="badge price">
+              {{ tour.price | number:'1.0-2' }} AC
+            </span>
+          </div>
+        </div>
+        
+
+        <p class="desc">{{ tour.description }}</p>
+
+        <div class="subtitle-row">
+          <span class="meta">
+            <mat-icon>flag</mat-icon>
+            {{ tour.keyPointCount }} key points
+          </span>
+
+          <span class="meta">
+            <mat-icon>schedule</mat-icon>
+            {{ formatMinutes(tour.totalDurationMinutes) }}
+          </span>
+
+          <span class="meta">
+            <mat-icon>straighten</mat-icon>
+            {{ formatLengthKm(tour.lengthKm) }}
+          </span>
+        </div>
+
+        <div class="section"
+          *ngIf="tour.id === selectedTourId && selectedTourDetails?.firstKeyPoint">
+          <h4>First Key Point</h4>
+          <div class="keypoint-box">
+            <p class="keypoint-title">{{ selectedTourDetails.firstKeyPoint.name }}</p>
+            <p class="keypoint-desc">{{ selectedTourDetails.firstKeyPoint.description }}</p>
+          </div>
+        </div>
+      
+
+        <div class="tour-actions" (click)="$event.stopPropagation()">
+          <xp-add-to-cart-button
+            [tourId]="tour.id"
+            [tourStatus]="1">
+          </xp-add-to-cart-button>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <mat-paginator
+      class="search-paginator"
+      [length]="totalCount"
+      [pageSize]="pageSize"
+      [pageIndex]="page - 1"
+      [pageSizeOptions]="[4, 10, 20]"
+      (page)="onPageChange($event)">
+    </mat-paginator>
+  </div>
+
+</div>
+

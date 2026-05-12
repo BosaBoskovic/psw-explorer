@@ -1,0 +1,399 @@
+<div class="tours-container">
+  <!-- HEADER -->
+  <div class="tours-header">
+    <h1>My Tours</h1>
+    <div class="header-actions">
+      <button mat-raised-button class="btn-stats" (click)="toggleStatistics()">
+        <mat-icon>{{ showStatistics ? 'grid_view' : 'bar_chart' }}</mat-icon>
+        {{ showStatistics ? 'Show Tours' : 'Statistics' }}
+      </button>
+      <button mat-raised-button class="btn-create" (click)="onCreate()">
+        <mat-icon>add</mat-icon> Create New Tour
+      </button>
+    </div>
+  </div>
+
+  <!-- STATISTICS VIEW -->
+  <div *ngIf="showStatistics" class="statistics-section">
+
+    <!-- Loading State -->
+    <div *ngIf="statisticsLoading" class="stats-loading">
+      <mat-spinner diameter="40"></mat-spinner>
+      <p>Loading statistics...</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="statisticsError && !statisticsLoading" class="stats-error">
+      <mat-icon>error_outline</mat-icon>
+      <p>Failed to load statistics</p>
+      <button mat-raised-button class="btn-create" (click)="loadStatistics()">
+        <mat-icon>refresh</mat-icon> Retry
+      </button>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!statisticsLoading && !statisticsError && (!overallStatistics || overallStatistics.totalPurchases === 0)" class="stats-empty">
+      <mat-icon>insights</mat-icon>
+      <h3>No Statistics Available</h3>
+      <p>Your tours haven't been purchased yet. Statistics will appear once tourists start purchasing and exploring your tours.</p>
+    </div>
+
+    <!-- Statistics Content -->
+    <div *ngIf="!statisticsLoading && !statisticsError && overallStatistics && overallStatistics.totalPurchases > 0">
+
+      <!-- Overall Statistics Card -->
+      <div class="overall-stats-card">
+        <h2>Overall Statistics</h2>
+
+        <div class="overall-stats-grid">
+          <!-- Key Metrics -->
+          <div class="stat-metric">
+            <div class="metric-icon purchases">
+              <mat-icon>shopping_cart</mat-icon>
+            </div>
+            <div class="metric-content">
+              <span class="metric-value">{{ overallStatistics.totalPurchases }}</span>
+              <span class="metric-label">Total Purchases</span>
+            </div>
+          </div>
+
+          <div class="stat-metric">
+            <div class="metric-icon started">
+              <mat-icon>play_circle</mat-icon>
+            </div>
+            <div class="metric-content">
+              <span class="metric-value">{{ overallStatistics.totalStarted }}</span>
+              <span class="metric-label">Tourists Started</span>
+            </div>
+          </div>
+
+          <!-- Average Completion with Circular Progress -->
+          <div class="stat-metric completion-metric">
+            <div class="circular-progress" [style.background]="'conic-gradient(#7DB89A ' + overallStatistics.averageCompletionPercentage + '%, #E5DDB8 0%)'">
+              <div class="circular-progress-inner">
+                <span class="progress-value">{{ overallStatistics.averageCompletionPercentage | number:'1.1-1' }}%</span>
+              </div>
+            </div>
+            <div class="metric-content">
+              <span class="metric-label">Average Completion</span>
+            </div>
+          </div>
+
+          <!-- Donut Chart for Distribution -->
+          <div class="stat-metric donut-metric">
+            <div class="donut-chart" [style.background]="getDonutGradient(overallStatistics)">
+              <div class="donut-hole"></div>
+            </div>
+            <div class="metric-content">
+              <span class="metric-label">Completion Distribution</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Completion Range Legend -->
+        <div class="range-legend">
+          <div class="legend-item" *ngFor="let range of getCompletionRanges(overallStatistics)">
+            <span class="legend-color" [style.background-color]="range.color"></span>
+            <span class="legend-label">{{ range.label }}</span>
+            <span class="legend-count">{{ range.count }} ({{ range.percentage | number:'1.0-0' }}%)</span>
+          </div>
+        </div>
+
+        <!-- Stacked Bar Chart -->
+        <div class="stacked-bar-container">
+          <div class="stacked-bar">
+            <div *ngFor="let range of getCompletionRanges(overallStatistics)"
+                 class="bar-segment"
+                 [style.width.%]="range.percentage"
+                 [style.background-color]="range.color"
+                 [matTooltip]="range.label + ': ' + range.count + ' tourists'">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tour Statistics Table -->
+      <div class="tour-stats-section">
+        <div class="tour-stats-header">
+          <h2>Per-Tour Statistics</h2>
+          <div class="search-box">
+            <mat-icon>search</mat-icon>
+            <input type="text"
+                   [(ngModel)]="searchQuery"
+                   (ngModelChange)="onSearchChange()"
+                   placeholder="Search tours...">
+          </div>
+        </div>
+
+        <!-- Empty filtered state -->
+        <div *ngIf="filteredStatistics.length === 0" class="no-results">
+          <p>No tours match your search.</p>
+        </div>
+
+        <!-- Statistics Table -->
+        <div class="stats-table-container" *ngIf="filteredStatistics.length > 0">
+          <table class="stats-table">
+            <thead>
+              <tr>
+                <th (click)="sortBy('tourName')" class="sortable">
+                  Tour Name
+                  <mat-icon *ngIf="sortColumn === 'tourName'">
+                    {{ sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward' }}
+                  </mat-icon>
+                </th>
+                <th (click)="sortBy('totalPurchases')" class="sortable">
+                  Purchases
+                  <mat-icon *ngIf="sortColumn === 'totalPurchases'">
+                    {{ sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward' }}
+                  </mat-icon>
+                </th>
+                <th (click)="sortBy('startedCount')" class="sortable">
+                  Started
+                  <mat-icon *ngIf="sortColumn === 'startedCount'">
+                    {{ sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward' }}
+                  </mat-icon>
+                </th>
+                <th (click)="sortBy('averageCompletionPercentage')" class="sortable">
+                  Avg. Completion
+                  <mat-icon *ngIf="sortColumn === 'averageCompletionPercentage'">
+                    {{ sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward' }}
+                  </mat-icon>
+                </th>
+                <th>Distribution</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let stat of filteredStatistics"
+                  [class.selected]="selectedTourStats?.tourId === stat.tourId">
+                <td class="tour-name-cell">{{ stat.tourName }}</td>
+                <td>{{ stat.totalPurchases }}</td>
+                <td>{{ stat.startedCount }}</td>
+                <td>
+                  <div class="completion-cell">
+                    <div class="mini-progress-bar">
+                      <div class="mini-progress-fill"
+                           [style.width.%]="stat.averageCompletionPercentage"
+                           [class.low]="stat.averageCompletionPercentage <= 25"
+                           [class.medium-low]="stat.averageCompletionPercentage > 25 && stat.averageCompletionPercentage <= 50"
+                           [class.medium-high]="stat.averageCompletionPercentage > 50 && stat.averageCompletionPercentage <= 75"
+                           [class.high]="stat.averageCompletionPercentage > 75">
+                      </div>
+                    </div>
+                    <span class="completion-value">{{ stat.averageCompletionPercentage | number:'1.1-1' }}%</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="mini-stacked-bar">
+                    <div *ngFor="let range of getCompletionRanges(stat)"
+                         class="mini-bar-segment"
+                         [style.width.%]="range.percentage"
+                         [style.background-color]="range.color"
+                         [matTooltip]="range.label + ': ' + range.count">
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <button mat-icon-button (click)="selectTourStats(stat)" matTooltip="View Details">
+                    <mat-icon>visibility</mat-icon>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Single Tour Detail View (Modal-like) -->
+      <div class="tour-detail-overlay" *ngIf="selectedTourStats" (click)="closeTourDetail()">
+        <div class="tour-detail-card" (click)="$event.stopPropagation()">
+          <button mat-icon-button class="close-btn" (click)="closeTourDetail()">
+            <mat-icon>close</mat-icon>
+          </button>
+
+          <h2>{{ selectedTourStats.tourName }}</h2>
+
+          <div class="detail-stats-grid">
+            <div class="detail-stat">
+              <mat-icon>shopping_cart</mat-icon>
+              <span class="stat-value">{{ selectedTourStats.totalPurchases }}</span>
+              <span class="stat-label">Total Purchases</span>
+            </div>
+            <div class="detail-stat">
+              <mat-icon>play_circle</mat-icon>
+              <span class="stat-value">{{ selectedTourStats.startedCount }}</span>
+              <span class="stat-label">Started Tour</span>
+            </div>
+            <div class="detail-stat">
+              <mat-icon>percent</mat-icon>
+              <span class="stat-value">{{ getStartedPercentage(selectedTourStats) | number:'1.0-0' }}%</span>
+              <span class="stat-label">Start Rate</span>
+            </div>
+          </div>
+
+          <div class="detail-completion">
+            <h3>Average Completion</h3>
+            <div class="large-circular-progress"
+                 [style.background]="'conic-gradient(#7DB89A ' + selectedTourStats.averageCompletionPercentage + '%, #E5DDB8 0%)'">
+              <div class="circular-progress-inner">
+                <span class="progress-value">{{ selectedTourStats.averageCompletionPercentage | number:'1.1-1' }}%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-distribution">
+            <h3>Completion Breakdown</h3>
+            <div class="detail-donut-container">
+              <div class="detail-donut" [style.background]="getDonutGradient(selectedTourStats)">
+                <div class="donut-hole">
+                  <span>{{ getTotalStarted(selectedTourStats) }}</span>
+                  <small>tourists</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-range-bars">
+              <div class="range-bar-item" *ngFor="let range of getCompletionRanges(selectedTourStats)">
+                <div class="range-bar-header">
+                  <span class="range-label">{{ range.label }}</span>
+                  <span class="range-count">{{ range.count }} tourists</span>
+                </div>
+                <div class="range-bar">
+                  <div class="range-bar-fill"
+                       [style.width.%]="range.percentage"
+                       [style.background-color]="range.color">
+                  </div>
+                </div>
+                <span class="range-percentage">{{ range.percentage | number:'1.0-0' }}%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-insight">
+            <mat-icon>info</mat-icon>
+            <p>
+              <strong>{{ selectedTourStats.startedCount }}</strong> of
+              <strong>{{ selectedTourStats.totalPurchases }}</strong> purchasers started this tour.
+              <span *ngIf="selectedTourStats.range76To100 > 0">
+                <strong>{{ selectedTourStats.range76To100 }}</strong> tourists completed 76% or more!
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TOURS VIEW (Original) -->
+  <div *ngIf="!showStatistics">
+    <!-- EMPTY STATE -->
+    <div *ngIf="tours.length === 0" class="empty-message">
+      <p>You haven't created any tours yet.</p>
+      <button mat-raised-button class="btn-create" (click)="onCreate()" style="margin-top: 1rem;">
+        <mat-icon>add</mat-icon> Create New Tour
+      </button>
+    </div>
+
+    <!-- TOURS GRID -->
+    <div class="tours-grid" *ngIf="tours.length > 0">
+      <div class="tour-card" *ngFor="let t of tours">
+
+        <div class="tour-cover" *ngIf="t.coverImageUrl">
+          <img
+            [src]="resolveImageUrl(t.coverImageUrl)"
+            [alt]="t.name + ' cover'"
+          />
+        </div>
+        <!-- Tour Title -->
+        <div class="tour-title-section">
+          <h3 class="tour-name">{{t.name}}</h3>
+        </div>
+
+        <!-- Tour Description -->
+        <p class="tour-description">
+          {{t.description | slice:0:150}}{{ t.description.length > 150 ? '...' : '' }}
+        </p>
+
+        <!-- Tour Meta Info -->
+        <div class="tour-meta">
+          <div class="meta-item">
+            <span class="meta-label">Difficulty</span>
+            <span class="meta-value">{{t.difficulty}}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Status</span>
+            <span class="badge status" [class.draft]="t.status === TourStatus.Draft"
+                  [class.published]="t.status === TourStatus.Published"
+                  [class.archived]="t.status === TourStatus.Archived">
+              {{ t.status === TourStatus.Draft ? 'Draft' :
+                 t.status === TourStatus.Published ? 'Published' : 'Archived' }}
+            </span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Price</span>
+            <span class="meta-value">{{t.price || 0}}AC</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Length</span>
+            <span class="meta-value">{{t.lengthKm ? t.lengthKm.toFixed(2) : '0.00'}} km</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Sold</span>
+            <span class="meta-value">{{ t.purchasesCount ?? 0 }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Started</span>
+            <span class="meta-value">{{ t.startsCount ?? 0 }}</span>
+          </div>
+        </div>
+
+        <!-- Tags -->
+        <div class="tags-container" *ngIf="t.tags && t.tags.length > 0">
+          <span class="tag" *ngFor="let tag of t.tags?.slice(0, 3)">{{tag}}</span>
+          <span *ngIf="t.tags && t.tags.length > 3" class="tag-more">+{{t.tags.length - 3}}</span>
+        </div>
+
+        <!-- Actions -->
+        <div class="tour-actions">
+          <button mat-raised-button class="action-btn primary" (click)="onView(t)" matTooltip="View Details">
+            <mat-icon>visibility</mat-icon>
+          </button>
+
+          <button mat-raised-button class="action-btn secondary" (click)="onEdit(t)"
+                  [disabled]="t.status === TourStatus.Archived"
+                  [matTooltip]="t.status === TourStatus.Archived ? 'Reactivate to edit' : 'Edit'">
+            <mat-icon>edit</mat-icon>
+          </button>
+
+          <button mat-raised-button class="action-btn info" [routerLink]="['/author/coupons']"
+                  [queryParams]="{tourId: t.id}" matTooltip="Manage Coupons">
+            <mat-icon>local_offer</mat-icon>
+          </button>
+
+          <button mat-raised-button class="action-btn danger" (click)="onDelete(t)" matTooltip="Delete"
+                  *ngIf="t.status === TourStatus.Draft">
+            <mat-icon>delete</mat-icon>
+          </button>
+
+          <button mat-raised-button class="action-btn warning" (click)="onPublish(t)" matTooltip="Publish"
+                  *ngIf="t.status === TourStatus.Draft">
+            <mat-icon>publish</mat-icon>
+          </button>
+
+          <button mat-raised-button class="action-btn danger" (click)="onArchive(t)" matTooltip="Archive"
+                  *ngIf="t.status === TourStatus.Published">
+            <mat-icon>archive</mat-icon>
+          </button>
+
+          <button mat-raised-button class="action-btn secondary" (click)="onReactivate(t)" matTooltip="Reactivate"
+                  *ngIf="t.status === TourStatus.Archived">
+            <mat-icon>restore</mat-icon>
+          </button>
+
+          <xp-add-to-cart-button [tourId]="t.id!" [tourStatus]="t.status"></xp-add-to-cart-button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

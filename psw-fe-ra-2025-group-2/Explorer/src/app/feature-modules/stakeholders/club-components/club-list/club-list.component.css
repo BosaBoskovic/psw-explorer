@@ -1,0 +1,868 @@
+/* =========================
+   PAGE CONTAINER
+========================= */
+.club-list-container {
+  max-width: none;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  min-height: calc(100vh - 80px);
+  background: linear-gradient(180deg, #1F3A2C 0%, #1B3327 100%);
+}
+
+/* Header ostaje u 1200px boxu */
+.header-wrap{
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+}
+
+/* =========================
+   HEADER
+========================= */
+.club-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--color-bg-alt);
+  padding: 1.2rem 1.5rem;
+  border-radius: 18px;
+  margin-bottom: 0; /* header-wrap vec ima margin-bottom */
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.club-list-header h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-olive);
+}
+
+.section-title{
+  color: white;
+  margin: 0 0 12px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+/* =========================
+   STATES
+========================= */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  gap: 1rem;
+  color: var(--color-text-light);
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #f44336;
+  color: white;
+  padding: 1rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+}
+
+.no-clubs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  gap: 1rem;
+  background-color: var(--color-bg-alt);
+  border-radius: 16px;
+  color: var(--color-text-light);
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: var(--shadow-soft);
+}
+
+.no-clubs mat-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: var(--color-olive);
+}
+
+/* =========================
+   LAYOUT: LEFT (clubs @ 1200) + RIGHT (leaderboard far right)
+   - left-col: max 1200px centered
+   - right-col: pinned to far right
+========================= */
+.page-grid{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 460px; /* levo fleks, desno fiksno */
+  gap: 1.6rem;
+  align-items: start;
+  width: 100%;
+}
+
+.right-col{
+  justify-self: end;
+  align-self: start;
+  position: sticky;
+  top: 110px; /* <<< gore desno ispod headera (podesi po potrebi) */
+}
+.left-col {
+  /* klubovi ostaju u 1200px i centrirani */
+  max-width: 1200px;
+  width: 100%;
+  justify-self: center;
+  min-width: 0;
+}
+
+
+
+/* Na manjim ekranima spusti leaderboard ispod */
+@media (max-width: 1100px) {
+  .page-grid {
+    grid-template-columns: 1fr;
+  }
+  .right-col {
+    position: static;
+    justify-self: stretch;
+  }
+}
+
+/* =========================
+   CLUBS GRID (3 u red kad ima mesta)
+========================= */
+.club-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* adaptivno: 2 u red, pa 1 u red */
+@media (max-width: 1100px) {
+  .club-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .club-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   CLUB CARD
+========================= */
+.club-card {
+  background-color: var(--color-olive);
+  border-radius: 16px;
+  padding: 1.6rem;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.22);
+  border: 2px solid rgba(255,255,255,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 260px;
+}
+
+.club-card h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  color: var(--color-text-dark);
+  font-weight: 800;
+}
+
+.club-card p {
+  font-size: 0.92rem;
+  color: var(--color-text-dark);
+  line-height: 1.45;
+  font-weight: 600;
+  opacity: 0.92;
+}
+
+.images {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  overflow-x: auto;
+  justify-content: center;
+}
+
+.images img {
+  width: 180px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.actions-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.actions-row-top {
+  gap: 12px;
+}
+
+.actions-row-bottom {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.actions .edit-btn,
+.actions .delete-btn {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  background: rgba(255,255,255,0.10) !important;
+  border: 1px solid rgba(255,255,255,0.22) !important;
+  border-radius: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.actions .edit-btn mat-icon,
+.actions .delete-btn mat-icon {
+  color: var(--color-bg-alt) !important;
+}
+
+.actions .edit-btn:hover,
+.actions .delete-btn:hover{
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.tourist-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.6rem;
+}
+
+/* INFO MESSAGE */
+.info-message {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.92);
+  margin-top: 0.4rem;
+  font-weight: 650;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn-pill{
+  border-radius: 999px !important;
+  padding: 0.45rem 1.05rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-pill:hover:not(:disabled){
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+}
+
+.btn-pill:disabled{ opacity: 0.7; }
+
+.btn-accent{
+  background: var(--color-accent) !important;
+  color: var(--color-text-light) !important;
+  border: none !important;
+}
+
+.btn-bgalt{
+  background: var(--color-bg-alt) !important;
+  color: var(--color-text-light) !important;
+  border: 1px solid rgba(255,255,255,0.14) !important;
+}
+
+.btn-olive-outline{
+  background: rgba(255,255,255,0.14) !important;
+  color: #1F3A2C !important;
+  border: 1px solid rgba(31,58,44,0.25) !important;
+}
+
+.btn-sand-outline{
+  background: rgba(255,255,255,0.18) !important;
+  color: #1F3A2C !important;
+  border: 1px solid rgba(31,58,44,0.20) !important;
+}
+
+/* chat outline */
+.btn-chat-outline{
+  background: rgba(212, 197, 160, 0.25) !important;
+  color: #1F3A2C !important;
+  border: 1px solid rgba(212, 197, 160, 0.35) !important;
+  font-weight: 700 !important;
+}
+.btn-chat-outline:hover:not(:disabled) {
+  background: rgba(212, 197, 160, 0.35) !important;
+  border-color: rgba(212, 197, 160, 0.5) !important;
+}
+
+.btn-orange {
+  background-color: var(--color-accent) !important;
+  color: var(--color-text-light) !important;
+}
+.btn-orange:hover {
+  filter: brightness(1.08);
+  box-shadow: var(--shadow-soft);
+}
+
+/* =========================
+   MODALS
+========================= */
+.modal-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 58, 44, 0.35);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content.club-owner-modal{
+  background: #cdbf98;
+  border-radius: 22px;
+  padding: 22px 22px 16px;
+  width: min(860px, 94vw);
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 12px 38px rgba(0,0,0,0.24);
+  animation: modal-pop-in 0.22s cubic-bezier(0.4,0,0.2,1);
+}
+
+@keyframes modal-pop-in {
+  from { transform: scale(0.97) translateY(18px); opacity: 0.6; }
+  to   { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.modal-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.modal-title h3{
+  margin: 0;
+  color: #2D5740;
+  font-weight: 900;
+}
+
+.club-name{
+  margin-top: 4px;
+  color: #2D5740;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.modal-section{
+  background: rgba(255,255,255,0.35);
+  border-radius: 16px;
+  padding: 14px;
+  margin-top: 12px;
+  border: 1px solid rgba(45,87,64,0.18);
+}
+
+.modal-section h4{
+  margin: 0 0 10px;
+  color: #2D5740;
+  font-weight: 900;
+}
+
+.modal-section-header{
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  gap: 12px;
+}
+
+.modal-row{
+  display:flex;
+  gap: 10px;
+  align-items:center;
+}
+
+.modal-input{
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(45,87,64,0.25);
+  outline: none;
+  background: rgba(255,255,255,0.55);
+  color: #1F3A2C;
+  font-weight: 650;
+}
+
+.modal-state{
+  margin-top: 10px;
+  color: #1F3A2C;
+  opacity: 0.9;
+  font-weight: 800;
+}
+
+.modal-list{ margin-top: 10px; }
+
+.modal-list-item{
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(45,87,64,0.18);
+}
+
+.item-left{
+  color: #1F3A2C;
+  font-weight: 750;
+}
+
+.item-actions{
+  display:flex;
+  gap: 8px;
+}
+
+.modal-message{
+  margin: 12px 2px 0;
+  color: #1F3A2C;
+  font-weight: 900;
+}
+
+/* =========================
+   LEADERBOARD (single club modal)
+========================= */
+.leaderboard-card {
+  background-color: rgba(31, 58, 44, 0.12);
+  border-radius: 18px;
+  border: 1px solid rgba(45,87,64,0.22);
+  width: fit-content;
+  max-width: 100%;
+  margin: 14px auto 0;
+  padding: 1.1rem;
+}
+
+.leaderboard-table {
+  width: 820px;
+  max-width: calc(100vw - 90px);
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.leaderboard-table thead th {
+  padding: 12px 12px;
+  font-size: 0.9rem;
+  font-weight: 900;
+  text-align: left;
+  color: #1F3A2C;
+  background: rgba(255,255,255,0.35);
+  border-bottom: 1px solid rgba(45,87,64,0.16);
+}
+
+.leaderboard-table tbody td {
+  padding: 10px 12px;
+  color: #1F3A2C;
+  border-bottom: 1px solid rgba(45,87,64,0.12);
+}
+
+.rank-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 900;
+  background: rgba(255,255,255,0.35);
+  border: 1px solid rgba(45,87,64,0.18);
+}
+
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.35);
+  border: 1px solid rgba(45,87,64,0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  color: #1F3A2C;
+  flex: 0 0 auto;
+}
+
+.username {
+  font-weight: 900;
+  font-size: 0.98rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.level-badge {
+  padding: 0.3rem 0.65rem;
+  border-radius: 10px;
+  font-weight: 900;
+  background: rgba(31, 58, 44, 0.12);
+  border: 1px solid rgba(31, 58, 44, 0.18);
+}
+
+.xp-value {
+  font-weight: 950;
+  font-size: 1.05rem;
+  color: #2D5740;
+}
+
+.xp-label {
+  margin-left: 0.2rem;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.medal {
+  margin-right: 6px;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.leaderboard-table tbody tr.rank-1 {
+  background: linear-gradient(90deg, rgba(16, 168, 85, 0.8), rgba(72, 184, 87, 0.3), transparent) !important;
+}
+.leaderboard-table tbody tr.rank-2 {
+  background: linear-gradient(90deg, rgba(53, 114, 236, 0.8), rgba(122, 173, 245, 0.3), transparent) !important;
+}
+.leaderboard-table tbody tr.rank-3 {
+  background: linear-gradient(90deg, rgba(254, 204, 6, 0.8), rgba(246, 255, 67, 0.3), transparent) !important;
+}
+
+.leaderboard-table tbody tr.rank-1 .rank-pill {
+  background: linear-gradient(180deg, rgba(30, 170, 20, 0.9), rgba(109, 215, 60, 0.9)) !important;
+  color: #0f2436 !important;
+  border: none !important;
+  box-shadow: 0 6px 14px rgba(7, 131, 26, 0.45) !important;
+}
+.leaderboard-table tbody tr.rank-2 .rank-pill {
+  background: linear-gradient(180deg, rgba(54, 143, 237, 0.9), rgba(118, 177, 248, 0.9)) !important;
+  color: #0f2436 !important;
+  border: none !important;
+  box-shadow: 0 6px 14px rgba(50, 107, 169, 0.45) !important;
+}
+.leaderboard-table tbody tr.rank-3 .rank-pill {
+  background: linear-gradient(180deg, rgba(248, 175, 50, 0.85), rgba(249, 156, 42, 0.936)) !important;
+  color: #2a1a00 !important;
+  border: none !important;
+  box-shadow: 0 6px 14px rgba(183, 50, 6, 0.45) !important;
+}
+
+.leaderboard-table tbody tr.rank-1:hover,
+.leaderboard-table tbody tr.rank-2:hover,
+.leaderboard-table tbody tr.rank-3:hover {
+  filter: brightness(1.05);
+}
+
+/* =========================
+   GLOBAL CLUB LEADERBOARD
+   -> da izgleda kao modal leaderboard (bež + zeleni gradient)
+========================= */
+
+/* KARTICA (pozadina + okvir kao modal) */
+.club-lb-card{
+  background: #cdbf98;                 /* bež kao modal */
+  border-radius: 22px;
+  border: 1px solid rgba(45,87,64,0.18);
+  box-shadow: 0 12px 38px rgba(0,0,0,0.24);
+  overflow: hidden;
+}
+
+/* HEADER (gore) */
+.club-lb-header{
+  background: rgba(255,255,255,0.35);  /* isti “glass” kao modal sekcije */
+  border-bottom: 1px solid rgba(45,87,64,0.18);
+  padding: 16px 16px 12px;
+}
+
+.club-lb-title h3{
+  margin: 0;
+  color: #2D5740;
+  font-weight: 900;
+}
+.club-lb-title .hint{
+  color: rgba(45,87,64,0.85);
+  font-weight: 750;
+}
+
+/* TABLE WRAP (da izgleda kao onaj unutrašnji okvir u modalu) */
+.club-lb-table{
+  width: calc(100% - 24px);
+  margin: 14px 12px 16px;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+
+  background: rgba(31,58,44,0.10);
+  border: 1px solid rgba(45,87,64,0.22);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* THEAD */
+.club-lb-table thead th{
+  padding: 12px 12px;
+  font-size: 0.9rem;
+  font-weight: 900;
+  text-align: left;
+  color: #1F3A2C;
+
+  background: rgba(255,255,255,0.35);
+  border-bottom: 1px solid rgba(45,87,64,0.16);
+}
+
+/* ROW / CELL */
+.club-lb-table tbody td{
+  padding: 12px 12px;
+  color: #1F3A2C;
+  border-bottom: 1px solid rgba(45,87,64,0.12);
+}
+
+/* da poslednji red nema donju liniju */
+.club-lb-table tbody tr:last-child td{
+  border-bottom: none;
+}
+
+/* RANK PILL (isti kao modal) */
+.club-lb-table .rank-pill{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  padding: 0.34rem 0.85rem;
+  border-radius: 999px;
+  font-weight: 900;
+
+  background: rgba(255,255,255,0.35);
+  border: 1px solid rgba(45,87,64,0.18);
+}
+
+/* MEMBERS “badge” i XP */
+.club-lb-table .level-badge{
+  padding: 0.3rem 0.65rem;
+  border-radius: 10px;
+  font-weight: 900;
+  background: rgba(31, 58, 44, 0.12);
+  border: 1px solid rgba(31, 58, 44, 0.18);
+}
+
+.club-lb-table .xp-value{
+  font-weight: 950;
+  font-size: 1.05rem;
+  color: #2D5740;
+}
+.club-lb-table .xp-label{
+  margin-left: 0.2rem;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* CLUB CELL tekst */
+.club-lb-table .club-name-cell{
+  font-weight: 950;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.club-lb-table .club-meta{
+  font-size: 0.78rem;
+  font-weight: 800;
+  opacity: 0.78;
+}
+
+/* TOP 3: ISTI GRADIJENTI KAO MODAL */
+.club-lb-table tbody tr.rank-1{
+  background: linear-gradient(
+    90deg,
+    rgba(16,168,85,0.80),
+    rgba(72,184,87,0.30),
+    transparent
+  ) !important;
+}
+.club-lb-table tbody tr.rank-2{
+  background: linear-gradient(
+    90deg,
+    rgba(53,114,236,0.80),
+    rgba(122,173,245,0.30),
+    transparent
+  ) !important;
+}
+.club-lb-table tbody tr.rank-3{
+  background: linear-gradient(
+    90deg,
+    rgba(254,204,6,0.80),
+    rgba(246,255,67,0.30),
+    transparent
+  ) !important;
+}
+
+/* TOP 3 rank-pill “medalja” fill */
+.club-lb-table tbody tr.rank-1 .rank-pill{
+  background: linear-gradient(180deg, rgba(30,170,20,0.90), rgba(109,215,60,0.90)) !important;
+  color: #0f2436 !important;
+  border: none !important;
+  box-shadow: 0 6px 14px rgba(7,131,26,0.45) !important;
+}
+.club-lb-table tbody tr.rank-2 .rank-pill{
+  background: linear-gradient(180deg, rgba(54,143,237,0.90), rgba(118,177,248,0.90)) !important;
+  color: #0f2436 !important;
+  border: none !important;
+  box-shadow: 0 6px 14px rgba(50,107,169,0.45) !important;
+}
+.club-lb-table tbody tr.rank-3 .rank-pill{
+  background: linear-gradient(180deg, rgba(248,175,50,0.85), rgba(249,156,42,0.936)) !important;
+  color: #2a1a00 !important;
+  border: none !important;
+  box-shadow: 0 6px 14px rgba(183,50,6,0.45) !important;
+}
+
+
+.club-lb-table tbody tr.rank-1:hover,
+.club-lb-table tbody tr.rank-2:hover,
+.club-lb-table tbody tr.rank-3:hover {
+  filter: brightness(1.05);
+}
+
+
+
+/* =========================
+   CHAT MODAL
+========================= */
+.chat-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: fadeIn 0.3s ease;
+  padding: 1rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.chat-modal-content {
+  width: 100%;
+  max-width: 1100px;
+  height: 85vh;
+  max-height: 800px;
+  animation: slideUp 0.3s ease;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .chat-modal-content {
+    width: 100%;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .chat-modal-overlay {
+    padding: 0;
+  }
+}
+
+app-club-badges {
+  margin-top: 0.75rem;
+  display: block;
+}
+
+.badges-accordion {
+  margin: 12px 0;
+}
+
+.badges-panel {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-soft);
+  background-color: transparent; /* nema zelenog fill-a */
+}
+
+/* HEADER – ostaje u zelenkastoj Explorer paleti */
+.badges-panel ::ng-deep .mat-expansion-panel-header {
+  padding: 0.6rem 1rem;
+  background-color: var(--color-bg-alt);
+}
+
+.badges-panel ::ng-deep .mat-expansion-panel-header-title,
+.badges-panel ::ng-deep .mat-expansion-panel-header-description {
+  color: var(--color-text-light);
+  font-weight: 700;
+}
+
+/* BODY – KREM kad je otvoreno */
+.badges-panel.mat-expanded ::ng-deep .mat-expansion-panel-body {
+  background-color: var(--color-card); /* KREM */
+  color: var(--color-text-dark);
+  padding: 0.9rem 1rem 1.1rem;
+}
+
+/* razdvajanje header/body */
+.badges-panel.mat-expanded ::ng-deep .mat-expansion-panel-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+

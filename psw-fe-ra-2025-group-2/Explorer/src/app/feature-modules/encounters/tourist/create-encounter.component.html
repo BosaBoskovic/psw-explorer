@@ -1,0 +1,211 @@
+<section class="progress-wrap" *ngIf="!loading && progress as p">
+  <div class="progress-card">
+    <div class="progress-head">
+      <div class="progress-title">YOUR PROGRESS IN CHALLENGES</div>
+      <span class="chip" [ngClass]="canCreate ? 'chip-ok' : 'chip-warn'">
+        {{ canCreate ? 'UNLOCKED' : 'LOCKED' }}
+      </span>
+    </div>
+    <div class="progress-body">
+      <div class="metric">
+        <div class="metric-label">LEVEL</div>
+        <div class="metric-value">{{ p.level }}</div>
+        <div class="metric-sub">XP</div>
+        <div class="xp-value">{{ p.totalXp }}</div>
+      </div>
+      <div class="status" [ngClass]="canCreate ? 'status-ok' : 'status-warn'">
+        <div class="status-title">
+          {{ canCreate ? "You can create encounters." : "You can't create encounters yet." }}
+        </div>
+        <div class="status-text" *ngIf="!canCreate">
+          Reach <b>Level {{ requiredLevel }}</b> to unlock creating encounters.
+        </div>
+        <div class="status-text" *ngIf="canCreate">
+          Enjoy perks of being level 10 and above!
+        </div>
+      </div>
+    </div>
+
+    <!-- Rewards/Coupons Button Section -->
+    <div class="rewards-actions">
+      <button 
+        mat-raised-button 
+        class="rewards-btn"
+        (click)="navigateToRewards()"
+        matTooltip="View your discount coupons and rewards">
+        <mat-icon>card_giftcard</mat-icon>
+        My Rewards & Coupons
+      </button>
+
+      <button 
+        mat-stroked-button 
+        class="info-btn"
+        (click)="navigateToRewardsInfo()"
+        matTooltip="Learn about level rewards system">
+        <mat-icon>emoji_events</mat-icon>
+        Level Rewards Info
+      </button>
+    </div>
+  </div>
+</section>
+
+
+<div *ngIf="loading" class="loading">Loading...</div>
+<div *ngIf="!loading && errorMsg" class="error">{{ errorMsg }}</div>
+
+<div class="content-container" *ngIf="!loading && progress as p">
+
+  <div *ngIf="successMsg" class="success-message">{{ successMsg }}</div>
+
+  <div *ngIf="!canCreate" class="blocked-card">
+    <mat-icon>lock</mat-icon>
+    <h3>Feature Locked</h3>
+    <p>Complete encounters on the challenges map to earn XP and level up.</p>
+  </div>
+
+  <form *ngIf="canCreate" [formGroup]="form" (ngSubmit)="submit()">
+
+    <mat-card class="page-card main-segment">
+      <div class="segment-header">
+        <mat-icon>edit_location</mat-icon>
+        <h2>Create Encounter</h2>
+      </div>
+      
+      <mat-card-content>
+        <section class="section-card">
+          <div class="section-title">Basic information</div>
+          <div class="grid">
+            <mat-form-field appearance="fill" class="full">
+              <mat-label>Name</mat-label>
+              <input matInput formControlName="name" type="text" />
+              <mat-error *ngIf="form.get('name')?.touched && form.get('name')?.invalid">Required (min 3 chars).</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill" class="full">
+              <mat-label>Description</mat-label>
+              <textarea matInput rows="4" formControlName="description"></textarea>
+              <mat-error *ngIf="form.get('description')?.touched && form.get('description')?.invalid">Required (min 5 chars).</mat-error>
+            </mat-form-field>
+
+            <div class="row">
+              <mat-form-field appearance="fill" class="half">
+                <mat-label>Type</mat-label>
+                <mat-select formControlName="type">
+                  <mat-option value="Social">Social</mat-option>
+                  <mat-option value="Location">Hidden Location</mat-option>
+                  <mat-option value="Miscellaneous">Miscellaneous</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="fill" class="half">
+                <mat-label>XP reward</mat-label>
+                <input matInput type="number" min="1" formControlName="xp" />
+              </mat-form-field>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-title">Encounter location</div>
+          <div class="map-container">
+            <label>Click on the map to choose the encounter location:</label>
+            <xp-map #mainMap [objects]="points" (pointSelected)="onMapClick($event)" [autoFitBounds]="false"></xp-map>
+          </div>
+          <div class="coordinates" *ngIf="form.value.latitude">
+            Selected: {{ form.value.latitude | number:'1.4-4' }}, {{ form.value.longitude | number:'1.4-4' }}
+          </div>
+        </section>
+
+        <section class="section-card" *ngIf="form.value.type === 'Social'">
+          <div class="section-title">Social settings</div>
+          <div class="grid">
+            <mat-form-field appearance="fill" class="half">
+              <mat-label>Required people</mat-label>
+              <input matInput type="number" formControlName="requiredPeople" />
+            </mat-form-field>
+            <mat-form-field appearance="fill" class="half">
+              <mat-label>Range (m)</mat-label>
+              <input matInput type="number" formControlName="range" />
+            </mat-form-field>
+          </div>
+        </section>
+
+        <section class="section-card" *ngIf="form.value.type === 'Location'">
+          <div class="section-title">Hidden Location details</div>
+          <mat-form-field appearance="fill" class="half">
+            <mat-label>Range (m)</mat-label>
+            <input matInput type="number" formControlName="distanceTreshold" />
+          </mat-form-field>
+          
+          <div class="upload-wrap">
+             <div class="dropzone" (click)="triggerFilePicker()">
+                <div *ngIf="!displayedImageUrl" class="dropzone-content">
+                    <button mat-stroked-button type="button">Upload Image</button>
+                </div>
+                <img *ngIf="displayedImageUrl" [src]="displayedImageUrl" class="preview-img"/>
+                <input #fileInput class="hidden-file-input" type="file" (change)="onImageSelected($event)" accept="image/*"/>
+             </div>
+          </div>
+
+          <div class="map-container" style="margin-top: 15px;">
+            <label>Mark photo location:</label>
+            <xp-map #imageMap [objects]="imagePoints" (pointSelected)="onImageMapClick($event)" [autoFitBounds]="false"></xp-map>
+          </div>
+        </section>
+
+      </mat-card-content>
+    </mat-card>
+
+    <div class="reward-separator" *ngIf="p.level >= 20">
+        <span>BONUS FEATURES UNLOCKED</span>
+    </div>
+
+    <mat-card class="reward-card tour-reward" *ngIf="p.level >= 20">
+      <div class="reward-content">
+        <h3 class="tour-title">
+            <mat-icon>map</mat-icon> Recommend a Tour
+        </h3>
+        <p>Since you are a <b>Level 20+</b> expert, you can recommend one of your tours.</p>
+        
+        <mat-form-field appearance="fill" class="full">
+          <mat-label>Select your tour</mat-label>
+          <mat-select formControlName="favoriteTourId">
+            <mat-option [value]="null">-- No recommendation --</mat-option>
+            <mat-option *ngFor="let tour of myTours" [value]="tour.id">
+              {{ tour.name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </mat-card>
+
+    <mat-card class="reward-card blog-reward" *ngIf="p.level >= 30">
+      <div class="reward-content">
+        <h3 class="blog-title">
+            <mat-icon>article</mat-icon> Share a Story
+        </h3>
+        <p><b>Level 30+ Master!</b> You can link one of your blog posts as a reward.</p>
+        
+        <mat-form-field appearance="fill" class="full">
+          <mat-label>Select your blog post</mat-label>
+          <mat-select formControlName="favoriteBlogId">
+            <mat-option [value]="null">-- No recommendation --</mat-option>
+            <mat-option *ngFor="let blog of myBlogs" [value]="blog.id">
+              {{ blog.title }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </mat-card>
+
+    <div class="actions-bar">
+      <button mat-raised-button color="primary" class="save-btn"
+              type="submit"
+              [disabled]="submitting || form.invalid || (form.value.type === 'Location' && !hasImageForLocation())">
+        <mat-icon>save</mat-icon>
+        {{ submitting ? 'CREATING...' : 'CREATE ENCOUNTER' }}
+      </button>
+    </div>
+
+  </form>
+</div>

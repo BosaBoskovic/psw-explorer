@@ -1,0 +1,69 @@
+<div class="notifications-container">
+  <div class="header">
+    <h2>
+      <mat-icon>notifications</mat-icon>
+      Notifications
+      <span *ngIf="unreadCount > 0" class="unread-badge">{{ unreadCount }}</span>
+    </h2>
+    <div class="header-actions">
+      <button 
+        mat-button 
+        *ngIf="unreadCount > 0"
+        (click)="markAllAsRead()"
+        matTooltip="Mark all as read">
+        <mat-icon>done_all</mat-icon>
+        Mark all as read
+      </button>
+      <button 
+        mat-icon-button 
+        (click)="loadNotifications()" 
+        matTooltip="Refresh">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner></mat-spinner>
+    <p>Loading notifications...</p>
+  </div>
+
+  <div *ngIf="errorMessage && !isLoading" class="error-container">
+    <mat-icon>error</mat-icon>
+    <p>{{ errorMessage }}</p>
+    <button mat-raised-button color="primary" (click)="loadNotifications()">
+      Try again
+    </button>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && notifications.length === 0" class="no-notifications">
+    <mat-icon>notifications_none</mat-icon>
+    <p>You have no notifications.</p>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && notifications.length > 0" class="notifications-list">
+    <mat-card 
+      *ngFor="let notification of notifications"
+      class="notification-card"
+      [class.unread]="!notification.isRead"
+      [ngClass]="getNotificationClass(notification.type)"
+      (click)="markAsRead(notification)">
+      
+      <div class="notification-content">
+        <div class="notification-icon">
+          <mat-icon>{{ getNotificationIcon(notification.type) }}</mat-icon>
+        </div>
+        
+        <div class="notification-body">
+          <h3 class="notification-title">
+            {{ notification.title }}
+            <span *ngIf="!notification.isRead" class="new-badge">NEW</span>
+          </h3>
+          <p class="notification-message">{{ notification.message }}</p>
+          <span class="notification-date">{{ formatDate(notification.createdAt) }}</span>
+        </div>
+      </div>
+
+    </mat-card>
+  </div>
+</div>

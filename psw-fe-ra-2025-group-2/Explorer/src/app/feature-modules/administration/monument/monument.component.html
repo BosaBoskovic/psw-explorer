@@ -1,0 +1,103 @@
+
+<div class="monument-page">
+  <div class="monument-header equipment-header">
+    <h1>Monuments</h1>
+    <button mat-raised-button class="equipment-add-btn" (click)="onAddClicked()" aria-label="Add Monument" matTooltip="Add Monument" style="margin-left: auto;">
+      <mat-icon>add</mat-icon> Add Monument
+    </button>
+  </div>
+  <section class="section monument-container">
+
+  <div class="content-section">
+    <div class="list-section">
+      <table *ngIf="monuments.length > 0">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Year</th>
+            <th>Status</th>
+            <th>Latitude</th>
+            <th>Longitude</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let monument of monuments">
+            <td>{{ monument.name }}</td>
+            <td>{{ monument.description }}</td>
+            <td>{{ monument.yearOfCreation }}.</td>
+            <td>
+              <span
+                [ngClass]="
+                  monument.state === 'ACTIVE'
+                    ? 'status-active'
+                    : 'status-inactive'
+                "
+              >
+                {{ monument.state | titlecase }}
+              </span>
+            </td>
+            <td>{{ monument.latitude | number:'1.6-6' }}</td>
+            <td>{{ monument.longitude | number:'1.6-6' }}</td>
+            <td>
+              <div class="action-buttons">
+                <button
+                  mat-icon-button
+                  class="icon-btn"
+                  matTooltip="Edit"
+                  (click)="onEditClicked(monument)"
+                >
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button
+                  mat-icon-button
+                  class="icon-btn danger"
+                  matTooltip="Delete"
+                  (click)="deleteMonument(monument.id || 0)"
+                >
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="empty-state" *ngIf="monuments.length === 0">
+        <mat-icon>location_off</mat-icon>
+        <p>No monuments found. Click "Add Monument" to create one.</p>
+      </div>
+    </div>
+
+    <div class="map-section">
+      <h3>Monument Locations</h3>
+      <xp-map
+        [objects]="mapPoints"
+        [enableRouting]="false"
+        [readonly]="true"
+        [autoFitBounds]="true"
+        [zoom]="13"
+      >
+      </xp-map>
+    </div>
+  </div>
+  </section>
+
+<div
+  class="form-overlay"
+  *ngIf="shouldRenderMonumentForm"
+  (click)="shouldRenderMonumentForm = false"
+>
+  <div class="form-wrapper" (click)="$event.stopPropagation()">
+    <button mat-icon-button class="back-btn" (click)="shouldRenderMonumentForm = false" aria-label="Back" style="position: absolute; top: 16px; left: 16px; z-index: 10; background: var(--color-bg-alt);">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <xp-monument-form
+      [shouldEdit]="shouldEdit"
+      [monument]="selectedMonument || {}"
+      (monumentUpdated)="onFormCompleted()"
+    >
+    </xp-monument-form>
+  </div>
+</div>

@@ -1,0 +1,97 @@
+<div id="touristObjects">
+  <div class="tourist-objects-header">
+    <h1>Tourist Objects</h1>
+    <button mat-raised-button color="primary" (click)="onAddClicked()">
+      <mat-icon>add</mat-icon> Add New Object
+    </button>
+  </div>
+
+  <div id="tourist-object-details">
+    <div class="table-container">
+      <table class="mat-elevation-z8">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Latitude</th>
+            <th>Longitude</th>
+            <th>Category</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let obj of touristObjects">
+            <td>{{ obj.name }}</td>
+            <td>{{ obj.latitude }}</td>
+            <td>{{ obj.longitude }}</td>
+            <td>{{ getCategoryLabel(obj.category) }}</td>
+            <td>
+              <button
+                mat-icon-button
+                class="icon-btn"
+                matTooltip="View on Map"
+                (click)="onViewLocation(obj)">
+                <mat-icon>location_on</mat-icon>
+              </button>
+
+              <button
+                mat-icon-button
+                class="icon-btn"
+                matTooltip="Edit"
+                (click)="onEditClicked(obj)">
+                <mat-icon>edit</mat-icon>
+              </button>
+
+              <button
+                mat-icon-button
+                class="icon-btn danger"
+                matTooltip="Delete"
+                (click)="deleteObject(obj.id || 0)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="touristObjects.length === 0" class="empty-state">
+        <p>No tourist objects found. Click "Add New Object" to create one.</p>
+      </div>
+
+    </div>
+
+    <xp-tourist-object-form
+      *ngIf="showForm"
+      [touristObject]="selectedObject"
+      [isEditMode]="isEditing"
+      (formCompleted)="onFormCompleted()">
+    </xp-tourist-object-form>
+  </div>
+
+  <div *ngIf="showMapView" class="map-view-overlay" (click)="closeMapView()">
+    <div class="map-view-container" (click)="$event.stopPropagation()">
+      <div class="map-view-header">
+        <h3>{{ selectedObjectForMap?.name }} - Location</h3>
+        <button mat-icon-button class="icon-btn" (click)="closeMapView()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      <div class="map-view-body">
+        <xp-map
+          [objects]="getMapPoints()"
+          [enableRouting]="false"
+          [readonly]="true"
+          [autoFitBounds]="false"
+          [centerLat]="selectedObjectForMap?.latitude || 45.2396"
+          [centerLng]="selectedObjectForMap?.longitude || 19.8227"
+          [zoom]="15">
+        </xp-map>
+        <div class="map-info">
+          <p><strong>Category:</strong> {{ getCategoryLabel(selectedObjectForMap?.category || '') }}</p>
+          <p><strong>Latitude:</strong> {{ selectedObjectForMap?.latitude }}</p>
+          <p><strong>Longitude:</strong> {{ selectedObjectForMap?.longitude }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,105 @@
+<div class="container">
+  <h1>Encounters Management</h1>
+
+  <div class="actions">
+    <button mat-raised-button color="primary" (click)="addEncounter()">
+      <mat-icon>add</mat-icon> Create Encounter
+    </button>
+  </div>
+
+  <table mat-table [dataSource]="data" class="mat-elevation-z8">
+    
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef> Name </th>
+      <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="description">
+      <th mat-header-cell *matHeaderCellDef> Description </th>
+      <td mat-cell *matCellDef="let element"> {{element.description}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="xp">
+      <th mat-header-cell *matHeaderCellDef> XP </th>
+      <td mat-cell *matCellDef="let element"> 
+        <span class="xp-value">{{element.XP}}</span> 
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="type">
+      <th mat-header-cell *matHeaderCellDef> Type </th>
+      <td mat-cell *matCellDef="let element"> {{element.type}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef> Status </th>
+      <td mat-cell *matCellDef="let element"> 
+        <span class="status-tag"
+              [ngClass]="{
+                'active': element.state === 'Active',
+                'draft': element.state === 'Draft',
+                'archived': element.state === 'Archived'
+              }">
+          {{element.state}}
+        </span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Actions </th>
+      <td mat-cell *matCellDef="let element">
+
+        <button *ngIf="element.state === 'Archived'" 
+                class="action-btn btn-activate" 
+                (click)="activate(element)">
+            Reactivate
+        </button>
+
+        <button *ngIf="element.state === 'Draft'" 
+                class="action-btn btn-activate" 
+                (click)="activate(element)">
+            Activate
+        </button>
+
+        <button *ngIf="element.state === 'Active'" 
+                class="action-btn btn-archive" 
+                (click)="archive(element)">
+            Archive
+        </button>
+
+        <div class="icon-group" *ngIf="element.state === 'Draft'">
+            <button mat-icon-button 
+                    class="table-icon button-edit" 
+                    (click)="editEncounter(element)" 
+                    matTooltip="Edit">
+              <mat-icon>edit</mat-icon>
+            </button>
+            
+            <button mat-icon-button 
+                    class="table-icon button-delete" 
+                    (click)="deleteEncounter(element)" 
+                    matTooltip="Delete">
+              <mat-icon>delete</mat-icon>
+            </button>
+        </div>
+
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"
+        [class.expanded-row]="row.state === 'Draft'">
+    </tr>
+
+  </table>
+
+  <div class="form-section" *ngIf="shouldRenderForm">
+    <h2>{{shouldEdit ? 'Edit' : 'Create'}} Encounter</h2>
+    <xp-encounter-form 
+      [shouldEdit]="shouldEdit" 
+      [encounter]="selectedEncounter" 
+      (encounterUpdated)="onFormUpdated()">
+    </xp-encounter-form>
+  </div>
+</div>

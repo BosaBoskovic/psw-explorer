@@ -1,0 +1,88 @@
+<div 
+  *ngIf="isVisible && currentTooltip"
+  class="tooltip-overlay"
+  [@fadeIn]>
+  
+  <div 
+    #tooltipElement
+    class="tooltip-card"
+    [style.top]="position.top"
+    [style.left]="position.left"
+    [@slideIn]>
+    
+    <!-- Close Button -->
+    <button class="tooltip-close" (click)="onDismiss()">
+      <mat-icon>close</mat-icon>
+    </button>
+
+    <!-- Illustration -->
+    <div class="tooltip-illustration" *ngIf="currentTooltip.illustration">
+      <ng-container [ngSwitch]="currentTooltip.illustration">
+        <!-- Backpack -->
+        <svg *ngSwitchCase="'backpack'" viewBox="0 0 100 100" class="tooltip-icon">
+          <rect x="30" y="35" width="40" height="45" rx="5" fill="#C46332"/>
+          <path d="M 40 35 L 40 25 L 60 25 L 60 35" stroke="#1F3A2C" stroke-width="3" fill="none"/>
+          <circle cx="50" cy="55" r="6" fill="#F4EEDC"/>
+          <line x1="35" y1="50" x2="65" y2="50" stroke="#1F3A2C" stroke-width="2"/>
+        </svg>
+
+        <!-- Map -->
+        <svg *ngSwitchCase="'map'" viewBox="0 0 100 100" class="tooltip-icon">
+          <rect x="20" y="30" width="60" height="45" rx="3" fill="none" stroke="#C46332" stroke-width="3"/>
+          <line x1="28" y1="42" x2="50" y2="42" stroke="#1F3A2C" stroke-width="2"/>
+          <line x1="28" y1="52" x2="65" y2="52" stroke="#1F3A2C" stroke-width="2"/>
+          <line x1="28" y1="62" x2="55" y2="62" stroke="#1F3A2C" stroke-width="2"/>
+          <circle cx="70" cy="45" r="8" fill="#7DB89A"/>
+        </svg>
+
+        <!-- Mountain -->
+        <svg *ngSwitchCase="'mountain'" viewBox="0 0 100 100" class="tooltip-icon">
+          <path d="M 20 75 L 50 25 L 80 75 Z" fill="#2F4B3A"/>
+          <path d="M 50 25 L 45 35 L 55 35 Z" fill="#F4EEDC"/>
+          <circle cx="75" cy="35" r="10" fill="#C46332" opacity="0.7"/>
+        </svg>
+
+        <!-- Compass -->
+        <svg *ngSwitchCase="'compass'" viewBox="0 0 100 100" class="tooltip-icon">
+          <circle cx="50" cy="50" r="25" fill="none" stroke="#C46332" stroke-width="3"/>
+          <path d="M 50 30 L 54 45 L 50 50 L 46 45 Z" fill="#1F3A2C"/>
+          <path d="M 50 70 L 46 55 L 50 50 L 54 55 Z" fill="#7DB89A"/>
+        </svg>
+
+        <!-- Cart -->
+        <svg *ngSwitchCase="'cart'" viewBox="0 0 100 100" class="tooltip-icon">
+          <path d="M 25 30 L 30 60 L 70 60 L 75 30 Z" fill="none" stroke="#C46332" stroke-width="3"/>
+          <circle cx="40" cy="70" r="5" fill="#1F3A2C"/>
+          <circle cx="60" cy="70" r="5" fill="#1F3A2C"/>
+          <line x1="20" y1="30" x2="25" y2="30" stroke="#C46332" stroke-width="3"/>
+        </svg>
+
+        <!-- Message -->
+        <svg *ngSwitchCase="'message'" viewBox="0 0 100 100" class="tooltip-icon">
+          <rect x="20" y="30" width="60" height="40" rx="5" fill="none" stroke="#C46332" stroke-width="3"/>
+          <path d="M 40 70 L 50 78 L 60 70" fill="#C46332"/>
+          <line x1="30" y1="45" x2="70" y2="45" stroke="#1F3A2C" stroke-width="2"/>
+          <line x1="30" y1="55" x2="60" y2="55" stroke="#1F3A2C" stroke-width="2"/>
+        </svg>
+      </ng-container>
+    </div>
+
+    <!-- Content -->
+    <div class="tooltip-content">
+      <h3 class="tooltip-title">{{ currentTooltip.title }}</h3>
+      <p class="tooltip-message">{{ currentTooltip.message }}</p>
+    </div>
+
+    <!-- Action Button -->
+    <button 
+      *ngIf="currentTooltip.actionButton"
+      class="tooltip-action"
+      mat-raised-button
+      (click)="onAction()">
+      {{ currentTooltip.actionButton.text }}
+    </button>
+
+    <!-- Arrow Pointer -->
+    <div class="tooltip-arrow" [class]="'arrow-' + currentTooltip.position"></div>
+  </div>
+</div>

@@ -1,0 +1,487 @@
+.emergency-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  min-height: calc(100vh - 80px);
+  background: linear-gradient(180deg, #1F3A2C 0%, #1B3327 100%);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--color-bg-alt);
+  padding: 1.2rem 1.5rem;
+  border-radius: 18px;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.header h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-olive);
+}
+
+.header .meta {
+  color: var(--color-text-light);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+}
+
+.meta-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.simulator-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  transform: translateY(0);
+}
+
+.simulator-btn:hover {
+  background: #b15528;
+}
+
+.simulator-btn mat-icon {
+  font-size: 20px;
+  line-height: 20px;
+}
+
+.translate-header-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+}
+.translate-header-btn:hover { background: rgba(255,255,255,0.1); }
+.translate-header-btn mat-icon { font-size: 20px; }
+
+.meta-country {
+  color: var(--color-text-light);
+  font-weight: 700;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 32px;
+  row-gap: 20px;
+}
+
+.card {
+  background: var(--color-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  padding: 1rem;
+}
+
+.card.full {
+  grid-column: 1 / -1;
+}
+
+.card h3 {
+  text-align: center;
+  margin: 0 0 12px 0;
+  padding: 0.6rem 0.8rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text-light);
+  background-color: var(--color-accent);
+  border-radius: 8px;
+}
+
+.empty {
+  color: #777;
+  font-style: italic;
+  padding: 1rem 0;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.col.name {
+  font-weight: 600;
+}
+
+.address {
+  font-size: 0.95rem;
+}
+
+.address a {
+  color: var(--color-olive);
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+/* Inline item layout for emergency lists */
+.item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(0,0,0,0.04);
+}
+
+.item-row:last-child {
+  border-bottom: none;
+}
+
+.item-row .left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.item-row .name {
+  font-weight: 700;
+  color: #0f2317;
+}
+
+.address-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #2f3f34;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 56ch;
+}
+
+.address-inline .address-text {
+  display: inline-block;
+  opacity: 0.85;
+}
+
+.map-btn.sm {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  background: transparent;
+  color: #0f2317;
+}
+
+.map-btn.sm mat-icon { font-size: 18px; }
+
+.item-row .right {
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.item-row .right a {
+  color: var(--color-accent);
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+@media (max-width: 860px) {
+  .item-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .address-inline { white-space: normal; max-width: 100%; }
+  .item-row .right { text-align: left; }
+}
+
+/* ensure phone links and address links share same visible styling */
+.col.phone a,
+.address a {
+  color: var(--color-accent);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.instructions {
+  white-space: pre-wrap;
+  padding: 1rem;
+}
+
+.disclaimer {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+  background: var(--color-bg-alt);
+  padding: 0.8rem;
+  border-radius: 8px;
+}
+
+.state.loading,
+.state.error {
+  padding: 1rem;
+  text-align: center;
+}
+
+.contact {
+  margin-top: 6px;
+  font-size: 0.9rem;
+}
+
+.contact a {
+  color: var(--color-accent);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ===== Default select styling (used in header too) ===== */
+.country-select {
+  background-color: var(--color-bg-alt);
+  color: var(--color-text-light);
+  border: none;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.country-select:focus {
+  outline: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== Translator styling (match app look) ===== */
+.translator-card {
+  padding: 0.8rem 1rem;
+  background: var(--color-card);
+  border-radius: var(--radius-md);
+}
+
+.translator-container {
+  display: block;
+  padding: 12px 0;
+  background: transparent;
+  color: var(--color-text-dark);
+}
+
+.translator-container label {
+  color: var(--color-text-dark);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.translator-container .country-select,
+.translator-container select {
+  background: #ffffff !important;
+  color: var(--color-text-dark) !important;
+  border: 1px solid rgba(47,79,63,0.06) !important;
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  text-transform: none;
+  box-shadow: inset 0 1px 0 rgba(0,0,0,0.03);
+}
+
+.translator-container select:focus,
+.translator-container .country-select:focus {
+  outline: none;
+  box-shadow: 0 8px 22px rgba(11,24,18,0.08);
+}
+
+.translator-container textarea {
+  background: #ffffff !important;
+  color: var(--color-text-dark) !important;
+  border: 1px solid rgba(47,79,63,0.06) !important;
+  border-radius: 10px;
+  padding: 0.8rem;
+  font-size: 0.95rem;
+  resize: vertical;
+  min-height: 120px;
+  box-shadow: inset 0 1px 0 rgba(0,0,0,0.03);
+}
+
+.translator-layout .translate-btn {
+  min-width: 140px;
+  background: linear-gradient(180deg,#c86532,#b15528);
+  color: #ffffff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+}
+
+.translator-layout .translate-btn:hover {
+  filter: brightness(0.96);
+}
+
+.translator-container .hint {
+  color: rgba(255,255,255,0.85);
+}
+
+/* ===================================================================== */
+/* ============================ TRANSLATOR ============================= */
+/* ===================================================================== */
+
+/* malo odmakni translator od Instructions kartice */
+.translator-card {
+  margin-top: 18px;
+}
+
+/* Layout: output počinje u ravni sa Category i završava se sa Phrase/Input */
+.translator-layout {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-areas:
+    "from     action   to"
+    "category action   output"
+    "phrase   action   output";
+  gap: 14px 16px;
+  align-items: start;
+}
+
+.translator-layout .from { grid-area: from; }
+.translator-layout .to { grid-area: to; }
+.translator-layout .category { grid-area: category; }
+.translator-layout .phrase { grid-area: phrase; }
+.translator-layout .output { grid-area: output; }
+
+/* action column */
+.translator-layout .action {
+  grid-area: action;
+  display: flex;
+  justify-content: center;
+  /* da dugme bude u ravni sa Category */
+  align-items: flex-start;
+  padding-top: 34px; /* fino poravnanje sa Category redom */
+}
+
+.translator-layout .cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Labels */
+.translator-container label {
+  color: #1f2d1f;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* Translator fields readable (white), without affecting header select */
+.translator-container .country-select,
+.translator-container select,
+.translator-container textarea {
+  background: #ffffff !important;
+  color: #1f2d1f !important;
+  border: 2px solid #2f4f3f !important;
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  text-transform: none;
+}
+
+.translator-container select option {
+  background: #ffffff;
+  color: #1f2d1f;
+}
+
+/* Output box: rasteže se kroz 2 reda (Category + Phrase) */
+.translator-layout .output {
+  height: 100%;
+}
+
+.translator-layout .output textarea {
+  height: 100%;
+  min-height: 128px;  /* daje “meso” čak i ako content mali */
+  resize: vertical;
+}
+
+/* Phrase select malo viši */
+.translator-layout .phrase select {
+  min-height: 44px;
+}
+
+/* Translate button orange */
+.translator-layout .translate-btn {
+  min-width: 140px;
+  background: #c86532;
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+}
+
+.translator-layout .translate-btn:hover {
+  background: #b15528;
+}
+
+.translator-layout .translate-btn:disabled {
+  background: #d7a58b;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* hint */
+.translator-container .hint {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #b15528;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .translator-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "from"
+      "to"
+      "category"
+      "phrase"
+      "action"
+      "output";
+  }
+
+  .translator-layout .action {
+    justify-content: flex-end;
+    align-items: center;
+    padding-top: 0;
+  }
+
+  .translator-layout .output textarea {
+    height: auto;
+    min-height: 140px;
+  }
+}

@@ -1,0 +1,61 @@
+<div class="equipment-page">
+  <div class="equipment-header" style="display: flex; align-items: center; justify-content: space-between;">
+    <h1>Equipment</h1>
+    <button
+      mat-raised-button
+      class="equipment-add-btn"
+      aria-label="Add Equipment"
+      matTooltip="Add Equipment"
+      (click)="onAddClicked()"
+      style="margin-left: auto;">
+      <mat-icon>add</mat-icon> Add Equipment
+    </button>
+  </div>
+  <div class="container">
+    <div class="box">
+      <h3>All Equipment</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let eq of equipment">
+            <td>{{ eq.name }}</td>
+            <td>{{ eq.description }}</td>
+            <td>
+              <button
+                mat-icon-button
+                class="icon-btn danger"
+                (click)="deleteEquipment(eq.id || 0)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+            <td>
+              <button
+                mat-icon-button
+                class="icon-btn"
+                (click)="onEditClicked(eq)">
+                <mat-icon>edit</mat-icon>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box">
+      <h3>Add / Edit Equipment</h3>
+      <xp-equipment-form
+        *ngIf="shouldRenderEquipmentForm"
+        [shouldEdit]="shouldEdit"
+        [equipment]="selectedEquipment"
+        (equimpentUpdated)="getEquipment()">
+      </xp-equipment-form>
+    </div>
+  </div>
+</div>
+ 

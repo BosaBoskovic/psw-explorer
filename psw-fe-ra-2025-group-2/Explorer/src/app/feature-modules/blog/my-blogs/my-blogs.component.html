@@ -1,0 +1,71 @@
+<div class="my-blogs-container">
+  <div class="my-blogs-header">
+    <h1>Blogs</h1>
+    <button color="primary" mat-raised-button [routerLink]="['/create-blog']" (click)="onCreateClick()">
+      <mat-icon>add</mat-icon> Create Blog
+    </button>
+  </div>
+  
+  <div class="filter-section">
+    <div class="filter-buttons">
+      <button 
+        mat-raised-button
+        [class.active]="selectedFilter === 'all'"
+        (click)="setFilter('all')">
+        All Blogs
+      </button>
+      <button 
+        mat-raised-button
+        [class.active]="selectedFilter === 'my'"
+        (click)="setFilter('my')">
+        My Blogs
+      </button>
+      <button 
+        mat-raised-button
+        [class.active]="selectedFilter === 'others'"
+        (click)="setFilter('others')">
+        Others' Blogs
+      </button>
+      <button 
+    mat-raised-button
+    [class.active]="selectedFilter === 'draft'"
+    (click)="setFilter('draft')">
+    <mat-icon>edit</mat-icon> Draft
+    </button>
+      <button 
+        mat-raised-button
+        [class.active]="selectedFilter === 'active'"
+        (click)="setFilter('active')">
+        <mat-icon>local_fire_department</mat-icon> Active
+      </button>
+      <button 
+        mat-raised-button
+        [class.active]="selectedFilter === 'popular'"
+        (click)="setFilter('popular')">
+        <mat-icon>star</mat-icon> Popular
+      </button>
+    </div>
+    
+    
+
+  </div>
+  
+  <div class="results-info">
+    <p>Showing {{ filteredBlogs.length }} blog(s)</p>
+  </div>
+  
+  <div *ngIf="filteredBlogs.length === 0" class="no-blogs">
+    <p>No blogs found.</p>
+  </div>
+  
+  <div class="blogs-grid">
+    <div *ngFor="let blog of filteredBlogs">
+      <app-blog-item 
+        [blog]="blog" 
+        [showActions]="true"
+        (blogUpdated)="onBlogUpdated()">
+      </app-blog-item>
+    </div>
+  </div>
+</div>
+

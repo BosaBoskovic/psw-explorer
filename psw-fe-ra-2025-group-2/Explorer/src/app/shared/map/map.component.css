@@ -1,0 +1,117 @@
+.map-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.map-frame {
+  position: relative;
+  
+  /* IZMENA 1: Sklanjamo plavi okvir jer sad imamo narandžasti u parentu */
+  border: none; 
+  border-radius: 0; /* Neka parent (encounter-map) odlučuje o zaobljenju */
+  
+  overflow: hidden;
+  
+  /* IZMENA 2: Sklanjamo senku jer parent već ima senku */
+  box-shadow: none; 
+  
+  /* IZMENA 3: KLJUČNO! Umesto 600px stavljamo 100% */
+  height: 100%; 
+}
+
+/* Use attribute selector instead of ID to match all map divs */
+.map-frame > div[id^="map-"] {
+  height: 100%;
+  width: 100%;
+}
+
+/* Ensure Leaflet container takes full height */
+:host ::ng-deep .leaflet-container {
+  height: 100%;
+  width: 100%;
+}
+
+/* ... Ostatak koda za panele i dugmiće ostavi isti ... */
+.route-info-panel {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: white;
+  border-radius: 8px;
+  padding: 12px 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  min-width: 200px;
+}
+
+.route-info-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.route-metric {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.route-metric mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  color: #3f51b5;
+}
+
+.metric-label {
+  font-weight: 500;
+  color: #666;
+}
+
+.metric-value {
+  font-weight: 700;
+  color: #3f51b5;
+  margin-left: auto;
+}
+
+/* Control Buttons */
+.map-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1000;
+}
+
+.map-controls button {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.map-controls button:hover {
+  transform: scale(1.05);
+  transition: transform 0.2s ease;
+}
+
+/* Responsive - I OVDE MORAŠ DA SKLONIŠ FIKSNU VISINU */
+@media (max-width: 768px) {
+  .map-frame {
+    height: 100%; /* Bilo je 400px, stavljamo 100% da i na mobilnom prati ekran */
+  }
+
+  .route-info-panel {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    min-width: auto;
+  }
+
+  .map-controls {
+    bottom: 10px;
+    right: 10px;
+    flex-direction: row;
+  }
+}

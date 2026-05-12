@@ -1,0 +1,183 @@
+<div class="help-overlay" *ngIf="isOpen" (click)="close()">
+  <div class="help-modal" (click)="$event.stopPropagation()">
+
+    <!-- Header -->
+    <header class="help-header">
+      <div class="header-left">
+        <div class="mascot">🧭</div>
+        <div>
+          <h2>Help Center</h2>
+          <p>Your guide through the app</p>
+        </div>
+      </div>
+
+      <button mat-icon-button class="close-btn" (click)="close()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </header>
+
+    <div class="help-body">
+
+      <!-- Interactive Guide -->
+      <div class="feature-card">
+        <div class="feature-left">
+          <mat-icon class="feature-icon">info</mat-icon>
+          <div>
+            <h3>Interactive Guide</h3>
+            <p>Helpful tips while using the app</p>
+          </div>
+        </div>
+
+        <mat-slide-toggle
+          [checked]="tooltipsEnabled"
+          (change)="toggleTooltips()"
+          color="primary"
+        ></mat-slide-toggle>
+      </div>
+
+      <!-- ADMIN: ADD FAQ -->
+        <div class="admin-add-card" *ngIf="isAdmin">
+        <h3>➕ Add FAQ</h3>
+
+        <div class="admin-form">
+        <!-- Question -->
+        <input
+            type="text"
+            placeholder="Question"
+            [(ngModel)]="newFaq.question"
+        />
+
+        <!-- Answer -->
+        <textarea
+            rows="3"
+            placeholder="Answer"
+            [(ngModel)]="newFaq.answer"
+        ></textarea>
+        </div>
+        <!-- Category -->
+        <div class="category-select-wrapper">
+            <select [(ngModel)]="selectedCategory" (change)="onCategoryChange($event)">
+            <option *ngFor="let cat of allCategories" [value]="cat">
+                {{ cat }}
+            </option>
+            <option value="__new__">➕ Add new category</option>
+            </select>
+
+            <!-- New category input -->
+            <input
+            *ngIf="isAddingNewCategory"
+            type="text"
+            placeholder="New category name"
+            [(ngModel)]="newCategoryName"
+            />
+        </div>
+
+        <button mat-raised-button class="open-chat-btn" (click)="addFaq()">
+            Add FAQ
+        </button>
+        </div>
+
+
+
+      <!-- FAQ -->
+      <section *ngFor="let category of faqCategories">
+        <h3 class="category-title">
+          {{ category.name }}
+        </h3>
+
+        <div
+          class="faq-card"
+          *ngFor="let item of category.items"
+        >
+          <button class="faq-q" (click)="toggleFaq(item.id)">
+            <span>{{ item.question }}</span>
+            <mat-icon>
+              {{ expandedFaq === item.id ? 'expand_less' : 'expand_more' }}
+            </mat-icon>
+          </button>
+
+          <div class="faq-a" *ngIf="expandedFaq === item.id">
+            {{ item.answer }}
+
+            <!-- ADMIN ACTIONS -->
+            <div *ngIf="isAdmin">
+
+            <!-- VIEW MODE -->
+            <div class="admin-actions" *ngIf="editingFaqId !== item.id">
+            <button class="btn-outline"
+                    (click)="startEditFaq(item)">
+                <mat-icon>edit</mat-icon>
+                Edit
+            </button>
+
+            <button class="btn-danger"
+                    (click)="deleteFaq(item.id)">
+                <mat-icon>delete</mat-icon>
+                Delete
+            </button>
+            </div>
+            <!-- EDIT MODE -->
+            <div class="faq-edit-form" *ngIf="editingFaqId === item.id">
+
+                <input
+                type="text"
+                [(ngModel)]="editModel.question"
+                placeholder="Question"
+                />
+
+                <textarea
+                rows="3"
+                [(ngModel)]="editModel.answer"
+                placeholder="Answer"
+                ></textarea>
+
+                <div class="admin-actions">
+                <button class="btn-primary"
+                        (click)="saveEditFaq(item)">
+                    <mat-icon>check</mat-icon>
+                    Save
+                </button>
+
+                <button class="btn-ghost"
+                        (click)="cancelEdit()">
+                    Cancel
+                </button>
+                </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Support -->
+      <div class="support-card" *ngIf = "!isAdmin">
+        <h3>Need more help?</h3>
+        <p>Chat directly with our support team</p>
+
+        <button
+          mat-raised-button
+          class="open-chat-btn"
+          (click)="openSupport(); $event.stopPropagation()"
+        >
+          <mat-icon>chat</mat-icon>
+          Open chat
+        </button>
+      </div>
+
+      <div class="support-card admin-support" *ngIf = "isAdmin">
+        <h3>Support inbox</h3>
+        <p>Answer messages from users</p>
+
+        <button
+          mat-raised-button
+          class="open-chat-btn admin"
+          (click)="openAdminMessages(); $event.stopPropagation()"
+        >
+          <mat-icon>mark_chat_unread</mat-icon>
+          Open messages
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

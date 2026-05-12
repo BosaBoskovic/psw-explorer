@@ -1,0 +1,126 @@
+<div *ngIf="isLoading" class="loading">
+  Loading...
+</div>
+
+<div *ngIf="!isLoading" class="profile-card">
+  <h2>My Profile</h2>
+
+  <!-- ===== Profile header: avatar + frame + stats ===== -->
+  <div class="profile-header"  *ngIf="isTourist">
+    <div class="avatar-wrap">
+      <!-- User image (preview if exists, else placeholder circle) -->
+      <ng-container *ngIf="imagePreview; else noImage">
+        <img
+          class="avatar-img"
+          [src]="imagePreview"
+          alt="Profile picture"
+        />
+      </ng-container>
+
+      <ng-template #noImage>
+        <div class="avatar-placeholder">
+          <span class="avatar-placeholder-icon">👤</span>
+        </div>
+      </ng-template>
+
+      <!-- Base ring (always on, makes it look nice even without frame) -->
+      <div class="base-ring"></div>
+
+      <!-- Frame overlay (only when enabled and frameUrl exists) -->
+      <!-- Stylized ring frame (CSS-only), only when enabled and tier >= 1 -->
+<div
+  *ngIf="showFrame && frameTier >= 1"
+  class="ring-frame"
+  [class.tier-1]="frameTier === 1"
+  [class.tier-2]="frameTier === 2"
+  [class.tier-3]="frameTier >= 3"
+></div>
+
+    </div>
+
+    <div class="profile-meta">
+      <div class="meta-row">
+        <span class="meta-label">Level: </span>
+        <span class="meta-value">{{ level }}</span>
+      </div>
+
+      <div class="meta-row">
+        <span class="meta-label">Total XP: </span>
+        <span class="meta-value">{{ totalXp }}</span>
+      </div>
+
+      <label class="toggle">
+        <input type="checkbox" [checked]="showFrame" (change)="toggleFrame($event)" />
+        <span>Show frame</span>
+      </label>
+    </div>
+  </div>
+  <!-- ===== /Profile header ===== -->
+
+  <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+
+    <div>
+      <label>Name *</label>
+      <input type="text" formControlName="name" />
+      <span
+        *ngIf="profileForm.get('name')?.invalid && profileForm.get('name')?.touched"
+        class="error"
+      >
+        Name can't be empty
+      </span>
+    </div>
+
+    <div>
+      <label>Surname *</label>
+      <input type="text" formControlName="surname" />
+      <span
+        *ngIf="profileForm.get('surname')?.invalid && profileForm.get('surname')?.touched"
+        class="error"
+      >
+        Surname can't be empty
+      </span>
+    </div>
+
+    <div class="image-section">
+      <label>Profile picture</label>
+
+      <!-- existing preview + remove -->
+      <div class="image-preview" *ngIf="imagePreview">
+        <img [src]="imagePreview" alt="Profile image preview" class="preview-image" />
+        <button type="button" (click)="removeImage()">Remove</button>
+      </div>
+
+      <!-- drop zone -->
+      <div
+        class="drop-zone"
+        [class.dragging]="isDragging"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave($event)"
+        (drop)="onDrop($event)"
+      >
+        <div class="drop-zone-content">
+          <span class="drop-icon">📷</span>
+          <p>Drag and drop an image here</p>
+          <span class="drop-zone-separator">or</span>
+
+          <label class="custom-file-upload">
+            Browse Files
+            <input type="file" (change)="onFileSelected($event)" accept="image/*" />
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <label>Motto</label>
+      <input type="text" formControlName="motto" />
+    </div>
+
+    <div>
+      <label>Biography</label>
+      <textarea formControlName="biography" rows="5"></textarea>
+    </div>
+
+    <button type="submit" [disabled]="profileForm.invalid">Save</button>
+  </form>
+</div>

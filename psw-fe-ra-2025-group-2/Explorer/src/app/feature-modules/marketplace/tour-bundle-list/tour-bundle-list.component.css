@@ -1,0 +1,178 @@
+/* PAGE background like tours container */
+:host {
+  display: block;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  min-height: calc(100vh - 80px);
+  background: linear-gradient(180deg, #1F3A2C 0%, #1B3327 100%);
+  font-family: var(--font-body);
+}
+
+/* title like tours header title */
+h1 {
+  margin: 0 0 2rem 0;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-olive);
+}
+
+/* GRID like tours */
+.bundle-list {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+}
+
+/* CARD like tours */
+.bundle-card {
+  grid-column: span 12;
+  background: #D4C39A;
+  border: 2px solid #A89968;
+  border-radius: 20px;
+  padding: 0;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  min-height: 360px; /* bundles a bit shorter than tours */
+}
+
+.bundle-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* 3 cards per row like tours */
+@media (min-width: 900px) {
+  .bundle-card { grid-column: span 4; }
+}
+
+/* HEADER same vibe as tours */
+.bundle-header {
+  background: linear-gradient(135deg, #1F3A2C 0%, #2D5740 100%);
+  padding: 1.2rem 1.5rem;
+  border-bottom: 3px solid #8B7355;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.bundle-title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #E5DDB8;
+  flex: 1;
+}
+
+/* BADGES copied from tours */
+.badges {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: none;
+  background: #E5DDB8;
+  color: #1F3A2C;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.badge.price {
+  background: #8B7355;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid #6B5D47;
+  box-shadow: 0 2px 8px rgba(139, 115, 85, 0.3);
+}
+
+.badge.old {
+  background: rgba(229, 221, 184, 0.65);
+  color: #1F3A2C;
+  text-decoration: line-through;
+  opacity: 0.95;
+}
+
+/* BODY spacing like tours content */
+.bundle-body {
+  padding: 1rem 1.5rem 0.5rem 1.5rem;
+  color: #1F3A2C;
+}
+
+.meta {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #1F3A2C;
+}
+
+.save {
+  margin: 0 0 0.6rem 0;
+  color: #1a8f3c;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* ACTIONS like tours bottom bar */
+.bundle-actions {
+  margin-top: auto;
+  padding: 1rem 1.5rem;
+  border-top: 2px solid #C5B888;
+  display: flex;
+  align-items: stretch;
+}
+
+/* xp button fill width like tours */
+:host ::ng-deep .add-to-cart-wrapper {
+  flex: 1;
+  display: flex;
+}
+
+:host ::ng-deep .add-to-cart-btn {
+  width: 100%;
+  background-color: #1F3A2C !important;
+  min-width: unset !important;
+  padding: 6px 18px !important;
+  font-size: 0.9rem !important;
+}
+
+:host ::ng-deep .add-to-cart-btn:hover:not(:disabled) {
+  background-color: #2D5740 !important;
+  box-shadow: 0 4px 12px rgba(31, 58, 44, 0.3) !important;
+}
+
+:host ::ng-deep .add-to-cart-btn.disabled,
+:host ::ng-deep .add-to-cart-btn:disabled {
+  background-color: #9ca3af !important;
+}
+
+:host ::ng-deep .add-to-cart-btn.loading {
+  background-color: #3A6B52 !important;
+}
+
+/* state like tours */
+.state {
+  margin-top: 1rem;
+  padding: 1.5rem;
+  background: #E5DDB8;
+  border: 1px solid #C5B888;
+  border-radius: 16px;
+  text-align: center;
+  color: #1F3A2C;
+  font-size: 1rem;
+}
+

@@ -1,0 +1,102 @@
+<div class="admin-requests-container">
+  <div class="header">
+    <h2>
+      <mat-icon>admin_panel_settings</mat-icon>
+      Requests for public keypoints
+    </h2>
+    <button mat-icon-button (click)="loadPendingRequests()" matTooltip="Refresh">
+      <mat-icon>refresh</mat-icon>
+    </button>
+  </div>
+
+  <div *ngIf="successMessage" class="success-message">
+    <mat-icon>check_circle</mat-icon>
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    <mat-icon>error</mat-icon>
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner></mat-spinner>
+    <p>Loading request...</p>
+  </div>
+
+  <div *ngIf="!isLoading && pendingRequests.length === 0" class="no-requests">
+    <mat-icon>done_all</mat-icon>
+    <p>No Pending Requests.</p>
+  </div>
+
+  <div *ngIf="!isLoading && pendingRequests.length > 0" class="table-container">
+    <table mat-table [dataSource]="pendingRequests" class="requests-table">
+
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Name</th>
+        <td mat-cell *matCellDef="let request">
+          <div class="name-cell">
+            <strong>{{ request.publicKeyPoint?.name }}</strong>
+            <img *ngIf="request.publicKeyPoint?.imageUrl" 
+                 [src]="request.publicKeyPoint?.imageUrl" 
+                 [alt]="request.publicKeyPoint?.name"
+                 class="thumbnail">
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="description">
+        <th mat-header-cell *matHeaderCellDef>Description</th>
+        <td mat-cell *matCellDef="let request">
+          <div class="description-cell">
+            {{ request.publicKeyPoint?.description }}
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="location">
+        <th mat-header-cell *matHeaderCellDef>Location</th>
+        <td mat-cell *matCellDef="let request">
+          <div class="location-cell">
+            <mat-icon>place</mat-icon>
+            {{ formatCoordinates(request.publicKeyPoint?.latitude, request.publicKeyPoint?.longitude) }}
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="createdAt">
+        <th mat-header-cell *matHeaderCellDef>Submitted</th>
+        <td mat-cell *matCellDef="let request">
+          {{ formatDate(request.createdAt) }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Action</th>
+        <td mat-cell *matCellDef="let request">
+          <div class="action-buttons">
+            <button 
+              mat-raised-button 
+              color="primary"
+              (click)="approveRequest(request)"
+              matTooltip="Accept request">
+              <mat-icon>check</mat-icon>
+              Accept
+            </button>
+            <button 
+              mat-raised-button 
+              color="warn"
+              (click)="openRejectDialog(request)"
+              matTooltip="Reject request">
+              <mat-icon>close</mat-icon>
+              Reject
+            </button>
+          </div>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+</div>

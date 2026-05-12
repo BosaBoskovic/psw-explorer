@@ -1,0 +1,118 @@
+.notifications-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  background: linear-gradient(180deg, rgba(31, 58, 44, 0.7) 0%, rgba(27, 51, 39, 0.9) 100%);
+  border-radius: 20px;
+  box-shadow: 0 12px 45px rgba(0, 0, 0, 0.35);
+  color: #E8E8E8;
+  font-family: 'Roboto', sans-serif;
+}
+
+mat-card {
+  background: rgba(42, 74, 55, 0.85);
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.3);
+  margin-bottom: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+mat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+}
+
+mat-card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #D4C5A0;
+}
+
+.badge {
+  background: #8B4513;
+  color: #fff;
+  border-radius: 16px;
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-left: 10px;
+}
+
+.filter-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.notification-item {
+  border-radius: 14px;
+  background: rgba(42, 74, 55, 0.75);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(212, 197, 160, 0.2);
+  transition: all 0.3s ease;
+}
+
+.notification-item:hover {
+  background: rgba(42, 74, 55, 0.9);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.notification-item.unread {
+  border-left: 4px solid #D4C5A0;
+  background: rgba(31, 58, 44, 0.85);
+}
+
+.notification-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.message {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.date {
+  font-size: 0.75rem;
+  color: rgba(232, 232, 232, 0.6);
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 1rem;
+  color: #f44336;
+  font-size: 0.9rem;
+  background: rgba(244, 67, 54, 0.15);
+  border-left: 4px solid #f44336;
+  border-radius: 12px;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.no-notifications {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 2rem 0;
+  color: rgba(232, 232, 232, 0.6);
+}
+
+.no-notifications mat-icon {
+  font-size: 48px;
+}

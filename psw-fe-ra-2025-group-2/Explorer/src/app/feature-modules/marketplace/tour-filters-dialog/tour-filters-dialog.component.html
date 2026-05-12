@@ -1,0 +1,115 @@
+<h2 mat-dialog-title>Filter Tours</h2>
+
+<mat-dialog-content>
+
+ <mat-form-field class="full-width">
+  <mat-label>Sort by</mat-label>
+    <mat-select [(ngModel)]="filters.sortBy">
+
+        <mat-option value="price-asc">Price: Low to High</mat-option>
+        <mat-option value="price-desc">Price: High to Low</mat-option>
+
+        <mat-option value="name-asc">Name: A–Z</mat-option>
+        <mat-option value="name-desc">Name: Z–A</mat-option>
+
+        <mat-option value="difficulty-asc">Difficulty: Low to High</mat-option>
+        <mat-option value="difficulty-desc">Difficulty: High to Low</mat-option>
+
+    </mat-select>
+    </mat-form-field>
+
+  <div class="difficulty-group">
+    <span class="difficulty-label">Difficulty:</span>
+
+    <div class="difficulty-options">
+        <mat-checkbox
+        *ngFor="let d of [1,2,3,4,5]"
+        [checked]="filters.difficulty.includes(d)"
+        (change)="toggleDifficulty(d)">
+        {{ d }}
+        </mat-checkbox>
+    </div>
+    </div>
+
+
+
+  <div class="price-range">
+    <mat-form-field>
+        <mat-label>Min price (AC)</mat-label>
+        <input matInput type="number" [(ngModel)]="filters.minPrice">
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Max price (AC)</mat-label>
+        <input matInput type="number" [(ngModel)]="filters.maxPrice">
+    </mat-form-field>
+</div>
+
+  <!-- Environment Type -->
+  <mat-form-field class="full-width">
+    <mat-label>Environment Type</mat-label>
+    <mat-select [(ngModel)]="filters.environmentType">
+      <mat-option [value]="undefined">Any</mat-option>
+      <mat-option *ngFor="let env of environmentTypes" [value]="env.value">
+        {{ env.label }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Adventure Level -->
+  <mat-form-field class="full-width">
+    <mat-label>Adventure Level</mat-label>
+    <mat-select [(ngModel)]="filters.adventureLevel">
+      <mat-option [value]="undefined">Any</mat-option>
+      <mat-option *ngFor="let level of adventureLevels" [value]="level.value">
+        {{ level.label }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Suitable For -->
+  <div class="filter-group">
+    <span class="filter-label">Suitable For:</span>
+    <div class="filter-options">
+      <mat-checkbox
+        *ngFor="let option of suitableForOptions"
+        [checked]="filters.suitableFor.includes(option.value)"
+        (change)="toggleSuitableFor(option.value)">
+        {{ option.label }}
+      </mat-checkbox>
+    </div>
+  </div>
+
+  <!-- Food Types -->
+  <div class="filter-group">
+    <span class="filter-label">Food Types:</span>
+    <div class="filter-options">
+      <mat-checkbox
+        *ngFor="let food of foodTypes"
+        [checked]="filters.foodTypes.includes(food.value)"
+        (change)="toggleFoodType(food.value)">
+        {{ food.label }}
+      </mat-checkbox>
+    </div>
+  </div>
+
+  <!-- Activity Types -->
+  <div class="filter-group">
+    <span class="filter-label">Activity Types:</span>
+    <div class="filter-options">
+      <mat-checkbox
+        *ngFor="let activity of activityTypes"
+        [checked]="filters.activityTypes.includes(activity.value)"
+        (change)="toggleActivityType(activity.value)">
+        {{ activity.label }}
+      </mat-checkbox>
+    </div>
+  </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="reset()">Reset</button>
+  <button mat-button mat-dialog-close>Cancel</button>
+  <button mat-raised-button color="primary" (click)="apply()">Apply</button>
+</mat-dialog-actions>

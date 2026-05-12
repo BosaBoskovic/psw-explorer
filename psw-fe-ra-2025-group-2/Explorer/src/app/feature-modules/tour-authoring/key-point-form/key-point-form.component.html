@@ -1,0 +1,222 @@
+<div class="key-point-form-container">
+  <h3 *ngIf="!keyPoint">Add New Key Point</h3>
+  <h3 *ngIf="keyPoint">Edit Key Point</h3>
+  
+  <div *ngIf="keyPoint?.publicStatus" class="status-info">
+    <mat-chip-set>
+      <mat-chip 
+        [ngClass]="{
+          'status-pending': keyPoint?.publicStatus === 'Pending',
+          'status-approved': keyPoint?.publicStatus === 'Approved',
+          'status-rejected': keyPoint?.publicStatus === 'Rejected'
+        }">
+        <mat-icon>{{ getStatusIcon(keyPoint?.publicStatus) }}</mat-icon>
+        {{ getStatusLabel(keyPoint?.publicStatus) }}
+      </mat-chip>
+    </mat-chip-set>
+  </div>
+
+  <form [formGroup]="keyPointForm" (ngSubmit)="save()">
+    <mat-form-field appearance="fill">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" />
+      <mat-error *ngIf="keyPointForm.controls['name'].hasError('required')">
+        Name is required.
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Description</mat-label>
+      <textarea 
+        matInput 
+        formControlName="description" 
+        cdkTextareaAutosize 
+        cdkAutosizeMinRows="3"
+        cdkAutosizeMaxRows="6">
+      </textarea>
+      <mat-error *ngIf="keyPointForm.controls['description'].hasError('required')">
+        Description is required.
+      </mat-error>
+    </mat-form-field>
+
+    <div class="coordinates-row">
+      <mat-form-field appearance="fill">
+        <mat-label>Latitude</mat-label>
+        <input matInput type="number" step="0.000001" formControlName="latitude" />
+        <mat-error *ngIf="keyPointForm.controls['latitude'].hasError('required')">
+          Required field.
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Longitude</mat-label>
+        <input matInput type="number" step="0.000001" formControlName="longitude" />
+        <mat-error *ngIf="keyPointForm.controls['longitude'].hasError('required')">
+          Required field.
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="map-section">
+      <label>Location (click on map to change)</label>
+      <xp-map
+        [waypoints]="getCurrentPointForMap()"
+        [readonly]="false"
+        [enableRouting]="false"
+        [autoFitBounds]="true"
+        [centerLat]="keyPointForm.value.latitude || 45.2396"
+        [centerLng]="keyPointForm.value.longitude || 19.8227"
+        [zoom]="13"
+        (pointSelected)="onMapClick($event)">
+      </xp-map>
+    </div>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Secret Text</mat-label>
+      <textarea 
+        matInput 
+        formControlName="secretText"
+        cdkTextareaAutosize 
+        cdkAutosizeMinRows="2"
+        cdkAutosizeMaxRows="4"
+        placeholder="Text that unlocks when tourist reaches this point">
+      </textarea>
+      <mat-error *ngIf="keyPointForm.controls['secretText'].hasError('required')">
+        Secret text is required.
+      </mat-error>
+    </mat-form-field>
+
+    <div *ngIf="keyPoint?.id" class="kp-image-manager">
+      <div class="kp-image-actions">
+        <input
+          #fileInput
+          type="file"
+          class="file-input"
+          multiple
+          (change)="onImageSelected($event)"
+        />
+        <button
+          mat-raised-button
+          class="explorer-btn"
+          type="button"
+          (click)="triggerFilePicker(fileInput)"
+          [disabled]="uploadDisabled">
+          Upload images
+        </button>
+      </div>
+
+      <div *ngIf="keyPoint?.images?.length" class="kp-images">
+        <div *ngFor="let img of (keyPoint?.images || [])" class="kp-image-card">
+          <img [src]="resolveImg(img.url)" />
+
+          <div class="kp-image-card-actions">
+            <span *ngIf="isCover(img.url)" class="cover-badge">Cover</span>
+
+            <button
+              *ngIf="!isCover(img.url)"
+              mat-stroked-button
+              class="explorer-btn small-btn"
+              type="button"
+              (click)="setCover.emit(img.url)"
+              [disabled]="coverDisabled">
+              Set cover
+            </button>
+
+            <button
+              mat-icon-button
+              type="button"
+              aria-label="Remove image"
+              (click)="removeImageClicked.emit(img)"
+              [disabled]="!img.id || removeDisabled"
+              matTooltip="Remove image">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div 
+         class="drop-zone" 
+         [class.dragging]="isDragging"
+         (dragover)="onDragOver($event)"
+         (dragleave)="onDragLeave($event)"
+         (drop)="onDrop($event)">
+         <p *ngIf="!uploading">Or drag & drop images here</p>
+         <p *ngIf="uploading">Uploading...</p>
+      </div>
+    </div>
+
+
+    <div class="encounter-section">
+      <h4>
+        <mat-icon>flash_on</mat-icon>
+        Encounter Integration (Optional)
+      </h4>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Link to Encounter</mat-label>
+        <mat-select formControlName="encounterId">
+          <mat-option [value]="null">No Encounter</mat-option>
+          <mat-option *ngFor="let enc of availableEncounters" [value]="enc.id">
+            {{ enc.name }} ({{ enc.type }})
+          </mat-option>
+        </mat-select>
+        <mat-hint *ngIf="isLoadingEncounters">Loading encounters...</mat-hint>
+        <mat-hint *ngIf="!isLoadingEncounters">
+          Encounters already used by other KeyPoints are hidden.
+        </mat-hint>
+      </mat-form-field>
+
+      <button 
+        mat-stroked-button 
+        type="button" 
+        class="create-encounter-btn"
+        (click)="openCreateEncounterDialog()"
+        [disabled]="!keyPointForm.value.latitude || !keyPointForm.value.longitude">
+        <mat-icon>add_location</mat-icon>
+        Create New Encounter at This Location
+      </button>
+
+      <mat-checkbox 
+        formControlName="isEncounterRequired"
+        *ngIf="keyPointForm.value.encounterId"
+        class="encounter-required-checkbox">
+        <mat-icon>lock</mat-icon>
+        Require encounter completion to unlock secret
+      </mat-checkbox>
+
+      <mat-hint 
+        *ngIf="keyPointForm.value.isEncounterRequired && keyPointForm.value.encounterId"
+        class="warning-hint encounter-warning">
+        Tourist must complete this encounter to see the secret text
+      </mat-hint>
+    </div>
+
+    <div class="checkbox-section">
+      <mat-checkbox 
+        formControlName="suggestForPublicUse"
+        [matTooltip]="getCheckboxTooltip()"
+        [matTooltipDisabled]="!isCheckboxDisabled()">
+        <mat-icon>public</mat-icon>
+        Suggest this keypoint for public use
+      </mat-checkbox>
+
+      <mat-hint *ngIf="keyPointForm.value.suggestForPublicUse && !isCheckboxDisabled()">
+        Your request will be sent to the admin for approval
+      </mat-hint>
+      
+      <mat-hint *ngIf="hasExistingRequest && keyPoint?.publicStatus === 'Pending'" class="warning-hint">
+        ⏳ Request is pending admin review
+      </mat-hint>
+      
+      <mat-hint *ngIf="hasExistingRequest && keyPoint?.publicStatus === 'Approved'" class="success-hint">
+        This keypoint is already approved for public use
+      </mat-hint>
+    </div>
+
+    <div class="form-actions">
+      <button mat-raised-button class="explorer-btn" type="submit">Save</button>
+      <button mat-raised-button class="explorer-btn" type="button" (click)="cancel()">Cancel</button>
+    </div>
+  </form>
+</div>

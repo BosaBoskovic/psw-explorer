@@ -1,0 +1,285 @@
+/* =========================
+   CONTAINER
+========================= */
+
+.club-form-container {
+  max-width: 640px;
+  margin: 3rem auto;
+  padding: 2.2rem;
+
+
+  background-color: #E8D7C3 !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  border-radius: 24px !important;
+  box-shadow: 
+
+    0 20px 50px rgba(0, 0, 0, 0.25),
+    inset 0 0 0 1px rgba(31, 58, 44, 0.12);
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.club-form-container h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+
+  font-family: var(--font-heading);
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--color-text-dark);
+}
+
+/* =========================
+   FORM LAYOUT
+========================= */
+
+.club-form-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* =========================
+   FORM FIELD
+========================= */
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.club-form-container label {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(31, 58, 44, 0.75);
+}
+
+/* =========================
+   INPUTS & TEXTAREA
+   (NE primenjuj na hidden file input)
+========================= */
+
+.club-form-container input:not(.hidden-file-input),
+.club-form-container textarea {
+  padding: 0.65rem 0.8rem;
+  font-size: 0.95rem;
+  width: 100%;
+  box-sizing: border-box;
+
+  border-radius: 12px;
+  border: 1px solid rgba(31, 58, 44, 0.25);
+  background-color: rgba(255, 255, 255, 0.85);
+  color: var(--color-text-dark);
+
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.club-form-container textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.club-form-container input:not(.hidden-file-input):focus,
+.club-form-container textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(31, 58, 44, 0.25);
+}
+
+/* =========================
+   UPLOAD (Drag&Drop + Choose)
+========================= */
+
+.upload-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* sakrij file input uvek (da ne bude dupli "Choose file") */
+.hidden-file-input {
+  display: none !important;
+}
+
+.dropzone {
+  border: 2px dashed rgba(31, 58, 44, 0.35);
+  border-radius: 16px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  user-select: none;
+
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dropzone.dragging {
+  border-color: var(--color-accent);
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 0 3px rgba(177, 85, 40, 0.25);
+}
+
+.dropzone-content {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.dz-title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: var(--color-text-dark);
+}
+
+.dz-subtitle,
+.dz-hint {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: rgba(31, 58, 44, 0.75);
+}
+
+.choose-btn {
+  background-color: var(--color-sand);
+  color: var(--color-text-dark);
+  border: 1px solid rgba(31, 58, 44, 0.25);
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+}
+
+.choose-btn:hover {
+  background-color: rgba(255, 255, 255, 0.75);
+}
+
+/* =========================
+   PREVIEW LIST
+========================= */
+
+.images-preview {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.img-tile {
+  width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.img-tile img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(31, 58, 44, 0.2);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.img-tile button {
+  background-color: var(--color-sand);
+  color: var(--color-text-dark);
+  border: 1px solid rgba(31, 58, 44, 0.25);
+  border-radius: 999px;
+  padding: 0.35rem 1rem;
+}
+
+.img-tile button:hover {
+  background-color: rgba(255, 255, 255, 0.75);
+}
+
+/* =========================
+   ERROR MESSAGE
+========================= */
+
+.error-message {
+  font-size: 0.85rem;
+  color: var(--color-accent);
+  margin-top: 0.3rem;
+}
+
+/* =========================
+   BUTTONS – GLOBAL
+========================= */
+
+.club-form-container button {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+
+  border: none;
+  border-radius: 999px;
+  padding: 0.45rem 1.3rem;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+/* =========================
+   FORM ACTIONS
+========================= */
+
+.form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-top: 2.2rem;
+}
+
+/* PRIMARY BUTTON */
+
+.primary-btn {
+  background-color: var(--color-accent);
+  color: var(--color-text-light);
+  min-width: 170px;
+}
+
+.primary-btn:hover:not(:disabled) {
+  background-color: #b15528;
+  transform: translateY(-1px);
+}
+
+.primary-btn:disabled {
+  opacity: 0.85;
+  cursor: not-allowed;
+}
+
+/* SECONDARY BUTTON */
+
+.secondary-btn {
+  background-color: var(--color-sand);
+  color: var(--color-text-dark);
+  border: 2px solid var(--color-olive-deep);
+  min-width: 120px;
+}
+
+.secondary-btn:hover {
+  background-color: var(--color-olive-deep);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+  .club-form-container {
+    margin: 1.5rem 1rem;
+    padding: 1.6rem;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+
+  .img-tile {
+    width: 100%;
+  }
+}

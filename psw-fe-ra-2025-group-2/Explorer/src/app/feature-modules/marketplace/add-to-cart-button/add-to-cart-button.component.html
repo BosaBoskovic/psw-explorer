@@ -1,0 +1,28 @@
+<div class="add-to-cart-wrapper" *ngIf="isTourist">
+  <button 
+    class="add-to-cart-btn"
+    [class.loading]="isLoading"
+    [class.disabled]="!canAddToCart"
+    [disabled]="!canAddToCart || isLoading"
+    [title]="buttonTooltip"
+    (click)="addToCart()">
+    
+    <span *ngIf="!isLoading" class="btn-content">
+      <span class="cart-icon">🛒</span>
+      <span class="btn-text">Add to cart</span>
+    </span>
+    
+    <span *ngIf="isLoading" class="loading-content">
+      <span class="spinner-small"></span>
+      <span>Adding...</span>
+    </span>
+  </button>
+
+  <div *ngIf="message" 
+       class="toast-message"
+       [class.success]="messageType === 'success'"
+       [class.error]="messageType === 'error'">
+    <span class="toast-icon">{{ messageType === 'success' ? '✓' : '⚠️' }}</span>
+    {{ message }}
+  </div>
+</div>

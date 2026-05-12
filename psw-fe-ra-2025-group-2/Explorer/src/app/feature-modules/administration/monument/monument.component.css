@@ -1,0 +1,316 @@
+/* Custom font for Monuments view title */
+.monument-header h1 {
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #222;
+  letter-spacing: 1px;
+  margin: 0;
+}
+/* Ensure map fits perfectly in its container */
+.map-wrapper {
+  width: 100%;
+  max-width: 100%;
+  height: 180px;
+  min-width: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+}
+.map-wrapper xp-map {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 8px;
+  display: block;
+}
+.equipment-add-btn {
+  background-color: #111 !important;
+  color: #fff !important;
+}
+.equipment-add-btn:hover {
+  background-color: #222 !important;
+  color: #fff !important;
+}
+/* Stylish back button row in form overlay */
+/* Add button in header styled like equipment */
+.equipment-add-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--color-accent) !important;
+  color: var(--color-text-light) !important;
+  border-radius: 999px;
+  padding: 0.5rem 1.4rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  box-shadow: var(--shadow-soft);
+}
+
+.equipment-add-btn:hover {
+  background-color: var(--color-accent) !important;
+  box-shadow: var(--shadow-soft);
+}
+/* Force orange color for Add Monument button in header */
+::ng-deep .equipment-add-btn.mat-raised-button, ::ng-deep .equipment-add-btn.mat-raised-button:not([disabled]) {
+  background-color: var(--color-accent) !important;
+  color: var(--color-text-light) !important;
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+}
+.monument-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  min-height: calc(100vh - 80px);
+  background: linear-gradient(180deg, #1F3A2C 0%, #1B3327 100%);
+}
+
+.monument-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--color-bg-alt);
+  padding: 1.2rem 1.5rem;
+  border-radius: 18px;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.monument-header h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-olive);
+}
+.monument-container {
+  padding: 0 24px 24px 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--color-olive);
+}
+
+.header-section h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  color: var(--color-text-light);
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.content-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+@media (max-width: 1200px) {
+  .content-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+.list-section {
+  background-color: var(--color-card);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-soft);
+}
+
+
+.map-section {
+  background-color: var(--color-card);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.map-section h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: var(--color-text-dark);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+xp-map {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 350px;
+  max-width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  font-family: sans-serif;
+  box-shadow: var(--shadow-soft);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+thead tr {
+  background-color: var(--color-bg-alt);
+  color: var(--color-text-light);
+  text-align: left;
+}
+
+th {
+  padding: 12px 15px;
+  font-weight: 600;
+}
+
+td {
+  padding: 12px 15px;
+  color: var(--color-text-dark);
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--color-olive);
+  transition: background-color 0.2s;
+}
+
+tbody tr:nth-of-type(even) {
+  background-color: var(--color-sand);
+}
+
+tbody tr:last-of-type {
+  border-bottom: 2px solid var(--color-bg-alt);
+}
+
+tbody tr:hover {
+  background-color: var(--color-olive);
+  cursor: pointer;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.action-buttons button {
+  padding: 6px 12px;
+  min-width: auto;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: var(--color-text-dark);
+}
+
+.empty-state mat-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: var(--color-olive);
+  margin-bottom: 16px;
+}
+
+.form-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.form-wrapper {
+  background-color: var(--color-card);
+  border-radius: 8px;
+  max-width: 800px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-soft);
+  animation: slideUp 0.3s;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+::ng-deep .success-snackbar {
+  background-color: var(--color-bg-alt) !important;
+  color: var(--color-text-light) !important;
+}
+
+::ng-deep .error-snackbar {
+  background-color: var(--color-accent) !important;
+  color: var(--color-text-light) !important;
+}
+
+
+@media (max-width: 768px) {
+  .monument-container {
+    padding: 16px;
+  }
+
+  .header-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  table {
+    font-size: 0.8em;
+  }
+
+  th, td {
+    padding: 8px 10px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  xp-map {
+    height: 300px;
+  }
+}

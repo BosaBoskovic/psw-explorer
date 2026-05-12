@@ -1,0 +1,164 @@
+/* DIALOG KONTEJNER */
+mat-dialog-content {
+  min-width: 500px;
+  max-width: 800px;
+  padding: 24px;
+  background-color: var(--color-sand);
+  color: var(--color-text-dark);
+}
+
+/* NASLOV */
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-bg-main);
+  font-family: var(--font-heading);
+  background-color: var(--color-sand);
+  margin: 0;
+  padding: 20px 24px 0 24px;
+}
+
+h2 mat-icon {
+  color: var(--color-accent);
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+}
+
+/* FORMA */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* INPUT POLJA */
+::ng-deep .mat-mdc-text-field-wrapper {
+  background-color: rgba(255, 255, 255, 0.6) !important;
+  border-radius: 8px !important;
+}
+
+/* ============================
+   DROPZONE (ZA SLIKU)
+   ============================ */
+.upload-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.dropzone {
+  border: 2px dashed rgba(31, 58, 44, 0.35);
+  border-radius: 12px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: 0.2s ease;
+  text-align: center;
+}
+
+.dropzone:hover {
+  border-color: var(--color-bg-main);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.dropzone.dragging {
+  border-color: var(--color-accent);
+  background: rgba(196, 99, 50, 0.1);
+}
+
+.dropzone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.dz-title {
+  font-weight: 700;
+  color: var(--color-bg-main);
+}
+
+.dz-hint {
+  font-size: 12px;
+  color: #666;
+}
+
+.choose-btn {
+  border-radius: 20px !important;
+  border-color: var(--color-bg-main) !important;
+  color: var(--color-bg-main) !important;
+}
+
+.hidden-file-input {
+  display: none;
+}
+
+/* PREVIEW SLIKE */
+.preview {
+  position: relative;
+  margin-top: 10px;
+}
+
+.preview-img {
+  width: 100%;
+  max-height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+.remove-btn {
+  margin-top: 5px;
+  color: #d32f2f !important;
+}
+
+/* ============================
+   MAPA (IMAGE LOCATION)
+   ============================ */
+.map-wrapper {
+  margin-top: 10px;
+  border: 2px solid var(--color-bg-main);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.map-label {
+  font-weight: 600;
+  color: var(--color-bg-main);
+  margin-bottom: 5px;
+  display: block;
+}
+
+xp-map {
+  height: 350px;
+  width: 100%;
+  display: block;
+}
+
+.coordinates-box {
+    background: var(--color-bg-main);
+    color: var(--color-text-light);
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-top: 8px;
+    font-family: monospace;
+    font-size: 0.9rem;
+    display: inline-block;
+}
+
+/* FOOTER AKCIJE */
+mat-dialog-actions {
+  padding: 16px 24px 24px 24px;
+  background-color: var(--color-sand);
+  margin: 0;
+  gap: 12px;
+}
+
+.spinner-wrap {
+    display: flex; 
+    align-items: center; 
+    gap: 8px;
+}

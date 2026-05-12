@@ -1,0 +1,61 @@
+<div class="blog-form-container">
+  <h2>Create / Edit Blog</h2>
+  <form [formGroup]="blogForm" (ngSubmit)="submit()" class="blog-form">
+
+    <label>
+      Title
+      <input type="text" formControlName="title" placeholder="Enter blog title">
+    </label>
+    <div class="error" *ngIf="blogForm.get('title')?.hasError('required')">
+      Title is required
+    </div>
+    <div class="info" *ngIf="isPublished">
+    Published blogs cannot have their title changed.
+  </div>
+  <div class="info" *ngIf="isActive">
+    Active blogs cannot have their title changed.
+  </div>
+
+    <label>
+      Description (Markdown)
+      <textarea formControlName="description" rows="6" placeholder="Write your blog..."></textarea>
+    </label>
+    <div class="error" *ngIf="blogForm.get('description')?.hasError('required')">
+      Description is required
+    </div>
+
+
+
+    <!-- Image upload with drag and drop -->
+    <div
+      class="drop-zone"
+      [class.dragging]="isDragging"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave($event)"
+      (drop)="onDrop($event)">
+      <div class="drop-zone-content">
+        <span class="drop-icon">📷</span>
+        <p>Drag and drop an image here</p>
+        <span class="drop-zone-separator">or</span>
+        <label class="custom-file-upload">
+          Browse Files
+          <input type="file" (change)="onFileSelected($event)" accept="image/*">
+        </label>
+      </div>
+    </div>
+    
+    <div class="image-list" *ngIf="blogForm.value.imageUrls?.length">
+      <div class="image-item" *ngFor="let url of blogForm.value.imageUrls; let i = index">
+        <img [src]="url" alt="Blog image preview" class="preview-image">
+        <button type="button" (click)="removeImage(i)">Remove</button>
+      </div>
+    </div>
+    
+    
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="blogForm.invalid">Save</button>
+      <button type="button" routerLink="/my-blogs">Cancel</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,137 @@
+<div class="comments-container">
+  <div class="comments-header">
+    <button class="btn-back" (click)="goBack()">← Back to My Blogs</button>
+    <h1>Comments</h1>
+  </div>
+
+
+ <!-- Add Comment Form -->
+<div *ngIf="!isLoading">
+  
+  <!-- AKO BLOG NIJE CLOSED -->
+  <div 
+  class="add-comment-section"
+  *ngIf="blogLoaded && blogState !== BlogState.Closed && blogState !== BlogState.Archived; else closedOrArchivedInfo">
+  <h3>Add a Comment</h3>
+  <textarea 
+    [(ngModel)]="newCommentText"
+    placeholder="Write your comment here... (max 1000 characters)"
+    rows="4"
+    maxlength="1000"
+    [disabled]="isSubmitting">
+  </textarea>
+  <div class="form-footer">
+    <span class="char-count">{{ newCommentText.length }} / 1000</span>
+    <button 
+      class="btn-submit" 
+      (click)="submitComment()"
+      [disabled]="isSubmitting || !newCommentText.trim()">
+      {{ isSubmitting ? 'Submitting...' : 'Submit Comment' }}
+    </button>
+  </div>
+</div>
+
+<!-- AKO JE BLOG CLOSED ILI ARCHIVED -->
+<ng-template #closedOrArchivedInfo>
+  <p class="closed-info">
+    🔒 {{ blogState === BlogState.Closed ? 'This blog is closed' : 'This blog is archived' }} and cannot be commented.
+  </p>
+</ng-template>
+
+  <!-- AKO JE BLOG CLOSED -->
+  <ng-template #closedInfo>
+    <p class="closed-info">
+      🔒 This blog is closed and cannot be commented.
+    </p>
+  </ng-template>
+
+</div>
+  <div class="loading" *ngIf="isLoading">Loading comments...</div>
+
+  <div class="error" *ngIf="errorMessage && !isLoading">
+    <p>{{ errorMessage }}</p>
+    <button (click)="loadComments()">Retry</button>
+  </div>
+
+
+
+  <div class="comments-list" *ngIf="!isLoading && !errorMessage">
+    <div class="comment-card" *ngFor="let comment of comments">
+      <!-- Leva strana - Sadržaj -->
+      <div class="comment-content">
+        <p class="comment-text">{{ comment.text }}</p>
+        <div class="comment-meta">
+          <span class="comment-author">👤 {{ comment.userName }}</span>
+          <span class="comment-date">📅 {{ comment.createdAt | date:'short' }}</span>
+          <span class="comment-edited" *ngIf="comment.updatedAt">
+            (edited: {{ comment.updatedAt | date:'short' }})
+          </span>
+        </div>
+      </div>
+
+      <!-- Desna strana - Timer i Dugmad -->
+      <div class="comment-actions" *ngIf="blogLoaded && isMyComment(comment) && canModifyComments()">
+        <!-- Timer - Prikaži SAMO prvih 15 min -->
+        <div class="timer" *ngIf="comment.showTimer">
+          ⏱️ {{ comment.remainingTime }}
+        </div>
+        
+        <!-- Dugmad - UVEK vidljiva -->
+        <button 
+          class="btn-edit" 
+          [disabled]="!comment.canEdit"
+          (click)="editComment(comment)">
+          Edit
+        </button>
+        <button 
+          class="btn-delete" 
+          [disabled]="!comment.canEdit"
+          (click)="deleteComment(comment)">
+          Delete
+        </button>
+      </div>
+    </div>
+
+    <div class="no-comments" *ngIf="comments.length === 0">
+      <p>No comments yet. Be the first to comment!</p>
+    </div>
+  </div>
+
+ 
+
+  <!-- NOVO - Edit Modal -->
+  <div class="modal-overlay" *ngIf="showEditModal" (click)="closeEditModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <h2>Edit Comment</h2>
+      </div>
+      <div class="modal-body">
+        <textarea 
+          [(ngModel)]="editText"
+          placeholder="Edit your comment..."
+          rows="4"
+          maxlength="1000"
+          [disabled]="isUpdating"
+          class="edit-textarea">
+        </textarea>
+        <div class="char-count-modal">{{ editText.length }} / 1000</div>
+      </div>
+
+      <div class="modal-footer">
+        <button 
+          class="btn-cancel" 
+          (click)="closeEditModal()"
+          [disabled]="isUpdating">
+          Cancel
+        </button>
+        <button 
+          class="btn-save" 
+          (click)="submitEdit()"
+          [disabled]="isUpdating || !editText.trim()">
+          {{ isUpdating ? 'Saving...' : 'Save Changes' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,367 @@
+/* PAGE */
+
+.meetups-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  min-height: calc(100vh - 80px);
+  background: linear-gradient(180deg, #1F3A2C 0%, #1B3327 100%);
+}
+
+/* HEADER */
+
+.meetups-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--color-bg-alt);
+  padding: 1.2rem 1.5rem;
+  border-radius: 18px;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.meetups-header h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-olive);
+}
+
+.meetups-header button {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--color-accent) !important;
+  color: var(--color-text-light) !important;
+  border-radius: 999px;
+  padding: 0.5rem 1.4rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+
+.meetups-header button:hover {
+  box-shadow: var(--shadow-soft);
+}
+
+/* FILTER SECTION */
+
+.filter-section {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  background-color: var(--color-bg-alt);
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  margin-bottom: 1.8rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.filter-section button {
+  background-color: var(--color-olive) !important;
+  color: var(--color-text-dark) !important;
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-family: var(--font-body);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.filter-section button:hover {
+  background-color: var(--color-olive-deep) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+.filter-section input {
+  padding: 0.5rem 0.7rem;
+  min-width: 260px;
+  border-radius: 999px;
+  border: 1px solid var(--color-olive-deep);
+  background-color: var(--color-sand);
+  color: var(--color-text-dark);
+  font-size: 0.9rem;
+  flex: 1;
+  max-width: 400px;
+}
+
+.filter-section input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+/* STATES */
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  gap: 1rem;
+  color: var(--color-text-light);
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #f44336;
+  color: white;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+/* FORM WRAPPER */
+
+.form-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, #1F3A2C 0%, #1B3327 100%);
+  z-index: 999;
+  overflow-y: auto;
+}
+
+/* OVERLAY */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(31, 58, 44, 0.6);
+  backdrop-filter: blur(3px);
+  z-index: 50;
+}
+
+/* TABLE */
+
+.meetup-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+  table-layout: fixed;
+}
+
+/* TABLE HEAD */
+
+.meetup-table thead th:first-child {
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+  width: 15%;
+}
+
+.meetup-table thead th:nth-child(2) {
+  width: 30%;
+}
+
+.meetup-table thead th:nth-child(3) {
+  width: 15%;
+}
+
+.meetup-table thead th:nth-child(4) {
+  width: 15%;
+}
+
+.meetup-table thead th:nth-child(5) {
+  width: 10%;
+}
+
+.meetup-table thead th:last-child {
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+  width: 15%;
+}
+
+.meetup-table th {
+  text-align: left;
+  padding: 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-dark);
+  background-color: var(--color-olive);
+}
+
+/* TABLE ROW */
+
+.meetup-table tbody tr {
+  background-color: #E8D7C3;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  border-radius: 24px;
+}
+
+.meetup-table tbody tr.with-markdown {
+  height: 100px;
+}
+
+.meetup-table tbody tr.without-markdown {
+  height: 55px;
+}
+
+.meetup-table td {
+  padding: 0.9rem;
+  vertical-align: middle;
+  color: var(--color-text-dark);
+  background-color: #E8D7C3;
+  overflow: hidden;
+}
+
+.meetup-table tbody tr td:first-child {
+  border-top-left-radius: 24px;
+  border-bottom-left-radius: 24px;
+}
+
+.meetup-table tbody tr td:last-child {
+  border-top-right-radius: 24px;
+  border-bottom-right-radius: 24px;
+}
+
+/* DESCRIPTION PREVIEW */
+
+.desc-preview {
+  max-width: 320px;
+  height: 70px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.85rem;
+  display: -webkit-box;
+  
+  -webkit-box-orient: vertical;
+}
+
+/* MARKDOWN PREVIEW */
+
+.md-preview {
+  max-width: 420px;
+  height: 70px;
+  overflow: auto;
+  padding: 0.6rem;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+
+/* ACTIONS COLUMN */
+
+.actions-col button {
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.8rem;
+  margin-right: 0.4rem;
+}
+
+/* ACTION BUTTON OVERRIDES */
+
+.actions-col button[color="warn"] {
+  background-color: var(--color-bg-alt);
+  color: var(--color-text-light);
+}
+
+.actions-col button:not([color="warn"]) {
+  background-color: var(--color-accent);
+  color: var(--color-text-light);
+}
+
+/* LOADING */
+
+.loading {
+  font-style: italic;
+  color: var(--color-olive);
+}
+
+/* ERROR */
+
+.error {
+  background-color: var(--color-bg-alt);
+  color: var(--color-text-light);
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
+  margin-bottom: 1rem;
+}
+
+/* PAGER */
+
+.pager {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-light);
+}
+
+.pager button {
+  border-radius: 999px;
+  padding: 0.4rem 1.2rem;
+}
+
+/* EMPTY STATE */
+
+.meetups-page > div:last-child {
+  margin-top: 2rem;
+  text-align: center;
+  color: var(--color-olive);
+  font-size: 0.95rem;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .meetup-table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .top-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .top-controls .left,
+  .top-controls .right {
+    justify-content: space-between;
+  }
+}
+
+.description-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.popup-content {
+  background: var(--color-card);
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 600px;
+  width: 90%;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  position: relative;
+  color: var(--color-text-dark); /* <--- obavezno za vidljiv tekst */
+  white-space: pre-wrap; /* zadrži prelom linija */
+}
+
+
+.popup-content .close-btn {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  font-size: 1.5rem;
+  cursor: pointer;
+}

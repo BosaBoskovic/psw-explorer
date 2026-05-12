@@ -1,0 +1,54 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h2>
+      <mat-icon>stars</mat-icon>
+      Challenge Discovered
+    </h2>
+    <button mat-icon-button class="close-btn" (click)="onCancel()" *ngIf="!data.isRequired">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="dialog-content">
+    <div class="keypoint-info">
+      <mat-icon>flag</mat-icon>
+      <span>{{ data.keyPointName }}</span>
+    </div>
+
+    <div class="challenge-card">
+      <div class="challenge-header-inline">
+        <h3>
+          <mat-icon>emoji_events</mat-icon>
+          {{ data.encounterName }}
+        </h3>
+        <span class="type-badge">{{ formatType(data.encounterType) }}</span>
+      </div>
+      
+      <p class="description">{{ data.encounterDescription }}</p>
+      
+      <div class="requirement-info" [class.required]="data.isRequired" [class.optional]="!data.isRequired">
+        <mat-icon>{{ data.isRequired ? 'lock' : 'info' }}</mat-icon>
+        <span *ngIf="data.isRequired">Complete this challenge to unlock the secret</span>
+        <span *ngIf="!data.isRequired">Optional challenge — skip or complete for bonus experience</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="dialog-actions">
+    <button
+      *ngIf="!data.isRequired"
+      mat-stroked-button
+      (click)="onCancel()">
+      <mat-icon>close</mat-icon>
+      Skip
+    </button>
+    <button
+      mat-raised-button
+      color="primary"
+      class="complete-btn"
+      (click)="onComplete()">
+      <mat-icon>check</mat-icon>
+      Complete Challenge
+    </button>
+  </div>
+</div>

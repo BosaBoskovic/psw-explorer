@@ -1,0 +1,58 @@
+<mat-dialog-content>
+  <!-- Bundle Name -->
+  <div class="bundle-header">
+    <h2 class="bundle-name">{{ bundle.name }}</h2>
+    <span class="status-badge" [ngClass]="getStatusClass()">{{ getStatusLabel() }}</span>
+  </div>
+
+  <!-- Price Summary -->
+  <div class="price-summary">
+    <div class="price-row">
+      <span>Bundle Price:</span>
+      <strong class="bundle-price">{{ bundle.price }} AC</strong>
+    </div>
+    <div class="price-row">
+      <span>Original Price:</span>
+      <span class="original-price">{{ bundle.totalToursPrice }} AC</span>
+    </div>
+  </div>
+
+  <!-- Savings Badge (ispod cene) -->
+  <div class="savings-badge" *ngIf="calculateSavings() > 0">
+    <mat-icon>savings</mat-icon>
+    <span>You Save: <strong>{{ calculateSavings() | number:'1.0-2' }} AC</strong> ({{ getSavingsPercentage() | number:'1.0-1' }}%)</span>
+  </div>
+
+  <!-- Tours Section -->
+  <div class="tours-section">
+    <h3><mat-icon>tour</mat-icon> Included Tours ({{ bundle.tourIds.length }})</h3>
+
+    <div *ngIf="loading" class="loading">
+      <mat-spinner diameter="30"></mat-spinner>
+    </div>
+
+    <div class="tours-list" *ngIf="!loading && tours.length > 0">
+      <div class="tour-item" *ngFor="let tour of tours">
+        <div class="tour-header">
+          <span class="tour-name">{{ tour.name }}</span>
+          <span class="tour-price">{{ tour.price }} AC</span>
+        </div>
+        <p class="tour-description" *ngIf="tour.description">{{ tour.description }}</p>
+        <div class="tour-meta">
+          <span class="meta-item" *ngIf="tour.difficulty !== undefined">
+            <mat-icon>terrain</mat-icon>
+            {{ tour.difficulty === 0 ? 'Easy' : tour.difficulty === 1 ? 'Medium' : 'Hard' }}
+          </span>
+          <span class="meta-item" *ngIf="tour.lengthKm">
+            <mat-icon>straighten</mat-icon>
+            {{ tour.lengthKm }} km
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button (click)="close()">Close</button>
+</mat-dialog-actions>

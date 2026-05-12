@@ -1,0 +1,33 @@
+<div class="page-container">
+  <div class="top-bar">
+    <h2>Pending Tour Reports</h2>
+  </div>
+
+  <div *ngIf="reports.length === 0" class="empty-state">
+    <p>No pending reports to review.</p>
+  </div>
+
+  <table *ngIf="reports.length > 0">
+    <thead>
+      <tr>
+        <th>Tour</th>
+        <th>Reported By</th>
+        <th>Reason</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let r of reports">
+        <td><strong>{{ r.tourName }}</strong></td>
+        <td>{{ r.touristName }}</td>
+        <td>{{ r.reportReason }}</td>
+        <td>
+          <div class="action-group">
+            <button (click)="acceptReport(r.id!)" class="block-btn">Accept</button>
+            <button (click)="rejectReport(r.id!)" class="unblock-btn">Reject</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,169 @@
+.user-list-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  min-height: calc(100vh - 80px);
+  background: linear-gradient(180deg, #1F3A2C 0%, #1B3327 100%);
+}
+
+.user-list-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--color-bg-alt);
+  padding: 1.2rem 1.5rem;
+  border-radius: 18px;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.user-list-header h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-olive);
+}
+
+/* Orange add button like monuments */
+.add-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--color-accent) !important;
+  color: var(--color-text-light) !important;
+  border-radius: 999px;
+  padding: 0.5rem 1.4rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  box-shadow: var(--shadow-soft);
+}
+
+.add-btn:hover {
+  background-color: var(--color-accent) !important;
+  box-shadow: var(--shadow-soft);
+}
+
+::ng-deep .add-btn.mat-raised-button, 
+::ng-deep .add-btn.mat-raised-button:not([disabled]) {
+  background-color: var(--color-accent) !important;
+  color: var(--color-text-light) !important;
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+}
+
+.user-list-container {
+  padding: 0 24px 24px 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.table-wrapper {
+  background-color: var(--color-card);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Table styles - exactly like monuments */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  font-family: sans-serif;
+  box-shadow: var(--shadow-soft);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+thead tr {
+  background-color: var(--color-bg-alt);
+  color: var(--color-text-light);
+  text-align: left;
+}
+
+th {
+  padding: 12px 15px;
+  font-weight: 600;
+}
+
+td {
+  padding: 12px 15px;
+  color: var(--color-text-dark);
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--color-olive);
+  transition: background-color 0.2s;
+}
+
+tbody tr:nth-of-type(even) {
+  background-color: var(--color-sand);
+}
+
+tbody tr:last-of-type {
+  border-bottom: 2px solid var(--color-bg-alt);
+}
+
+tbody tr:hover {
+  background-color: var(--color-olive);
+  cursor: pointer;
+}
+
+/* Action buttons like monuments */
+.block-btn {
+  background-color: var(--color-accent);
+  color: var(--color-text-light);
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s, box-shadow 0.2s;
+  font-family: var(--font-body);
+}
+
+.block-btn:hover {
+  background-color: var(--color-accent);
+  box-shadow: var(--shadow-soft);
+}
+
+.unblock-btn {
+  background-color: var(--color-bg-alt);
+  color: var(--color-text-light);
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s, box-shadow 0.2s;
+  font-family: var(--font-body);
+}
+
+.unblock-btn:hover {
+  background-color: var(--color-bg-alt);
+  box-shadow: var(--shadow-soft);
+}
+
+@media (max-width: 768px) {
+  .user-list-container {
+    padding: 16px;
+  }
+
+  table {
+    font-size: 0.8em;
+  }
+
+  th, td {
+    padding: 8px 10px;
+  }
+
+  .user-list-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

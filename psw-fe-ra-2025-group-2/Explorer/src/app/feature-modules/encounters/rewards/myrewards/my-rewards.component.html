@@ -1,0 +1,237 @@
+<div class="rewards-container">
+  <div class="header">
+    <h2>
+      <mat-icon>card_giftcard</mat-icon>
+      My Rewards & Coupons
+    </h2>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner></mat-spinner>
+    <p>Loading your rewards...</p>
+  </div>
+
+  <div *ngIf="errorMessage && !isLoading" class="error-container">
+    <mat-icon>error</mat-icon>
+    <p>{{ errorMessage }}</p>
+    <button mat-raised-button color="primary" (click)="loadRewards(user?.id || 0)">
+      Try again
+    </button>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && rewards.length === 0" class="no-rewards">
+    <mat-icon>card_giftcard</mat-icon>
+    <h3>No rewards yet</h3>
+    <p>Complete encounters and level up to earn exclusive discount coupons!</p>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && rewards.length > 0" class="rewards-content">
+    
+    <!-- Summary Stats -->
+    <div class="stats-grid">
+      <div class="stat-card active-stat">
+        <div class="stat-icon">
+          <mat-icon>check_circle</mat-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ activeRewards.length }}</div>
+          <div class="stat-label">Active Coupons</div>
+        </div>
+      </div>
+
+      <div class="stat-card used-stat">
+        <div class="stat-icon">
+          <mat-icon>done_all</mat-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ usedRewards.length }}</div>
+          <div class="stat-label">Used Coupons</div>
+        </div>
+      </div>
+
+      <div class="stat-card expired-stat">
+        <div class="stat-icon">
+          <mat-icon>schedule</mat-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ expiredRewards.length }}</div>
+          <div class="stat-label">Expired Coupons</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Rewards Section -->
+    <section class="rewards-section" *ngIf="activeRewards.length > 0">
+      <h3 class="active-coupons-title">
+        <mat-icon>local_activity</mat-icon>
+        Active Coupons
+      </h3>
+
+      <div class="rewards-grid">
+        <mat-card 
+          *ngFor="let reward of activeRewards"
+          class="reward-card active-card">
+          
+          <div class="reward-header">
+            <div class="level-badge">
+              <mat-icon>emoji_events</mat-icon>
+              Level {{ reward.level }}
+            </div>
+            <span class="status-chip" [ngClass]="getStatusClass(getRewardStatus(reward))">
+              <mat-icon>{{ getStatusIcon(getRewardStatus(reward)) }}</mat-icon>
+              {{ getStatusLabel(getRewardStatus(reward)) }}
+            </span>
+          </div>
+
+          <div class="reward-body">
+            <div class="discount-circle">
+              <div class="discount-value">{{ reward.discountPercentage }}%</div>
+              <div class="discount-label">OFF</div>
+            </div>
+
+            <div class="reward-details">
+              <h4 class="reward-title">{{ reward.description }}</h4>
+              
+              <div class="reward-info-row">
+                <mat-icon class="info-icon">confirmation_number</mat-icon>
+                <span class="info-label">Coupon Code:</span>
+              </div>
+              
+              <div class="coupon-code-container">
+                <code class="coupon-code">{{ reward.couponCode }}</code>
+                <button 
+                  mat-icon-button 
+                  (click)="copyCouponCode(reward.couponCode)"
+                  matTooltip="Copy code">
+                  <mat-icon>content_copy</mat-icon>
+                </button>
+              </div>
+
+              <div class="reward-dates">
+                <div class="date-item">
+                  <mat-icon>calendar_today</mat-icon>
+                  <span>Received: {{ formatDate(reward.grantedAt) }}</span>
+                </div>
+                <div class="date-item expires" *ngIf="reward.validUntil">
+                  <mat-icon>event</mat-icon>
+                  <span>Expires: {{ formatDate(reward.validUntil) }}</span>
+                  <span class="days-left" *ngIf="getDaysUntilExpiry(reward.validUntil) > 0">
+                    ({{ getDaysUntilExpiry(reward.validUntil) }} days left)
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <mat-card-actions class="reward-actions">
+            <button mat-raised-button color="primary" class="use-coupon-btn" (click)="goToShoppingCart()">
+              <mat-icon>shopping_cart</mat-icon>
+              Use on Tour Purchase
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+    </section>
+
+    <!-- Used Rewards Section -->
+    <section class="rewards-section" *ngIf="usedRewards.length > 0">
+      <h3 class="section-title">
+        <mat-icon>history</mat-icon>
+        Used Coupons
+      </h3>
+
+      <div class="rewards-grid">
+        <mat-card 
+          *ngFor="let reward of usedRewards"
+          class="reward-card used-card">
+          
+          <div class="reward-header">
+            <div class="level-badge">
+              <mat-icon>emoji_events</mat-icon>
+              Level {{ reward.level }}
+            </div>
+            <span class="status-chip" [ngClass]="getStatusClass(getRewardStatus(reward))">
+              <mat-icon>{{ getStatusIcon(getRewardStatus(reward)) }}</mat-icon>
+              {{ getStatusLabel(getRewardStatus(reward)) }}
+            </span>
+          </div>
+
+          <div class="reward-body">
+            <div class="discount-circle used-discount">
+              <div class="discount-value">{{ reward.discountPercentage }}%</div>
+              <div class="discount-label">OFF</div>
+            </div>
+
+            <div class="reward-details">
+              <h4 class="reward-title">{{ reward.description }}</h4>
+              
+              <div class="coupon-code-container">
+                <code class="coupon-code">{{ reward.couponCode }}</code>
+              </div>
+
+              <div class="reward-dates">
+                <div class="date-item">
+                  <mat-icon>calendar_today</mat-icon>
+                  <span>Received: {{ formatDate(reward.grantedAt) }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </mat-card>
+      </div>
+    </section>
+
+    <!-- Expired Rewards Section -->
+    <section class="rewards-section" *ngIf="expiredRewards.length > 0">
+      <h3 class="section-title">
+        <mat-icon>schedule</mat-icon>
+        Expired Coupons
+      </h3>
+
+      <div class="rewards-grid">
+        <mat-card 
+          *ngFor="let reward of expiredRewards"
+          class="reward-card expired-card">
+          
+          <div class="reward-header">
+            <div class="level-badge">
+              <mat-icon>emoji_events</mat-icon>
+              Level {{ reward.level }}
+            </div>
+            <span class="status-chip" [ngClass]="getStatusClass(getRewardStatus(reward))">
+              <mat-icon>{{ getStatusIcon(getRewardStatus(reward)) }}</mat-icon>
+              {{ getStatusLabel(getRewardStatus(reward)) }}
+            </span>
+          </div>
+
+          <div class="reward-body">
+            <div class="discount-circle expired-discount">
+              <div class="discount-value">{{ reward.discountPercentage }}%</div>
+              <div class="discount-label">OFF</div>
+            </div>
+
+            <div class="reward-details">
+              <h4 class="reward-title">{{ reward.description }}</h4>
+              
+              <div class="coupon-code-container">
+                <code class="coupon-code">{{ reward.couponCode }}</code>
+              </div>
+
+              <div class="reward-dates">
+                <div class="date-item">
+                  <mat-icon>calendar_today</mat-icon>
+                  <span>Received: {{ formatDate(reward.grantedAt) }}</span>
+                </div>
+                <div class="date-item expired-date">
+                  <mat-icon>event_busy</mat-icon>
+                  <span>Expired: {{ formatDate(reward.validUntil) }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </mat-card>
+      </div>
+    </section>
+
+  </div>
+</div>

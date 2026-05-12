@@ -1,0 +1,179 @@
+<div class="planner-container">
+  <!-- Header -->
+  <div class="planner-header">
+    <h1>Calendar {{ currentYear }}</h1>
+    
+    <div class="controls">
+      <button class="my-month-btn" *ngIf="viewMode === 'calendar'" (click)="goToMyMonth()">My Month</button>
+      <button class="my-month-btn" *ngIf="viewMode === 'list'" (click)="toggleToCalendarView()">My Calendar</button>
+      <button class="nav-btn" (click)="previousMonth()">←</button>
+      
+      <select [(ngModel)]="currentMonth" (change)="onMonthChange()" class="month-select">
+        <option *ngFor="let month of months" [value]="month.value">
+          {{ month.name }}
+        </option>
+      </select>
+      
+      <select [(ngModel)]="currentYear" (change)="onYearChange()" class="year-select">
+        <option *ngFor="let year of years" [value]="year">
+          {{ year }}
+        </option>
+      </select>
+      
+      <button class="nav-btn" (click)="nextMonth()">→</button>
+    </div>
+  </div>
+
+  <!-- DODAJ OVO - Suggestions Panel -->
+  <div class="suggestions-panel" *ngIf="suggestions.length > 0">
+    <div class="suggestions-header" (click)="toggleSuggestions()">
+      <div class="suggestions-title">
+        <h3>Plan Suggestions ({{ suggestions.length }})</h3>
+      </div>
+      <mat-icon class="toggle-icon">{{ showSuggestions ? 'expand_less' : 'expand_more' }}</mat-icon>
+    </div>
+    
+    <div class="suggestions-list" *ngIf="showSuggestions">
+       <div *ngFor="let suggestion of suggestions" 
+         class="suggestion-item"
+         [ngClass]="getSuggestionClass(suggestion.kind)"
+         (click)="onSuggestionClick(suggestion)">
+        <div class="suggestion-icon">
+          <mat-icon>{{ getSuggestionIcon(suggestion.kind) }}</mat-icon>
+        </div>
+        <div class="suggestion-content">
+          <div class="suggestion-date">{{ formatSuggestionDate(suggestion.date) }}</div>
+          <div class="suggestion-message">{{ suggestion.message }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- KRAJ Suggestions Panel -->
+
+  <!-- List View (My Month) -->
+  <div *ngIf="viewMode === 'list'" class="list-view">
+    <!-- List view header and back button removed as requested -->
+
+    <div *ngIf="getDaysWithEntries().length === 0" class="no-tours-message">
+      <p>No tours scheduled for this month.</p>
+      <button class="add-btn" (click)="openCreateDialog(getFirstDayOfCurrentMonth())">+ Add Tour</button>
+    </div>
+
+    <div class="days-list">
+      <div *ngFor="let dayWithEntry of getDaysWithEntries()" class="day-card">
+        <div class="day-card-header">
+          <div class="date-info">
+            <span class="day-number">{{ dayWithEntry.date.getDate() }}</span>
+            <span class="day-name">{{ dayWithEntry.date | date:'EEEE' }}</span>
+          </div>
+          <mat-icon *ngIf="isToday(dayWithEntry.date)" class="today-indicator">star</mat-icon>
+        </div>
+
+        <div class="day-card-content">
+          <!-- Schedule entries -->
+          <div *ngFor="let schedule of dayWithEntry.dayEntry.entries" class="tour-entry">
+            <div class="tour-entry-content">
+              <div class="tour-name">{{ schedule.tourName }}</div>
+              <div class="tour-time">
+                <mat-icon class="time-icon">schedule</mat-icon>
+                {{ schedule.start | date:'HH:mm' }} - {{ schedule.end | date:'HH:mm' }}
+              </div>
+              <!-- notes icon only in calendar grid, not in list view -->
+            </div>
+            <div class="tour-actions">
+              <button mat-icon-button class="action-btn edit-btn" (click)="editTour(schedule)" style="font-size:1.1rem; padding:2px 6px;">✏️</button>
+              <button mat-icon-button class="action-btn delete-btn" (click)="deleteTour(schedule)" style="font-size:1.1rem; padding:2px 6px;">🗑️</button>
+              <button mat-icon-button class="action-btn info-btn" (click)="openTourDetails(schedule)" style="display:flex;align-items:center;justify-content:center;">
+                <mat-icon aria-label="Tour info" style="font-size:22px; color:#1565c0; font-weight:bold; display:flex; align-items:center; justify-content:center;">info_outline</mat-icon>
+              </button>
+            </div>
+          </div>
+
+          <!-- Notes as sticky note -->
+          <div *ngIf="dayWithEntry.dayEntry.notes" class="sticky-note">
+            <span class="sticky-note-pin">📌</span>
+            <div class="sticky-note-header">
+              <h3>Day Notes</h3>
+            </div>
+            <div class="sticky-note-content">{{ dayWithEntry.dayEntry.notes }}</div>
+          </div>
+        </div>
+
+        <div class="day-card-actions">
+          <button *ngIf="isFutureOrToday(dayWithEntry.date)" 
+                  class="add-btn" 
+                  (click)="openCreateDialog(dayWithEntry.date)">
+            + Add Tour
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calendar Grid View -->
+  <div *ngIf="viewMode === 'calendar'" class="calendar">
+    <!-- Week day headers -->
+    <div class="week-header">
+      <div class="week-day" *ngFor="let day of weekDays">
+        {{ day }}
+      </div>
+    </div>
+
+    <!-- Calendar days -->
+    <div class="calendar-grid">
+      <div 
+        *ngFor="let date of calendarDays" 
+        class="day-cell"
+        [class.empty]="!date"
+        [class.today]="isToday(date)"
+        [class.past]="date && date < today && !isToday(date)"
+        [class.clickable]="date"
+        (click)="date && openDayDetails(date)">
+        
+        <div *ngIf="date" class="day-content">
+          <!-- Day number + exclamation if suggestion -->
+          <div class="day-number" style="display: flex; align-items: center; gap: 2px;">
+            {{ date.getDate() }}
+            <mat-icon *ngIf="hasSuggestionForDate(date)" class="calendar-suggestion-icon" title="Postoji sugestija">priority_high</mat-icon>
+          </div>
+          
+          <!-- Day entry (if exists) -->
+          <div *ngIf="getDayEntry(date) as dayEntry" class="day-entry">
+            <!-- Schedule entries -->
+            <div class="schedule-entries">
+              <div 
+                *ngFor="let schedule of dayEntry.entries" 
+                class="schedule-item">
+                <div class="schedule-info">
+                  <div class="schedule-tour-name">{{ schedule.tourName }}</div>
+                  <div class="schedule-time">
+                    {{ schedule.start | date:'HH:mm' }} - {{ schedule.end | date:'HH:mm' }}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Add button and notes icon -->
+            <div style="display: flex; align-items: center; gap: 4px;">
+              <button *ngIf="(isToday(date) || date > today)" class="add-schedule-btn" 
+                      (click)="openCreateDialog(date); $event.stopPropagation()" 
+                      title="Add new entry">
+                +
+              </button>
+              <span *ngIf="dayEntry.notes" class="calendar-notes-icon" title="Postoje beleške">📝</span>
+            </div>
+          </div>
+          <!-- If no entry exists for this day, show only add button -->
+          <div *ngIf="!getDayEntry(date)" class="no-entry">
+            <button *ngIf="(isToday(date) || date > today)" class="add-schedule-btn-large" 
+                    (click)="openCreateDialog(date); $event.stopPropagation()" 
+                    title="Schedule tour">
+              +
+            </button>
+          </div>
+        </div>
+        <!-- Star icon for today's date -->
+        <mat-icon *ngIf="isToday(date)" class="today-star-corner">star</mat-icon>
+      </div>
+    </div>
+  </div>
+</div>

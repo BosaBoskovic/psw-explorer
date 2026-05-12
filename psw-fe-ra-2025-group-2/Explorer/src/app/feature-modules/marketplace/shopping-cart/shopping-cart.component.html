@@ -1,0 +1,190 @@
+<div class="shopping-cart-container">
+  <!-- HEADER -->
+  <div class="cart-header">
+    <h1>🛒 My Shopping Cart</h1>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-spinner">
+    <div class="spinner"></div>
+    <p>Loading...</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-error">
+    <span class="alert-icon">⚠️</span>
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="successMessage" class="alert alert-success">
+    <span class="alert-icon">✓</span>
+    {{ successMessage }}
+  </div>
+
+
+
+  <div *ngIf="!isLoading && isEmpty" class="empty-cart">
+    <mat-icon class="empty-cart-icon">shopping_cart</mat-icon>
+    <p>Your shopping cart is empty</p>
+    <a routerLink="/tourist/tours" class="btn btn-primary">Browse tours</a>
+  </div>
+
+  <div class="cart-content">
+    <div class="tours-grid">
+      <div class="tour-card" *ngFor="let item of cart?.items">
+
+        <ng-container *ngIf="getTourForItem(item) as t; else loadingTour">
+
+          <!-- Tour Title Section -->
+          <div class="tour-title-section">
+            <h3 class="tour-name">{{ t.name }}</h3>
+            <div class="difficulty-badge" [ngClass]="'difficulty-' + t.difficulty">
+              {{ getDifficultyLabel(t.difficulty) }}
+            </div>
+          </div>
+
+          <img
+            *ngIf="t.coverImageUrl"
+            class="tour-cover"
+            [src]="t.coverImageUrl"
+            [alt]="t.name"
+          />
+
+          <div class="tour-meta-row">
+            <span class="meta-pill" *ngIf="t.lengthKm !== undefined && t.lengthKm !== null">
+              <mat-icon>straighten</mat-icon>
+              {{ formatLengthKm(t.lengthKm) }}
+            </span>
+
+            <span class="meta-pill" *ngIf="getDurationMinutes(t, 0) !== null">
+              <mat-icon>directions_walk</mat-icon>
+              {{ formatMinutes(getDurationMinutes(t, 0)) }}
+            </span>
+
+            <span class="meta-pill" *ngIf="getDurationMinutes(t, 1) !== null">
+              <mat-icon>directions_bike</mat-icon>
+              {{ formatMinutes(getDurationMinutes(t, 1)) }}
+            </span>
+
+            <span class="meta-pill" *ngIf="getDurationMinutes(t, 2) !== null">
+              <mat-icon>directions_car</mat-icon>
+              {{ formatMinutes(getDurationMinutes(t, 2)) }}
+            </span>
+          </div>
+
+          <!-- Key points -->
+          <p class="tour-description">
+            {{ getKeyPointsText(t) }}
+          </p>
+
+          <!-- Price -->
+          <p class="tour-description">
+            Price: {{ formatPrice(item.price.amount, item.price.currency) }}
+          </p>
+
+          <!-- Actions -->
+          <div class="tour-actions">
+            <button
+              (click)="removeItem(item)"
+              mat-raised-button
+              class="btn-reviews"
+              [disabled]="isLoading"
+            >
+              Remove
+            </button>
+          </div>
+        </ng-container>
+
+        <ng-template #loadingTour>
+          <p class="tour-description">Loading tour details...</p>
+        </ng-template>
+      </div>
+    </div>
+  
+  
+
+   <div class="cart-summary">
+      <div class="summary-header">
+        <h3>Order Summary</h3>
+      </div>
+      
+      <div class="summary-content">
+        <div class="summary-row">
+          <span>Number of items:</span>
+          <span>{{ cart?.items?.length || 0 }}</span>
+        </div>
+
+        <!-- COUPON SECTION -->
+        <div class="coupon-section">
+          <h3 class="coupon-title">Have a coupon?</h3>
+
+          <div class="coupon-box">
+            <input
+              type="text"
+              class="coupon-input"
+              [(ngModel)]="couponCode"
+              placeholder="Enter coupon code"
+              [disabled]="appliedCoupon !== null"
+              (keyup.enter)="applyCoupon()"
+            />
+
+            <button
+              *ngIf="!appliedCoupon"
+              class="btn btn-coupon-apply"
+              (click)="applyCoupon()"
+              [disabled]="!couponCode || isLoading">
+              Apply
+            </button>
+
+            <button
+              *ngIf="appliedCoupon"
+              class="btn btn-coupon-remove"
+              (click)="removeCoupon()"
+              [disabled]="isLoading">
+              ✕
+            </button>
+          </div>
+
+          <div *ngIf="appliedCoupon" class="coupon-active">
+            <span class="coupon-badge">{{ appliedCoupon.code }}</span>
+            <span class="coupon-text">
+              {{ appliedCoupon.discountPercentage }}% discount applied
+            </span>
+          </div>
+        </div>
+
+        <!-- PRICE BREAKDOWN -->
+        <div class="summary-row" *ngIf="appliedCoupon">
+          <span>Subtotal:</span>
+          <span>{{ formatPrice(cart?.totalPrice?.amount || 0, cart?.totalPrice?.currency || 'RSD') }}</span>
+        </div>
+
+        <div class="summary-row coupon-discount-row" *ngIf="appliedCoupon">
+          <span>Discount ({{ appliedCoupon.discountPercentage }}%):</span>
+          <span class="discount-amount">-{{ formatPrice(discountAmount, cart?.totalPrice?.currency || 'RSD') }}</span>
+        </div>
+
+        <div class="summary-row total">
+          <span>Total:</span>
+          <span class="total-price">
+            {{ formatPrice(appliedCoupon ? finalPrice : (cart?.totalPrice?.amount || 0), cart?.totalPrice?.currency || 'RSD') }}
+          </span>
+        </div>
+        
+        <div class="cart-actions">
+          <button 
+            class="btn btn-secondary" 
+            (click)="clearCart()"
+            [disabled]="isLoading || isEmpty">
+            Empty cart
+          </button>
+          <button 
+            class="btn btn-primary" 
+            type="button"
+            [disabled]="isLoading || isEmpty"
+            (click)="onCheckout()">
+            Proceed to checkout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

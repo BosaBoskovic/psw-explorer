@@ -1,0 +1,94 @@
+<div class="position-simulator-container">
+  <div class="header">
+    <h1>
+      <mat-icon>my_location</mat-icon>
+      Tourist Position Simulator
+    </h1>
+    <p class="subtitle">Click on the map to set your current position</p>
+  </div>
+
+  <!-- Status Messages -->
+  <div class="message-container">
+    <div class="success-message" *ngIf="successMessage">
+      <mat-icon>check_circle</mat-icon>
+      {{ successMessage }}
+    </div>
+    
+    <div class="error-message" *ngIf="errorMessage">
+      <mat-icon>error</mat-icon>
+      {{ errorMessage }}
+    </div>
+  </div>
+
+  <!-- Info Panel -->
+  <div class="info-panel">
+    <div class="info-card">
+      <mat-icon class="info-icon">info</mat-icon>
+      <div class="info-content">
+        <h3>Current Position</h3>
+        <p class="coordinates">{{ getCurrentCoordinates() }}</p>
+        <p class="status" *ngIf="hasPosition">
+          ✓ Position is saved
+        </p>
+        <p class="no-position" *ngIf="!hasPosition">
+          No position set yet. Click on the map to set your position.
+        </p>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button 
+        mat-raised-button 
+        class="explorer-btn"
+        (click)="loadCurrentPosition()"
+        [disabled]="isLoading">
+        <mat-icon>refresh</mat-icon>
+        Refresh Position
+      </button>
+
+      <button 
+        mat-raised-button 
+        class="explorer-btn"
+        (click)="clearPosition()"
+        [disabled]="isLoading || currentPosition.length === 0">
+        <mat-icon>clear</mat-icon>
+        Clear Display
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" *ngIf="isLoading">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Updating position...</p>
+  </div>
+
+  <!-- Map -->
+  <div class="map-container">
+    <xp-map 
+      [waypoints]="currentPosition"
+      [enableRouting]="false"
+      [readonly]="false"
+      [autoFitBounds]="false"
+      [centerLat]="defaultLat"
+      [centerLng]="defaultLng"
+      (pointSelected)="onMapClick($event)">
+    </xp-map>
+  </div>
+
+  <!-- Instructions -->
+  <div class="instructions">
+    <h3>
+      <mat-icon>help_outline</mat-icon>
+      How to use
+    </h3>
+    <ol>
+      <li>Click anywhere on the map to set your position</li>
+      <li>Your position will be automatically saved to the server</li>
+      <li>The marker shows your current location</li>
+      <li>Click "Refresh Position" to reload your saved position from the server</li>
+      <li>Click "Clear Display" to remove the marker from the map (position remains saved)</li>
+    </ol>
+  </div>
+</div>

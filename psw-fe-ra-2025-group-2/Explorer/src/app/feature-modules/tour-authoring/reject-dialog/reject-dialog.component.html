@@ -1,0 +1,49 @@
+<h2 mat-dialog-title>
+  <mat-icon>cancel</mat-icon>
+  Reject request
+</h2>
+
+<mat-dialog-content>
+  <p class="dialog-message">
+    Are you sure you want to reject the public keypoint request?
+    <strong>"{{ data.keyPointName }}"</strong>?
+  </p>
+
+  <form [formGroup]="rejectForm">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Reason for rejection (optional)</mat-label>
+      <textarea 
+        matInput 
+        formControlName="reason"
+        placeholder="Enter a reason for rejection..."
+        rows="4"
+        maxlength="500">
+      </textarea>
+      <mat-hint align="end">
+        {{ getRemainingCharacters() }} / 500 characters left
+      </mat-hint>
+      <mat-error *ngIf="rejectForm.get('reason')?.hasError('maxlength')">
+        The reason cannot be longer than 500 characters
+      </mat-error>
+    </mat-form-field>
+  </form>
+
+  <div class="warning-note">
+    <mat-icon>info</mat-icon>
+    <span>The author will be notified of the rejection of the request.</span>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">
+    Cancel
+  </button>
+  <button 
+    mat-raised-button 
+    color="warn" 
+    (click)="onReject()"
+    [disabled]="rejectForm.invalid">
+    <mat-icon>close</mat-icon>
+    Reject request
+  </button>
+</mat-dialog-actions>

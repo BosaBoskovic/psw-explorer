@@ -1,0 +1,246 @@
+<div class="rewards-info-container">
+  <div class="header">
+    <h2>
+      <mat-icon>emoji_events</mat-icon>
+      Level Rewards System
+    </h2>
+    <button 
+      mat-icon-button 
+      (click)="loadData()" 
+      matTooltip="Refresh">
+      <mat-icon>refresh</mat-icon>
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner></mat-spinner>
+    <p>Loading rewards information...</p>
+  </div>
+
+  <div *ngIf="errorMessage && !isLoading" class="error-container">
+    <mat-icon>error</mat-icon>
+    <p>{{ errorMessage }}</p>
+    <button mat-raised-button color="primary" (click)="loadData()">
+      Try again
+    </button>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage" class="rewards-content">
+    
+    <!-- Current Progress Card -->
+    <mat-card class="progress-card" *ngIf="progress">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>account_circle</mat-icon>
+          Your Progress
+        </mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="current-level-display">
+          <div class="level-circle">
+            <div class="level-number">{{ progress.level }}</div>
+            <div class="level-label">Current Level</div>
+          </div>
+
+          <div class="xp-info">
+            <div class="xp-label">Total Experience Points</div>
+            <div class="xp-value">{{ progress.totalXp }} XP</div>
+          </div>
+        </div>
+
+        <div class="next-reward-progress" *ngIf="getProgressToNextReward() as nextReward">
+          <div class="progress-header">
+            <span class="progress-label">Progress to Level {{ nextReward.next }}</span>
+            <span class="progress-percentage">{{ nextReward.percentage | number:'1.0-0' }}%</span>
+          </div>
+          
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" [style.width.%]="nextReward.percentage"></div>
+          </div>
+
+          <div class="progress-hint">
+            Level {{ nextReward.current }} → Level {{ nextReward.next }}
+          </div>
+        </div>
+
+        <div class="max-level-message" *ngIf="!getProgressToNextReward()">
+          <mat-icon>verified</mat-icon>
+          <p>Congratulations! You've reached all major reward milestones!</p>
+          <p class="bonus-info">Continue leveling up to earn bonus 10% coupons every 5 levels.</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- How It Works Section -->
+    <section class="info-section">
+      <h3 class="section-title">
+        <mat-icon>info</mat-icon>
+        How Rewards Work
+      </h3>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-icon">
+            <mat-icon>explore</mat-icon>
+          </div>
+          <h4>Complete Encounters</h4>
+          <p>Earn XP by completing various encounters around the world.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">
+            <mat-icon>trending_up</mat-icon>
+          </div>
+          <h4>Level Up</h4>
+          <p>Accumulate XP to increase your level and unlock rewards.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">
+            <mat-icon>card_giftcard</mat-icon>
+          </div>
+          <h4>Get Coupons</h4>
+          <p>Receive discount coupons automatically when you reach reward levels.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">
+            <mat-icon>shopping_cart</mat-icon>
+          </div>
+          <h4>Use Discounts</h4>
+          <p>Apply your coupons when purchasing tours to save money.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Level Rewards List -->
+    <section class="levels-section">
+      <h3 class="section-title">
+        <mat-icon>emoji_events</mat-icon>
+        Reward Levels
+      </h3>
+
+      <div class="levels-timeline">
+        <div 
+          *ngFor="let reward of levelRewards; let i = index"
+          class="level-item"
+          [ngClass]="getLevelStatusClass(reward.level)">
+          
+          <div class="level-connector" *ngIf="i < levelRewards.length - 1"></div>
+
+          <div class="level-marker">
+            <div class="level-number-small">{{ reward.level }}</div>
+            <mat-icon class="level-icon">
+              {{ getLevelStatus(reward.level) === 'completed' ? 'check_circle' : 
+                 getLevelStatus(reward.level) === 'current' ? 'radio_button_checked' : 
+                 'radio_button_unchecked' }}
+            </mat-icon>
+          </div>
+
+          <mat-card class="level-card">
+            <div class="level-card-header">
+              <div class="level-badge-large">
+                <mat-icon>emoji_events</mat-icon>
+                Level {{ reward.level }}
+              </div>
+
+              <div class="discount-badge">
+                <span class="discount-amount">{{ reward.discountPercentage }}%</span>
+                <span class="discount-label">OFF</span>
+              </div>
+            </div>
+
+            <div class="level-card-body">
+              <h4 class="reward-description">{{ reward.description }}</h4>
+
+              <div class="reward-features">
+                <div class="feature-item">
+                  <mat-icon>confirmation_number</mat-icon>
+                  <span>{{ reward.discountPercentage }}% discount coupon</span>
+                </div>
+
+                <div class="feature-item">
+                  <mat-icon>schedule</mat-icon>
+                  <span>Valid for {{ reward.couponValidityDays }} days</span>
+                </div>
+
+                <div class="feature-item" *ngIf="reward.level === 10">
+                  <mat-icon>add_circle</mat-icon>
+                  <span><strong>BONUS:</strong> Unlock encounter creation</span>
+                </div>
+
+                <div class="feature-item" *ngIf="reward.level === 30">
+                  <mat-icon>stars</mat-icon>
+                  <span><strong>MAXIMUM:</strong> Highest discount level</span>
+                </div>
+              </div>
+
+              <div class="level-status-info">
+                <span class="status-badge" [ngClass]="getLevelStatusClass(reward.level)">
+                  <mat-icon>
+                    {{ getLevelStatus(reward.level) === 'completed' ? 'check_circle' : 
+                       getLevelStatus(reward.level) === 'current' ? 'star' : 
+                       'lock' }}
+                  </mat-icon>
+                  {{ getLevelStatus(reward.level) === 'completed' ? 'Unlocked' : 
+                     getLevelStatus(reward.level) === 'current' ? 'Current Level' : 
+                     'Locked' }}
+                </span>
+              </div>
+            </div>
+          </mat-card>
+        </div>
+
+        <!-- Beyond Level 30 Info -->
+        <div class="level-item bonus-level">
+          <div class="level-marker bonus-marker">
+            <div class="level-number-small">35+</div>
+            <mat-icon class="level-icon">all_inclusive</mat-icon>
+          </div>
+
+          <mat-card class="level-card bonus-card">
+            <div class="level-card-header">
+              <div class="level-badge-large bonus-badge">
+                <mat-icon>auto_awesome</mat-icon>
+                Levels 35, 40, 45...
+              </div>
+
+              <div class="discount-badge bonus-discount">
+                <span class="discount-amount">10%</span>
+                <span class="discount-label">OFF</span>
+              </div>
+            </div>
+
+            <div class="level-card-body">
+              <h4 class="reward-description">🎁 Continuous Bonus Rewards!</h4>
+
+              <div class="reward-features">
+                <div class="feature-item">
+                  <mat-icon>redeem</mat-icon>
+                  <span>Get 10% coupon every 5 levels after 30</span>
+                </div>
+
+                <div class="feature-item">
+                  <mat-icon>trending_up</mat-icon>
+                  <span>No level cap - keep earning rewards!</span>
+                </div>
+
+                <div class="feature-item">
+                  <mat-icon>schedule</mat-icon>
+                  <span>Each bonus coupon valid for 30 days</span>
+                </div>
+              </div>
+
+              <p class="bonus-explanation">
+                After reaching Level 30, you'll continue to receive 10% discount coupons 
+                at every fifth level (35, 40, 45, 50, etc.). There's no limit to how far you can go!
+              </p>
+            </div>
+          </mat-card>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>

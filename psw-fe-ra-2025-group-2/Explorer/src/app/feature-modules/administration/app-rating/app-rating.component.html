@@ -1,0 +1,79 @@
+<div class="container">
+  <h1>Application Ratings</h1>
+  <hr>
+
+  <!-- Forma za ocenu -->
+<div *ngIf="!authService.isAdmin() && (!hasUserRated || isEditMode)" class="rating-form-wrapper">
+  <form (ngSubmit)="addOrUpdateRating()" #ratingForm="ngForm" class="rating-form">
+    
+    <!-- Zvezdice za ocenu -->
+    <div class="star-rating">
+      <ng-container *ngFor="let star of [1,2,3,4,5]">
+        <span 
+          class="star" 
+          [class.filled]="star <= (hoverScore || formScore || 0)"
+          (click)="formScore = star"
+          (mouseenter)="hoverScore = star"
+          (mouseleave)="hoverScore = 0">
+          &#9733;
+        </span>
+      </ng-container>
+    </div>
+
+    <!-- Komentar -->
+    <input type="text" placeholder="Comment" [(ngModel)]="formComment" name="comment">
+
+    <button type="submit" [disabled]="formScore === null">
+      {{ isEditMode ? 'Update' : 'Add' }} Rating
+    </button>
+    <button type="button" *ngIf="isEditMode" (click)="resetForm()">Cancel</button>
+  </form>
+</div>
+
+
+  <!-- Lista ocena -->
+  <table class="table-custom">
+    <thead>
+      <tr>
+        <th>Score</th>
+        <th>Comment</th>
+        <th>Date Info</th>
+        <th>Actions</th> 
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let rating of appRatings">
+        <td class="score-cell">
+          <div class="star-rating">
+            <ng-container *ngFor="let star of [1,2,3,4,5]">
+              <span class="star" [class.filled]="star <= (rating.score || 0)">
+                &#9733;
+              </span>
+            </ng-container>
+          </div>
+        </td>
+        <td>{{ rating.comment }}</td>
+        <td class="date-cell">
+          <div>Created: {{ rating.createdAt | date: 'dd.MM.yyyy. HH:mm' }}</div>
+          <div *ngIf="authService.isAdmin() && rating.updatedAt" class="edited-note">
+            (Edited: {{ rating.updatedAt | date: 'dd.MM.yyyy. HH:mm' }})
+          </div>
+        </td>
+        <td class="actions-cell">
+          <button class="btn-edit" (click)="editRating(rating)">Edit</button>
+          <button class="btn-delete" (click)="rating.id && deleteRating(rating.id)">Delete</button>
+        </td>
+      </tr>
+
+      <tr *ngIf="appRatings.length === 0">
+        <td colspan="4" class="no-ratings-cell">No ratings found.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pagination" *ngIf="authService.isAdmin()">
+    <button (click)="prevPage()" [disabled]="page === 1">Previous</button>
+    <span>Page {{ page }} of {{ Math.ceil(totalCount / pageSize) }}</span>
+    <button (click)="nextPage()" [disabled]="page >= Math.ceil(totalCount / pageSize)">Next</button>
+  </div>
+</div>

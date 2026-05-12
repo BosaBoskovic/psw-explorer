@@ -1,0 +1,40 @@
+<div class="submit-public-key-point-container">
+  <form [formGroup]="submitForm" (ngSubmit)="onSubmit()">
+    
+    <div class="checkbox-wrapper">
+      <mat-checkbox 
+        formControlName="suggestForPublic"
+        color="primary">
+        Suggest for public use
+      </mat-checkbox>
+      <mat-icon 
+        matTooltip="If you select this option, your key point will be sent to an administrator for approval and may become available to other authors."
+        class="info-icon">
+        info
+      </mat-icon>
+    </div>
+
+    <button 
+      *ngIf="suggestForPublic?.value"
+      mat-raised-button 
+      color="primary" 
+      type="submit"
+      [disabled]="isSubmitting"
+      class="submit-button">
+      <mat-icon *ngIf="!isSubmitting">send</mat-icon>
+      <mat-spinner *ngIf="isSubmitting" diameter="20"></mat-spinner>
+      {{ isSubmitting ? 'Sending...' : 'Submit request' }}
+    </button>
+
+    <div *ngIf="successMessage" class="success-message">
+      <mat-icon>check_circle</mat-icon>
+      {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      <mat-icon>error</mat-icon>
+      {{ errorMessage }}
+    </div>
+
+  </form>
+</div>

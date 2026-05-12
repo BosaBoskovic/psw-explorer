@@ -1,0 +1,84 @@
+<mat-dialog-content>
+  <!-- Bundle Name + Status -->
+  <div class="bundle-header">
+    <h2 class="bundle-name">{{ bundle?.name }}</h2>
+
+    <!-- ako nemaš status na turist strani, možeš ostaviti samo "published" look -->
+    <span class="status-badge status-published">
+      {{ bundle?.status ?? 'PUBLISHED' }}
+    </span>
+  </div>
+
+  <!-- Price Summary -->
+  <div class="price-summary" *ngIf="bundle">
+    <div class="price-row">
+      <span>Bundle price:</span>
+      <strong class="bundle-price">{{ bundle.price }} €</strong>
+    </div>
+
+    <div class="price-row" *ngIf="bundle.totalToursPrice != null">
+      <span>Original price:</span>
+      <span class="original-price">{{ bundle.totalToursPrice }} €</span>
+    </div>
+  </div>
+
+  <!-- Savings Badge -->
+  <div class="savings-badge"
+       *ngIf="bundle?.totalToursPrice != null && bundle.totalToursPrice > bundle.price">
+    <mat-icon>savings</mat-icon>
+    <span>
+      You save <strong>{{ (bundle.totalToursPrice - bundle.price) | number:'1.0-2' }} €</strong>
+      ({{ ((bundle.totalToursPrice - bundle.price) / bundle.totalToursPrice * 100) | number:'1.0-1' }}%)
+    </span>
+  </div>
+
+  <!-- Tours Section -->
+  <div class="tours-section">
+    <h3>
+      <mat-icon>tour</mat-icon>
+      Included tours ({{ bundle?.tourIds?.length || 0 }})
+    </h3>
+
+    <div *ngIf="loading" class="loading">
+      <mat-spinner diameter="30"></mat-spinner>
+    </div>
+
+    <!-- error -->
+    <div *ngIf="errorMessage" class="error-message">
+      <mat-icon>error</mat-icon>
+      {{ errorMessage }}
+    </div>
+
+    <!-- list -->
+    <div class="tours-list" *ngIf="!loading && !errorMessage && tours.length > 0">
+      <div class="tour-item" *ngFor="let tour of tours">
+        <div class="tour-header">
+          <span class="tour-name">{{ tour.name }}</span>
+          <span class="tour-price">
+            {{
+              (tour.price?.amount ?? tour.price) 
+            }} €
+          </span>
+        </div>
+
+        <p class="tour-description" *ngIf="tour.description">{{ tour.description }}</p>
+
+        <div class="tour-meta">
+          <span class="meta-item" *ngIf="tour.difficulty !== undefined && tour.difficulty !== null">
+            <mat-icon>terrain</mat-icon>
+            {{ tour.difficulty === 0 ? 'Easy' : tour.difficulty === 1 ? 'Medium' : 'Hard' }}
+          </span>
+
+          <span class="meta-item" *ngIf="tour.lengthKm">
+            <mat-icon>straighten</mat-icon>
+            {{ tour.lengthKm }} km
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button (click)="close()">Close</button>
+</mat-dialog-actions>

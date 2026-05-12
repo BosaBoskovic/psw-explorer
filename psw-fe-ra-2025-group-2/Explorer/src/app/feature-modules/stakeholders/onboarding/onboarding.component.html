@@ -1,0 +1,40 @@
+<div class="onboarding-overlay" *ngIf="shouldShow">
+    <div class="onboarding-card">
+      
+        <div class="image-container">
+            <div class="circle-bg">
+              <mat-icon class="mountain-icon">{{ getIcon() }}</mat-icon>
+            </div>
+          </div>
+  
+      <div class="content" *ngIf="slides.length > 0">
+        <h2 class="title">{{ slides[currentSlideIndex].title }}</h2>
+        
+        <div class="body-text-container">
+           <p class="body-text">{{ slides[currentSlideIndex].bodyText }}</p>
+        </div>
+      </div>
+  
+      <div class="dots-container">
+        <span *ngFor="let slide of slides; let i = index" 
+              [class.active]="i === currentSlideIndex" 
+              class="dot"
+              (click)="goToSlide(i)"> </span>
+      </div>
+  
+      <div class="footer-buttons">
+        <button class="btn-skip" (click)="skip()">Skip</button>
+
+        <button class="btn-next" *ngIf="!isLastSlide()" (click)="nextSlide()">
+          Next
+        </button>
+      
+        <button class="btn-primary-action" *ngIf="isLastSlide()" (click)="exploreTours()">
+        {{ (slides[currentSlideIndex]?.role === 1) ? 'Create Your First Tour' : 'Explore Tours' }}
+        </button>
+      
+        
+      </div>
+  
+    </div>
+  </div>

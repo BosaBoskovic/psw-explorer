@@ -1,0 +1,27 @@
+<div class="badges-card">
+  <div class="header">
+    <div>
+      <h2>Club badges</h2>
+      <p>Earned by total XP of all club members.</p>
+    </div>
+
+    <button mat-stroked-button type="button" (click)="recalculate()" [disabled]="loading">
+      Refresh
+    </button>
+  </div>
+
+  <mat-progress-bar *ngIf="loading" mode="indeterminate"></mat-progress-bar>
+
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div *ngIf="!loading && milestones.length === 0 && !error" class="empty">
+    No badges yet. Reach 500 XP together to unlock the first badge.
+  </div>
+
+  <div class="grid" *ngIf="!loading && milestones.length > 0">
+    <div class="badge" *ngFor="let m of milestones">
+      <img [src]="badgeIcon(m)" [alt]="m + ' XP'" />
+      <div class="label">{{ m }} XP</div>
+    </div>
+  </div>
+</div>

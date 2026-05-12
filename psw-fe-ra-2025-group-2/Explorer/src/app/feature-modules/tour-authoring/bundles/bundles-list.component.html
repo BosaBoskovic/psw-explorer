@@ -1,0 +1,123 @@
+<div class="bundles-page">
+  <!-- HEADER -->
+  <div class="bundles-header">
+    <h1>My Bundles</h1>
+    <button mat-raised-button color="primary" (click)="createBundle()">
+      <mat-icon>add</mat-icon>
+      Create New Bundle
+      
+    </button>
+  </div>
+
+  <!-- LOADING STATE -->
+  <div *ngIf="loading" class="loading-container">
+    <p>Loading bundles...</p>
+  </div>
+
+  <!-- ERROR STATE -->
+  <div *ngIf="errorMessage && !loading" class="error-message">
+    <mat-icon>error</mat-icon>
+    {{ errorMessage }}
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div *ngIf="!loading && !errorMessage && bundles.length === 0" class="empty-state">
+    <mat-icon>inventory_2</mat-icon>
+    <h2>No bundles yet</h2>
+    <p>Create your first bundle by combining multiple tours into a package deal.</p>
+  
+  </div>
+
+  <!-- BUNDLES GRID -->
+  <div *ngIf="!loading && bundles.length > 0" class="bundles-grid">
+    <div *ngFor="let bundle of bundles" class="bundle-card">
+      <!-- Card Header -->
+      <div class="card-header">
+        <h3>{{ bundle.name }}</h3>
+        <span class="status-badge" [ngClass]="getStatusClass(bundle.status)">
+          {{ getStatusLabel(bundle.status) }}
+        </span>
+      </div>
+
+      <!-- Card Content -->
+      <div class="card-content">
+        <!-- Price Info -->
+        <div class="info-row price-info">
+          <mat-icon>sell</mat-icon>
+          <div class="price-details">
+            <span class="bundle-price">{{ bundle.price }} AC</span>
+            <span class="original-price">Original: {{ bundle.totalToursPrice }} AC</span>
+          </div>
+        </div>
+
+        <!-- Savings Badge (ispod cene) -->
+        <div class="savings-badge" *ngIf="calculateSavings(bundle) > 0">
+          <mat-icon>savings</mat-icon>
+          <span>Save <strong>{{ calculateSavings(bundle) | number:'1.0-2' }} AC</strong> ({{ getSavingsPercentage(bundle) | number:'1.0-1' }}%)</span>
+        </div>
+
+        <!-- Tours Count -->
+        <div class="info-row tours-info">
+          <mat-icon>tour</mat-icon>
+          <span>{{ bundle.tourIds.length }} tours included</span>
+        </div>
+
+        <!-- Dates -->
+        <div class="dates">
+          <small>Created: {{ bundle.createdAt | date:'short' }}</small>
+          <small *ngIf="bundle.updatedAt !== bundle.createdAt">
+            Updated: {{ bundle.updatedAt | date:'short' }}
+          </small>
+        </div>
+      </div>
+
+      <!-- Card Actions -->
+      <div class="card-actions">
+        <!-- View - always visible -->
+        <button mat-button (click)="viewBundle(bundle)">
+          <mat-icon>visibility</mat-icon>
+          View
+        </button>
+
+        <!-- Edit (only Draft) -->
+        <button 
+          mat-button 
+          *ngIf="isDraft(bundle.status)"
+          (click)="editBundle(bundle.id)">
+          <mat-icon>edit</mat-icon>
+          Edit
+        </button>
+
+        <!-- Publish (Draft or Archived) -->
+        <button 
+          mat-raised-button 
+          color="primary"
+          *ngIf="isDraft(bundle.status) || isArchived(bundle.status)"
+          (click)="publishBundle(bundle)">
+          <mat-icon>publish</mat-icon>
+          Publish
+        </button>
+
+        <!-- Archive (only Published) -->
+        <button 
+          mat-raised-button 
+          color="warn"
+          *ngIf="isPublished(bundle.status)"
+          (click)="archiveBundle(bundle)">
+          <mat-icon>archive</mat-icon>
+          Archive
+        </button>
+
+        <!-- Delete (only Draft) -->
+        <button 
+          mat-button 
+          color="warn"
+          *ngIf="isDraft(bundle.status)"
+          (click)="deleteBundle(bundle)">
+          <mat-icon>delete</mat-icon>
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

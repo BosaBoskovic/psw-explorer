@@ -1,0 +1,55 @@
+<div class="tours-page">
+  
+  <!-- Header -->
+  <div class="tours-header">
+    <h1>My Tours</h1>
+  </div>
+  
+  <!-- Empty State -->
+  <p *ngIf="tours.length === 0" class="empty-message">
+    You don't have any tours yet. Purchase or create a tour to get started.
+  </p>
+  
+  <!-- Tours Grid -->
+  <div class="tours-grid" *ngIf="tours.length > 0">
+    <div class="tour-card" *ngFor="let t of tours">
+      
+      <!-- Tour Title Section -->
+      <div class="tour-title-section">
+        <h3 class="tour-name">{{ t.name }}</h3>
+        <div class="difficulty-badge" [ngClass]="'difficulty-' + t.difficulty">
+          {{ getDifficultyLabel(t.difficulty) }}
+        </div>
+      </div>
+      
+      <!-- Tour Description -->
+      <p class="tour-description">
+        {{ t.description }}
+      </p>
+      
+      <!-- Tour Actions -->
+      <div class="tour-actions">
+        <button
+          (click)="onStart(t)"
+          mat-raised-button
+          class="btn-start"
+          *ngIf="!t.isActive && t.canBeStarted">
+          Start Tour
+        </button>
+        <button
+          (click)="onStart(t)"
+          mat-raised-button
+          class="btn-continue"
+          *ngIf="t.isActive && t.canBeStarted">
+          Continue Tour
+        </button>
+        <button
+          (click)="onShowReviews(t)"
+          mat-raised-button
+          class="btn-reviews">
+          Reviews
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

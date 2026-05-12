@@ -1,0 +1,141 @@
+<mat-toolbar class="navbar">
+
+  <!-- LEFT: LOGO -->
+  <div class="navbar-left">
+    <a class="logo" routerLink="/home">Explorer</a>
+  </div>
+
+  <!-- RIGHT: AUTH -->
+  <div class="navbar-right">
+
+    <button class="btn btn-secondary" [routerLink]="['/search']">
+      Explore
+    </button>
+    
+    <xp-cart-icon *ngIf="user && user.role === 'tourist'"></xp-cart-icon>
+    <button *ngIf="user && user.role === 'tourist'" mat-icon-button [routerLink]="['/tourist/notifications']" matTooltip="Notifications">
+      <mat-icon>notifications</mat-icon>
+    </button>
+
+    <ng-container *ngIf="user && (user.role === 'administrator' || user.role === 'tourist')">
+    <button
+      mat-icon-button
+      matTooltip="Help & Support"
+      (click)="openHelp($event)">
+      <mat-icon style="color: black;">help_outline</mat-icon>
+    </button>
+
+    </ng-container>
+    <xp-help-modal #helpModal></xp-help-modal>
+
+    <!-- Admin Deposit Button -->
+    <button *ngIf="user && user.role === 'administrator'" 
+    mat-icon-button 
+    [routerLink]="['/administration/wallet-deposit']" 
+    matTooltip="Deposit Adventure Coins">
+    <mat-icon>account_balance_wallet</mat-icon>
+    </button>
+
+    <!-- Emergency quick access (TOURIST only) -->
+    <button
+      *ngIf="user && user.role === 'tourist'"
+      mat-icon-button
+      class="emergency-nav-btn"
+      [routerLink]="['/tourist/emergency']"
+      (click)="closeAllMenus()"
+      matTooltip="Emergency mode"
+      matBadge="SOS"
+      matBadgeSize="small"
+      matBadgeOverlap="true">
+      <mat-icon>warning</mat-icon>
+    </button>
+
+    <button *ngIf="isLoggedIn" mat-icon-button class="profile-icon-btn" (click)="toggleProfileMenu()" matTooltip="Profile">
+      <mat-icon>person</mat-icon>
+    </button>
+
+    <button mat-icon-button class="burger-btn" (click)="toggleBurgerMenu()" matTooltip="Menu">
+      <mat-icon>menu</mat-icon>
+    </button>
+
+    <button *ngIf="!user || user.username === ''" class="btn btn-primary" routerLink="/login">
+      Login
+    </button>
+
+  </div>
+
+</mat-toolbar>
+
+<!-- PROFILE MENU -->
+<div class="side-menu profile-menu" *ngIf="profileMenuOpen && user?.username !== ''">
+  <a routerLink="/profile" (click)="closeAllMenus()">My Profile</a>
+
+  <a *ngIf="user?.role === 'tourist'" routerLink="/tourist/tours-view" (click)="closeAllMenus()">My Tours</a>
+  <a *ngIf="user?.role === 'tourist'" routerLink="/tourist/diaries" (click)="closeAllMenus()">My Diaries</a>
+  <a *ngIf="user?.role === 'tourist'" routerLink="/tourist-equipment" (click)="closeAllMenus()">My Equipment</a>
+  <a *ngIf="user?.role === 'tourist'" routerLink="/tourist/preferences" (click)="closeAllMenus()">My Preferences</a>
+  <a *ngIf="user?.role === 'tourist'" routerLink="/tourist/wallet" (click)="closeAllMenus()">My Wallet</a>
+
+
+  <a *ngIf="user?.role === 'author'" routerLink="/author/tours" (click)="closeAllMenus()">My Tours</a>
+  
+  <a *ngIf="user?.role === 'author'" routerLink="/author/coupons" (click)="closeAllMenus()">My Coupons</a>
+
+  <a *ngIf="user?.role === 'author'" routerLink="/author/bundles" (click)="closeAllMenus()">My Bundles</a>
+  <a *ngIf="user?.role === 'tourist'" routerLink="/tourist/purchase-history" (click)="closeAllMenus()">Purchase History</a>
+  <a *ngIf="user?.role === 'author'" routerLink="/public-key-points/my-requests" (click)="closeAllMenus()">
+    My Public Key Requests
+  </a>
+
+  <ng-container *ngIf="user?.role === 'tourist' || user?.role === 'author'">
+    <a routerLink="/messages" (click)="closeAllMenus()">My Messages</a>
+    <a routerLink="/app-ratings" (click)="closeAllMenus()">Rate App</a>
+  </ng-container>
+
+  <button class="logout-btn" (click)="onLogout()">Logout</button>
+</div>
+
+<!-- BURGER MENU -->
+<div class="side-menu burger-menu" *ngIf="burgerMenuOpen">
+  <a routerLink="/home" (click)="closeAllMenus()">Home</a>
+
+  <!-- Tours -->
+  <ng-container *ngIf="user?.role === 'tourist'">
+    <a routerLink="/tourist/tours">Published Tours</a>
+    <a routerLink="/tourist/planner">Planner</a>
+
+    <a routerLink="/tourist/tour-bundle-list">Published Bundles</a>
+    <a routerLink="/tourist/position-simulator">Position SIMULATOR</a>
+    <a routerLink="/encounter-map">Challenges Map</a>
+    <a routerLink="/tourist/encounters">Create Encounters</a>
+    <a routerLink="/tourist/emergency" (click)="closeAllMenus()"class="emergency-link">Emergency mode</a>
+
+
+  </ng-container>
+
+  <ng-container *ngIf="user?.role === 'administrator'">
+    <a routerLink="/equipment">Equipment</a>
+    <a routerLink="/tourist-object">Tourist Objects</a>
+    <a routerLink="/monuments">Monuments</a>
+    <a routerLink="/author-awards">Author Awards</a>
+    <a routerLink="/administration/users">Manage Users</a>
+    <a routerLink="/administration/encounters">Encounters</a>
+    <a routerLink="/administration/tour-reports">Tour Reports</a>
+    <a routerLink="/public-key-points/admin/requests">Public Key Requests</a>
+  </ng-container>
+
+  <!-- Blogs -->
+  <a routerLink="/my-blogs" (click)="closeAllMenus()">Blogs</a>
+
+  <!-- Clubs -->
+  <ng-container *ngIf="user?.role === 'tourist' || user?.role === 'author'">
+    <a routerLink="/stakeholders/clubs" (click)="closeAllMenus()">Clubs</a>
+    <a routerLink="/stakeholders/meetups" (click)="closeAllMenus()">Meetups</a>
+  </ng-container>
+
+  <!-- App rating -->
+  <ng-container *ngIf="user?.role === 'administrator'">
+    <a routerLink="/app-ratings" (click)="closeAllMenus()">App Ratings</a>
+  </ng-container>
+
+</div>
